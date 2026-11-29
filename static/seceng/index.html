@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 146 research</span>
+ <span class="metric-rest" id="metricRest">/ 147 research</span>
  </div>
  </div>
 
@@ -3274,6 +3274,21 @@ const CARDS = [
   "sourceLabel": "Naveen Rajamannar, DoubleVerify",
   "date": "2026-09-24",
   "practice": "Add one OWASP access-control check to an API test suite your QA team already runs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-29-astral-oss-security",
+  "kindLabel": "Team practice",
+  "title": "Make a malicious release need two compromised accounts",
+  "headline": "Make a malicious release need two compromised accounts",
+  "body": "The Ruff/uv/ty team bans pull_request_target and workflow_run across the whole org. They pin every action to a commit SHA, including indirect ones, and check the pins with zizmor plus GitHub's SHA-pinning policy. Secrets live in deployment environments, not at repo or org level. Releases run in a dedicated environment that a second privileged member must approve, and tags can't be changed. Publishing uses Trusted Publishing instead of long-lived tokens, binaries and images carry Sigstore attestations, and dependency updates wait out a cooldown. This is an Astral engineering post. (William Woodruff, Apr 8, 2026; complements #117 Packagist zizmor)",
+  "url": "https://astral.sh/blog/open-source-security-at-astral",
+  "sourceLabel": "William Woodruff, Astral",
+  "date": "2026-04-08",
+  "practice": "Move one release secret into a GitHub deployment environment that requires a second reviewer."
  }
 ];
 
