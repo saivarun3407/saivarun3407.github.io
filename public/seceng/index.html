@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 143 research</span>
+ <span class="metric-rest" id="metricRest">/ 146 research</span>
  </div>
  </div>
 
@@ -3229,6 +3229,51 @@ const CARDS = [
   "sourceLabel": "Jigar Bhatt and Benjamin Li, AWS",
   "date": "2026-10-14",
   "practice": "Gate promotion on validated, change-scoped findings rather than on pattern matches."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-29-ctid-volt-typhoon",
+  "kindLabel": "Practitioner write-up",
+  "title": "Technique coverage is not implementation coverage",
+  "headline": "Technique coverage is not implementation coverage",
+  "body": "CTID's Detection Coverage Calculator checked 773 public Sigma analytics against 47 Windows-relevant ATT&CK techniques tied to Volt Typhoon. Of the 42 represented techniques, 40 (95.2%) had coverage, but only 131 of 168 cataloged implementations (78%) did. Discovery holds 30 of the 37 gaps, and Process Discovery is covered for just 1 of 6 implementations. Requiring a score of 3+ on both robustness and precision drops coverage to 29 of 168 (17.3%). The authors call that join exploratory and say it still needs validation.",
+  "url": "https://ctid.mitre.org/blog/2026/11/10/volt-typhoon-case-study",
+  "sourceLabel": "Bryan Hsu and Antonia Feffer, CTID",
+  "date": "2026-11-10",
+  "practice": "Pick one technique on your ATT&CK heatmap and count how many ways of performing it your rules actually catch."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-29-plaid-security-as-a-platform",
+  "kindLabel": "Team practice",
+  "title": "Ship security as shared CI infrastructure, not per-repo tools",
+  "headline": "Ship security as shared CI infrastructure, not per-repo tools",
+  "body": "Plaid's scanners were fragmented by language stack, and dependency scanning flagged thousands of CVEs that couldn't be exploited. They rebuilt security as infrastructure: shared CI templates, Terraform modules and services run the same checks in every repo by default. Each repo's config turns on domains such as curated SAST built from past incidents and bug bounties, reachability-aware SCA, IaC and privacy checks. Findings go into unified vulnerability management, which resolves fixed issues automatically. They report PR feedback in under 5 minutes. Reachability (\"does our code call the vulnerable function?\") is what made dependency findings credible. This is a Plaid engineering post. (Larkins Carvalho, 15 January 2026)",
+  "url": "https://plaid.com/blog/security-as-a-platform/",
+  "sourceLabel": "Larkins Carvalho, Plaid",
+  "date": "2026-01-15",
+  "practice": "Before filing your top dependency alert, check whether your code actually calls the vulnerable function."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-29-doubleverify-security-culture",
+  "kindLabel": "Team practice",
+  "title": "Put security tests where QA already works",
+  "headline": "Put security tests where QA already works",
+  "body": "DoubleVerify has a few AppSec engineers for hundreds of developers and thousands of repos. Instead of adding new tools, they gave everyone a shared OWASP vocabulary and started a champions program. They built security into the prompt files QA already used, and later into MCP IDE commands. Scans run in the same GitLab pipelines and look like normal test output, and OWASP coverage rolled out in phases. Two autonomous agents (api-security-gen, web-security-gen) find endpoints, generate OWASP-mapped tests, run them and report. These are DV's own claims about its process. (Naveen Rajamannar, 24 September 2026)",
+  "url": "https://medium.com/doubleverify-engineering/building-a-security-culture-that-runs-without-you-a-case-study-on-democratizing-application-2ba0ddcf57d5",
+  "sourceLabel": "Naveen Rajamannar, DoubleVerify",
+  "date": "2026-09-24",
+  "practice": "Add one OWASP access-control check to an API test suite your QA team already runs."
  }
 ];
 
