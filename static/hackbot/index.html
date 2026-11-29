@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 112 cards</span>
+ <span class="metric-rest" id="metricRest">/ 114 cards</span>
  </div>
  </div>
 
@@ -3032,6 +3032,40 @@ const CARDS = [
   "date": null,
   "level": "Advanced",
   "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h95-mazerunner-task-clue-cache",
+  "kindLabel": "Architecture",
+  "title": "Separate the planner, the doer and the failure reviewer",
+  "headline": "Separate the planner, the doer and the failure reviewer",
+  "body": "In black-box pentests the attack graph starts unknown, and agents fall into depth-first traps, misread failures and forget clues. MazeRunner splits the work across three agents: one for global task orchestration, one for context-heavy execution and one that reviews failures. A persistent Task & Clue Cache lets it revise failed actions, recover missing prerequisites, switch branches and connect clues found far apart. The test was 10 recent Hack The Box targets, with a budget of 20M tokens per run on Claude Sonnet 4.5. MazeRunner completed 47.7% of the annotated subtasks, against 36.2% for PentestGPT-V2 and 34.2% for Claude Code. It got user-level access on 6 targets and root on 2, while each baseline got user-level access on 2 and never reached root. These figures are the authors' own evaluation.",
+  "steal": "A reviewer agent that works out why an action failed before the planner retries, plus a clue cache that lives outside the context window.",
+  "url": "https://arxiv.org/abs/2608.14216",
+  "sourceLabel": "Zhenyuan Li et al., Zhejiang University and Guangzhou University",
+  "date": "2026-08-14",
+  "level": "Advanced",
+  "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h96-intentest-fact-intent-graph",
+  "kindLabel": "Architecture",
+  "title": "Store verified facts in a graph, not the context window",
+  "headline": "Store verified facts in a graph, not the context window",
+  "body": "Long agent runs suffer from context forgetting and intent drift. Intentest keeps a persistent fact-intent DAG. Verified network states become immutable fact nodes, and each exploration direction is an intent edge that must rest on earlier facts. It has three layers: fact-intent mapping holds the global state, task scheduling handles degradation recovery and load balancing, and intent retrieval/prediction supplies tactical priors. On real CTF web challenges it reports 88.2% success overall and 75.0% on hard tasks, against 44.1% and 25.0% for VulnBot. Intent prediction cut rounds on solved medium and hard tasks by about 33% and 48%. These figures are the authors' own evaluation.",
+  "steal": "Let the agent pursue a new direction only when it rests on a verified fact.",
+  "url": "https://arxiv.org/abs/2609.07344",
+  "sourceLabel": "Weizhe Wang, Yitong Zhang, Yao Zhang and colleagues",
+  "date": "2026-09-07",
+  "level": "Advanced",
+  "topic": "Architecture"
  }
 ];
 
