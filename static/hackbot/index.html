@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 114 cards</span>
+ <span class="metric-rest" id="metricRest">/ 116 cards</span>
  </div>
  </div>
 
@@ -2460,6 +2460,23 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h99-xbow-fall-2026-cost",
+  "kindLabel": "Evaluation",
+  "title": "No model wins at every budget",
+  "headline": "No model wins at every budget",
+  "body": "Albert Ziegler describes XBOW's Fall 2026 in-house benchmark: solve rate against dollars spent, on deployments of real open-source projects frozen at versions where XBOW had previously found a vulnerability. This is XBOW's own evaluation. No single model leads at every spending level. At low budgets, the open-weight DeepSeek 4.1 Flash outperforms more expensive, more tightly controlled frontier models; at higher spend, larger models can pull ahead. XBOW's advice is to pick a model for the budget and workflow you will actually use, not from a single leaderboard.",
+  "steal": "Measure solve rate at the budget you will actually spend, not on a single leaderboard.",
+  "url": "https://xbow.com/blog/top-ai-models-for-offensive-security-fall-2026",
+  "sourceLabel": "Albert Ziegler, XBOW",
+  "date": "2026-11-06",
+  "level": "Intermediate",
+  "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -3066,6 +3083,23 @@ const CARDS = [
   "date": "2026-09-07",
   "level": "Advanced",
   "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h98-pd-neo-prompt-caching",
+  "kindLabel": "Cost",
+  "title": "Cache the prefix the agent resends on every step",
+  "headline": "Cache the prefix the agent resends on every step",
+  "body": "Parth Malhotra describes first-hand cost engineering for ProjectDiscovery's Neo multi-agent pentest platform. This is a vendor post about Neo, and the figures are ProjectDiscovery's own. Neo's tasks average 26 steps and 40 tool calls; a single complex task with Opus 4.5 could consume 60 million tokens. Each step resends the system prompt, tool definitions and the conversation so far. By laying out cache breakpoints on the stable prefix and moving dynamic content out of it, they say cache hits rose from 7% to 84%, and overall LLM cost fell 59% versus the same token volume at full input rates.",
+  "steal": "Put cache breakpoints on the stable system prompt and tool definitions, and keep changing content out of the cached prefix.",
+  "url": "https://projectdiscovery.io/blog/how-we-cut-llm-cost-with-prompt-caching",
+  "sourceLabel": "Parth Malhotra, ProjectDiscovery",
+  "date": "2026-04-10",
+  "level": "Advanced",
+  "topic": "Cost"
  }
 ];
 
