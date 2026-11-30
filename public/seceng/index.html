@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 147 research</span>
+ <span class="metric-rest" id="metricRest">/ 151 research</span>
  </div>
  </div>
 
@@ -3289,6 +3289,66 @@ const CARDS = [
   "sourceLabel": "William Woodruff, Astral",
   "date": "2026-04-08",
   "practice": "Move one release secret into a GitHub deployment environment that requires a second reviewer."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-30-baseten-secure-clusters",
+  "kindLabel": "Team practice",
+  "title": "Harden every cluster as if the provider is hostile",
+  "headline": "Harden every cluster as if the provider is hostile",
+  "body": "Baseten runs inference on 100+ clusters across 20+ clouds, including neoclouds that often arrive with public addresses and open ports. Their threat model has four trust boundaries: infrastructure, operating partners, workloads and internal access. When a cluster is handed over, they close every public port except the serving ones, put the Kubernetes API behind an allowlist, and allow only on-demand key-based SSH with MFA. A baseline scan runs before the cluster joins the fleet. Customer builds run in microVMs, tenants are separated with network policy and mTLS, and every node has runtime detection. Credentials reach one cluster at most, and logs leave the cluster. The post ends with a checklist. This is a Baseten engineering post.",
+  "url": "https://www.baseten.co/blog/how-we-secure-100-clusters-across-20-clouds/",
+  "sourceLabel": "Stephen Day and Hao Wu, Baseten",
+  "date": "2026-11-20",
+  "practice": "Scope every credential to one cluster at most and ship audit logs off the box."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-30-asf-glasswing-scanning",
+  "kindLabel": "Team practice",
+  "title": "Give the scanner the threat model before the code",
+  "headline": "Give the scanner the threat model before the code",
+  "body": "In August 2026, ASF Security and ASF Tooling scanned 230 repos in three days with Claude Mythos 5 through Anthropic's Project Glasswing. First, 75 project committees (PMCs, covering 180+ repos) wrote threat models that say what is trusted by design and what is left to operators. ASF Security reviewed each one. Scans against a reviewed model cost about one-fifth less and stayed focused on what the project considers most important. ASF's own Gofannon pipeline runs ASVS audits on light, medium and heavy model tiers that can be swapped. Findings go through the official disclosure path, ranked by how the code is actually deployed. This is work in progress.",
+  "url": "https://news.apache.org/foundation/entry/security-scanning-at-foundation-scale",
+  "sourceLabel": "ASF Tooling and ASF Security",
+  "date": "2026-09-03",
+  "practice": "Write down what is trusted by design before you point an AI scanner at a repo."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-30-dynatrace-kyverno",
+  "kindLabel": "Team practice",
+  "title": "Roll out admission policies in audit mode first",
+  "headline": "Roll out admission policies in audit mode first",
+  "body": "Dynatrace replaced a manual Kubernetes review checklist with Kyverno. They pitched the change in terms of business risk. They compared Pod Security Admission, ValidatingAdmissionPolicy, Kyverno and Gatekeeper. They started on a few clusters with Pod Security Standards rules: no privileged containers, non-root, drop all capabilities, no host namespaces. Audit mode ran across every stage first. Each violation became a Jira ticket with fix steps, and Policy Exceptions were limited to one dedicated namespace. Enforcement then moved dev → hardening → production. This is a Dynatrace engineering post.",
+  "url": "https://medium.com/dynatrace-engineering/enforcing-kubernetes-security-policies-at-dynatrace-cad6c53a6947",
+  "sourceLabel": "Renate Schosser, Dynatrace",
+  "date": "2026-04-09",
+  "practice": "Audit first, ticket each violation with a fix, lock exceptions in one namespace, then enforce stage by stage."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-30-tui-bedrock-threat-modeling",
+  "kindLabel": "Team practice",
+  "title": "Make threat modeling an agent with a coverage gate",
+  "headline": "Make threat modeling an agent with a coverage gate",
+  "body": "TUI's four-person security team serves 100+ product teams. A manual STRIDE session took 4–6 hours, so they managed only 3–4 a month. They extended AWS Threat Designer on Bedrock (Claude Sonnet 4.5 on AgentCore) to map threats to internal standards and ISO 27001. After three threat-generation calls, the agent must run a gap analysis. A validation node blocks progress until the catalog is non-empty, all six STRIDE categories are covered and at least one gap analysis has run. TUI reports 40–60 threats per architecture, against 30–40 from manual sessions. AWS co-authored the post.",
+  "url": "https://aws.amazon.com/blogs/architecture/how-tui-scales-threat-modeling-for-100-teams-with-amazon-bedrock/",
+  "sourceLabel": "Vushesh Babu Adhikari, Joseph Thachil George, Marvin Jordan, Satyam Saxena and Tom Chester",
+  "date": "2026-11-05",
+  "practice": "Put a deterministic coverage check between your AI threat generator and the final report."
  }
 ];
 
