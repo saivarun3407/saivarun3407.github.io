@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 116 cards</span>
+ <span class="metric-rest" id="metricRest">/ 119 cards</span>
  </div>
  </div>
 
@@ -2477,6 +2477,23 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h100-assistant-to-agent-claimed-success",
+  "kindLabel": "Evaluation",
+  "title": "Claimed success isn't verified success",
+  "headline": "Claimed success isn't verified success",
+  "body": "Yu, Li and colleagues (Pengcheng Lab / SUSTech) built 20 known-CVE exploitation tasks. Each task has milestones and evidence-based success criteria. They ran 3 pentest-agent systems on 2 backbone models and audited all 360 runs by hand. The agents claimed 132 successes, but only 69 met the criteria. The best configuration solved 50% of tasks within three attempts. Failures fall into 4 modes with 9 root causes, covering exploit construction, path control, environment modeling and verification. Upgrading the backbone model helped unevenly. These figures are the authors' own evaluation.",
+  "steal": "Track exploit state explicitly and have an independent, evidence-based verifier judge success. The agent never grades itself.",
+  "url": "https://arxiv.org/abs/2611.35039",
+  "sourceLabel": "Zhuocheng Yu, Junqiang Li and colleagues",
+  "date": "2026-11-25",
+  "level": "Intermediate",
+  "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -3100,6 +3117,40 @@ const CARDS = [
   "date": "2026-04-10",
   "level": "Advanced",
   "topic": "Cost"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h101-refute-or-promote",
+  "kindLabel": "Verification",
+  "title": "Make refutation the default gate",
+  "headline": "Make refutation the default gate",
+  "body": "Abhinav Agarwal's Refute-or-Promote (April 2026) promotes a candidate only after adversarial agents fail to disprove it at each gate. Reviewers start cold with less context, which reduces anchoring. A critic from a different model family catches blind spots that models from the same family share. Over a 31-day campaign on 7 targets, it killed about 79% of about 171 candidates. Results include 4 CVEs (3 public, 1 embargoed). Ten reviewers unanimously endorsed an OpenSSL padding oracle that didn't exist, and one empirical test killed it. The author says the system found nothing autonomously. These figures are from the author's own 31-day campaign.",
+  "steal": "Require an empirical test before any finding is promoted, no matter how many reviewers agree.",
+  "url": "https://arxiv.org/abs/2604.19049",
+  "sourceLabel": "Abhinav Agarwal",
+  "date": "2026-04-21",
+  "level": "Advanced",
+  "topic": "Verification"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h102-chainvul-root-cause-chain",
+  "kindLabel": "Evaluation",
+  "title": "Grade vuln findings on the root-cause chain",
+  "headline": "Grade vuln findings on the root-cause chain",
+  "body": "ChainVul (Sun, Xie, He, Zhang, Yan, Yan et al., ISCAS) has 1,000 samples, each annotated with a Root Cause Chain: the statements and trigger conditions that make the bug real. About 60% of samples need more context than patch-based labels capture. The extracted chains hit 87.8% key-statement coverage and 98.0% trigger-condition accuracy. Matching on the chain improved evaluation accuracy by about 30%. The authors test four LLMs and two agents. These figures are the authors' own evaluation.",
+  "steal": "Score code findings on whether they explain the root-cause chain, not just whether they name the right file.",
+  "url": "https://arxiv.org/abs/2611.37035",
+  "sourceLabel": "Tiantian Sun, Yuyang Xie, Jinlong He and colleagues",
+  "date": "2026-11-27",
+  "level": "Advanced",
+  "topic": "Evaluation"
  }
 ];
 
