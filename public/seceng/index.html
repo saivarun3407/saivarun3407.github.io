@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 151 research</span>
+ <span class="metric-rest" id="metricRest">/ 152 research</span>
  </div>
  </div>
 
@@ -3349,6 +3349,21 @@ const CARDS = [
   "sourceLabel": "Vushesh Babu Adhikari, Joseph Thachil George, Marvin Jordan, Satyam Saxena and Tom Chester",
   "date": "2026-11-05",
   "practice": "Put a deterministic coverage check between your AI threat generator and the final report."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-11-30-elastic-h1-ai-triage",
+  "kindLabel": "Team practice",
+  "title": "Put agents against agents on bug bounty triage",
+  "headline": "Put agents against agents on bug bounty triage",
+  "body": "In H1 2026, Elastic's HackerOne program got over 1,390 reports, more than all of 2024 and 2025 combined. HackerOne's own AI-assisted triage is the first gate. Only reports it marks send_to_validation reach Elastic's pipeline. Triage then runs in two phases, each on its own short-lived GCP VM. Analysis runs on an e2-standard-2 VM that never runs untrusted code. Claude takes the report through an eight-stage pipeline, then a separate adversarial review challenges every conclusion. That VM has no Docker and executes no code. Reproduction runs only when the analysis recommends it, which is about 30% of reports, on a separate e2-standard-4 VM. That VM brings up an Elastic Stack with Docker Compose and runs the researcher's steps inside a sandboxed tester container. The container has no internet access and a 512MB RAM limit. Both VMs shut down after 30 minutes. Elastic chose short-lived VMs over containers on a long-running host because containers share a kernel, so a container escape would land on an unprivileged user on an isolated VM. On 764 reports with known outcomes it agreed with human engineers 85% of the time, at roughly $2 per report. A human makes every final call. Ioannis Kakavas, Aug 4, 2026. This is an Elastic Security Labs post.",
+  "url": "https://www.elastic.co/security-labs/blog/ai-vulnerability-triage-bug-bounty-hackerone",
+  "sourceLabel": "Ioannis Kakavas, Elastic",
+  "date": "2026-08-04",
+  "practice": "Keep the machine that reads untrusted reports from running any code. Run the researcher's steps only on a separate short-lived VM, inside a sandbox, and keep a human on the final decision."
  }
 ];
 
