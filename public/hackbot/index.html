@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 119 cards</span>
+ <span class="metric-rest" id="metricRest">/ 120 cards</span>
  </div>
  </div>
 
@@ -2488,6 +2488,23 @@ const CARDS = [
   "date": "2026-11-25",
   "level": "Intermediate",
   "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h103-red-mirror-shared-memory",
+  "kindLabel": "Architecture",
+  "title": "Shared memory plus reflection, before and after each step",
+  "headline": "Shared memory plus reflection, before and after each step",
+  "body": "A multi-agent web pentest system built on three parts: RAG for outside knowledge, a Shared Recurrent Memory Mechanism for persistent state across agents, and Dual-Phase Reflection to validate payloads and responses. The authors report 86.0% success on the XBOW benchmark, versus PentestAgent 50.0%, AutoPT 46.0% and VulnBot 6.0%, plus 93.99% subtask completion and comparable results on Vulhub. These are author-reported numbers.",
+  "steal": "Keep one shared state store for all agents, and add a reflection gate that checks a step's result before it is promoted to a finding.",
+  "url": "https://arxiv.org/abs/2603.27127",
+  "sourceLabel": "Tran Vy Khang, Nguyen Dang Nguyen Khang and colleagues",
+  "date": "2026-03-28",
+  "level": "Intermediate",
+  "topic": "Architecture"
  },
  {
   "mode": "research",
