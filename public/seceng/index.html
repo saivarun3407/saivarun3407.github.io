@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 152 research</span>
+ <span class="metric-rest" id="metricRest">/ 156 research</span>
  </div>
  </div>
 
@@ -3364,6 +3364,66 @@ const CARDS = [
   "sourceLabel": "Ioannis Kakavas, Elastic",
   "date": "2026-08-04",
   "practice": "Keep the machine that reads untrusted reports from running any code. Run the researcher's steps only on a separate short-lived VM, inside a sandbox, and keep a human on the final decision."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-01-cncf-falco-kyverno-agent",
+  "kindLabel": "Team practice",
+  "title": "The AI proposes, code verifies, a human merges",
+  "headline": "The AI proposes, code verifies, a human merges",
+  "body": "Falco alerts go to a LangGraph triage agent. It adds Kubernetes context and returns risk and confidence as two separate scores. Code, not the model, decides whether to mitigate: risk ≥0.8, confidence ≥0.7, not a likely false positive, outside platform namespaces. The agent drafts a Kyverno policy and a hardened manifest. The Kyverno CLI then checks that the current workload fails, the hardened one passes, and no other workload gets blocked. The fix ships as a GitLab merge request. The agent's service account is read-only.",
+  "url": "https://www.cncf.io/blog/2026/11/30/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-kubernetes-threats-with-falco-and-kyverno/",
+  "sourceLabel": "Anna Cyganik, Software Mind",
+  "date": "2026-11-30",
+  "practice": "Give each step an owner (code, AI or human) based on how costly a wrong call is and whether it can be checked automatically."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-01-woitzik-securitycontext-outage",
+  "kindLabel": "Practitioner write-up",
+  "title": "Schema-valid hardening can still take down your cluster",
+  "headline": "Schema-valid hardening can still take down your cluster",
+  "body": "On a home cluster run like production, drop: [ALL] broke images whose entrypoints chown and then drop privileges via su-exec, gosu or setpriv, because those steps need CHOWN/SETUID/SETGID. runAsNonRoot refused images that default to root or use a non-numeric USER. kubeconform and dry-run both passed. ArgoCD showed a stale Synced/Healthy status, and selfHeal reverted manual kubectl fixes, so Git was the only place a fix would stick.",
+  "url": "https://woitzik.dev/blog/kubernetes-securitycontext-hardening-broke-9-containers/",
+  "sourceLabel": "woitzik.dev",
+  "date": "2026-06-25",
+  "practice": "Before a blanket securityContext change, check each image's entrypoint and default user. Count a pod as fixed only at zero restarts on the current generation."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-01-mercadolibre-secure-defaults",
+  "kindLabel": "Team practice",
+  "title": "Put the control in the framework, not the checklist",
+  "headline": "Put the control in the framework, not the checklist",
+  "body": "With about 20,000 developers and 35,000 microservices, the AppSec team built SSRF, XSS and CSRF protections into shared HTTP clients, the frontend framework and the routing layer. They report about 95% of those report types are now unexploitable. Their tenets: developer experience first, the security team owns platform-level config, and every control is measurable. Each control goes through PoC, impact assessment, migration, then gradual rollout. Controls fail safe so the app keeps running if one has a bug. CSP is their most effective XSS control.",
+  "url": "https://medium.com/mercadolibre-tech/security-at-scale-preventing-thousands-of-vulnerabilities-without-developer-friction-b991d049c543",
+  "sourceLabel": "Rodrigo Fernandez Apas, Mercado Libre",
+  "date": "2026-01-06",
+  "practice": "Pick one bug class and remove it in the shared client or framework, not in each service."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-01-datadog-ebpf-lessons",
+  "kindLabel": "Team practice",
+  "title": "Your runtime sensor has blind spots and is itself attack surface",
+  "headline": "Your runtime sensor has blind spots and is itself attack surface",
+  "body": "Six lessons from five years of eBPF Workload Protection. Hook the 32-bit compat syscalls, or you miss legacy binaries. Per-syscall tracepoints don't fire for 32-bit binaries on 64-bit kernels, so raw sys_enter/sys_exit is preferred. io_uring needs its own handling. The team built ebpfkit (Black Hat 2021, DEF CON 29) to show eBPF can be a rootkit, so eBPF use must be audited. Other lessons: account for other eBPF tools on the host, and benchmark under real load before staged rollout.",
+  "url": "https://www.datadoghq.com/blog/engineering/ebpf-workload-protection-lessons/",
+  "sourceLabel": "Guillaume Fournier, Datadog",
+  "date": "2026-01-07",
+  "practice": "Test your runtime sensor with 32-bit and io_uring workloads, and audit who loads eBPF programs."
  }
 ];
 
