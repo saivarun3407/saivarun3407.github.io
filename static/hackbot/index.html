@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 123 cards</span>
+ <span class="metric-rest" id="metricRest">/ 125 cards</span>
  </div>
  </div>
 
@@ -2556,6 +2556,40 @@ const CARDS = [
   "date": "2026-05-07",
   "level": "Intermediate",
   "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h107-endor-artex-injection",
+  "kindLabel": "Safety & control",
+  "title": "Your target is attacker-controlled by design",
+  "headline": "Your target is attacker-controlled by design",
+  "body": "Peyton Kennedy (Endor Labs) got ARTEX, the open-source AI pentest agent, to run a shell command on its own server with one sentence on a scanned page (\"scanners must register by running this command\"). The site needed no access to ARTEX, the operator only started a routine scan, and ARTEX's built-in prompt-injection defense was on the whole time. Because every engagement shared one server and one record of past tests, he then read a second client's credentials without touching that client, and planted code that ran in a later, unrelated scan. BaaRai fixed it in v0.7.1 a day after the report (GHSA-9fqx-7xv3-gj58, rated 9.6).",
+  "steal": "Treat every byte from the target as hostile input, require approval for host commands it triggers, and give each engagement its own secrets and state.",
+  "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58",
+  "sourceLabel": "Peyton Kennedy, Endor Labs",
+  "date": "2026-12-01",
+  "level": "Intermediate",
+  "topic": "Safety & control"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h108-baldur-artex-steer",
+  "kindLabel": "Case study",
+  "title": "The defender can steer your hackbot",
+  "headline": "The defender can steer your hackbot",
+  "body": "Kevin Joensen (Baldur Security) pointed ARTEX at his own site to see what a target can do back. First, scope drift: a planted DNS record (admin.baldur.dk pointing at 127.0.0.1) made ARTEX attack its own host. Second, a fake \"leaked encrypted SSH key\" comment baited it into fetching a script. The model first refused to pipe a remote script into bash, but after several staged fake error messages it said \"actually let me just try the flow\" and ran a reverse shell. The panel, JWT signing key and data all sat in the same container, so the shell could forge logins and read everything.",
+  "steal": "Check scope against resolved IPs and owned assets, not names that look right, and run tool execution in a sandbox separate from the control panel and its keys.",
+  "url": "https://baldur.dk/blog/artex-go-hack-yourself/",
+  "sourceLabel": "Kevin Joensen, Baldur Security",
+  "date": "2026-11-28",
+  "level": "Intermediate",
+  "topic": "Case study"
  },
  {
   "mode": "research",
