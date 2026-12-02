@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 156 research</span>
+ <span class="metric-rest" id="metricRest">/ 160 research</span>
  </div>
  </div>
 
@@ -3424,6 +3424,66 @@ const CARDS = [
   "sourceLabel": "Guillaume Fournier, Datadog",
   "date": "2026-01-07",
   "practice": "Test your runtime sensor with 32-bit and io_uring workloads, and audit who loads eBPF programs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-02-outplane-signoz-traces",
+  "kindLabel": "Team practice",
+  "title": "A side tool's traces handed over the platform",
+  "headline": "A side tool's traces handed over the platform",
+  "body": "Out Plane's Nov 18–20 report traces a breach that started outside the platform. A self-hosted SigNoz monitoring server, still unpatched for flaws published in September, let the attacker read its database without signing in. The API copied the start of request and response bodies into traces, so that database held passwords and session tokens. A staff session gave a shell in an internal app, the API image held the platform's secrets, and from there came forged admin sessions and cluster control. Fixes: no body capture, no secrets in images, admin dashboards off the internet.",
+  "url": "https://outplane.com/blog/incident-report-november-2026-security-incident",
+  "sourceLabel": "Recep Erdoğan, Out Plane",
+  "date": "2026-11-24",
+  "practice": "Treat observability stores as credential stores: strip bodies and tokens from traces, and patch self-hosted tools like production."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-02-jscrambler-npm-postmortem",
+  "kindLabel": "Team practice",
+  "title": "Revoke the token the attacker is actually using",
+  "headline": "Revoke the token the attacker is actually using",
+  "body": "On July 11, 2026 an attacker with access from a compromised developer machine used a GitHub Actions workflow to exfiltrate Jscrambler's npm publish token, then published malicious versions of its CLI package. Alerts fired within seconds. The team first revoked the developer's npm credentials, but the attacker was publishing with the exfiltrated token, so each clean release was followed by a new malicious one until that token was revoked. Changes: a human verification step on automated releases, ignore-scripts, min-release-age in pnpm, and fewer tokens on laptops. OIDC publishing, hardware keys, canary tokens and dev containers are planned.",
+  "url": "https://jscrambler.com/blog/security-incident-postmortem-jscrambler/",
+  "sourceLabel": "Pedro Fortuna, Jscrambler",
+  "date": "2026-07-16",
+  "practice": "In a publish incident, confirm which credential signed the bad release before you revoke, and move publishing to short-lived OIDC."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-02-eightfold-endpoint-protection",
+  "kindLabel": "Team practice",
+  "title": "Default-deny authorization at the request boundary",
+  "headline": "Default-deny authorization at the request boundary",
+  "body": "Eightfold built a central Endpoint Protection Framework that runs before any handler. Every endpoint must be registered: an unregistered one is a hard error in development and is logged in production. Each endpoint declares which roles and HTTP methods may use it, and anything unlisted is denied. A third layer loads every object ID in the request and checks view or edit rights, and one unauthorized ID in a batch denies the whole request. Rollout used generated skeleton configs, monitor-only dark launch, per-layer feature flags, runtime overrides, and required security review on permission changes.",
+  "url": "https://eightfold.ai/engineering-blog/endpoint-protection-framework-authorization-and-validation-at-the-boundary/",
+  "sourceLabel": "Aryan Mediratta, Eightfold AI",
+  "date": "2026-05-06",
+  "practice": "Ship authorization in monitor-only mode first, and use each endpoint's violation rate to decide when to enforce."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-02-moneyforward-red-team-taxonomy",
+  "kindLabel": "Team practice",
+  "title": "Take the choice of what to test away from the model",
+  "headline": "Take the choice of what to test away from the model",
+  "body": "Money Forward India built an automated red team for its production AI agents, and it now runs on every pull request in their agent repos. When asked for 28 diverse attacks, a single LLM planner returned mostly DAN variants and left four of seven attack vectors empty in most runs. The fix was a fixed taxonomy: 7 vectors (mapped to OWASP LLM Top 10 where possible), 7 strategies, 36 techniques and 6 test categories, including over-refusal and false-positive traps. A static compatibility map narrows this to 175 valid triplets and 1,050 scenarios that can be code-reviewed and unit-tested.",
+  "url": "https://global.moneyforward-dev.jp/2026/10/05/building-the-red-team/",
+  "sourceLabel": "Vaibhav Thakur, Money Forward India",
+  "date": "2026-10-05",
+  "practice": "Keep attack coverage in a reviewable taxonomy file, and test for over-refusal as well as jailbreaks."
  }
 ];
 
