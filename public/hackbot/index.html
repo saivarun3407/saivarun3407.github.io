@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 120 cards</span>
+ <span class="metric-rest" id="metricRest">/ 123 cards</span>
  </div>
  </div>
 
@@ -1366,6 +1366,23 @@ const CARDS = [
   "date": null,
   "level": "Basic",
   "topic": "Open-source agent"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h106-assistsec-spar",
+  "kindLabel": "Concepts",
+  "title": "Hypothesis, proof, release: three separate states",
+  "headline": "Hypothesis, proof, release: three separate states",
+  "body": "AssistSec describes its agentic pentest as a cycle called SPAR: Scope, Probe, Attack, Report. A lead agent takes the human-agreed scope, does no testing itself, and starts specialist agents with bounded tasks. Probe agents map the app and produce hypotheses, not findings. Attacker agents each try to prove a hypothesis. A reporting agent writes up each proven finding as it lands. Nothing reaches the client until a pentester reproduces it and checks the impact. Retests and monthly rescans close the loop, and the post maps each phase to PTES. Vendor post.",
+  "steal": "Keep hypotheses, proven findings and released findings as separate states, and gate release on human reproduction.",
+  "url": "https://assistsec.ai/en/blog/spar-framework-how-an-agentic-pentest-works",
+  "sourceLabel": "AssistSec Team",
+  "date": "2026-12-01",
+  "level": "Basic",
+  "topic": "Concepts"
  },
  {
   "mode": "research",
@@ -2503,6 +2520,40 @@ const CARDS = [
   "url": "https://arxiv.org/abs/2603.27127",
   "sourceLabel": "Tran Vy Khang, Nguyen Dang Nguyen Khang and colleagues",
   "date": "2026-03-28",
+  "level": "Intermediate",
+  "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h104-maniak-kagent-egress",
+  "kindLabel": "Architecture",
+  "title": "The egress policy is the real scope gate",
+  "headline": "The egress policy is the real scope gate",
+  "body": "Sebastian Maniak ported ARTEX's eight pentest roles onto kagent 1.0.1 and Agent Substrate in a kind cluster, against a lab he owns. The chief agent has no tools and only delegates. Each network command runs through one named specialist, an executor reports proof or a lead, and a retester returns FIXED, NOT FIXED or INCONCLUSIVE. A gVisor sandbox with an EgressPolicy, not the prompt, decides what agents can reach. His own first \"finding,\" an egress bypass, was a false positive. Skills, HTTPS egress and ARTEX's graphs aren't working yet.",
+  "steal": "Record which machine produced each artifact, and enforce scope in network policy, not in the prompt.",
+  "url": "https://maniak.io/articles/2026-12-01-kagent-pentest-agents-agent-substrate/",
+  "sourceLabel": "Sebastian Maniak",
+  "date": "2026-12-01",
+  "level": "Intermediate",
+  "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h105-nullify-auth-matrix",
+  "kindLabel": "Architecture",
+  "title": "Map the authorization model before you attack it",
+  "headline": "Map the authorization model before you attack it",
+  "body": "Nullify's Auth Matrix hunts BOLA, BFLA and state-bypass bugs in large APIs without replaying every endpoint with every credential. It first builds a user model from operator-supplied personas and states (admin, member, guest; banned, suspended). A cheap model clusters endpoints from the OpenAPI or GraphQL schema into business resources, merges duplicate names with one extra call, and records foreign-key relationships. Per-cluster analyzers on a stronger model then generate hypotheses before any request goes out. This is a vendor post, and the cost figures are Nullify's own.",
+  "steal": "Plan from a resource and privilege model before sending traffic, and route cheap and strong models by stage.",
+  "url": "https://www.nullify.ai/blog/hunting-authorization-bugs-at-scale-map-the-model-before-you-attack-it",
+  "sourceLabel": "Tim Thacker, Nullify",
+  "date": "2026-05-07",
   "level": "Intermediate",
   "topic": "Architecture"
  },
