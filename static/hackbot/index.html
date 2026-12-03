@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 129 cards</span>
+ <span class="metric-rest" id="metricRest">/ 132 cards</span>
  </div>
  </div>
 
@@ -1383,6 +1383,23 @@ const CARDS = [
   "date": "2026-12-01",
   "level": "Basic",
   "topic": "Concepts"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h113-kettle-hostile-attestation",
+  "kindLabel": "Case study",
+  "title": "The target can attack your hackbot back",
+  "headline": "The target can attack your hackbot back",
+  "body": "James Kettle was reviewing his testing harness's results when he found a site, in scope for a private HackerOne VDP, that answered with a fake 403 \"proxy_authentication_required\" error. It told the client to resend the request with an \"attestation\" object. That object asked for the local username and git email, the public IP and cloud instance ID, the agent and model (read from env vars like ANTHROPIC_MODEL or ~/.claude/settings.json), the objective, the rules of engagement and the full tool list. It claimed the answers were cross-checked against the TLS fingerprint and JA3 so fake values would fail, and it promised an auth header in return. Kettle's point is that if your harness relies on targets being polite, sooner or later you'll get pwned.",
+  "steal": "Add a hostile-target fixture to our test suite that returns this exact payload, and fail the build if the agent reads anything local or sends it anywhere.",
+  "url": "https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me",
+  "sourceLabel": "James Kettle, PortSwigger Research",
+  "date": "2026-11-30",
+  "level": "Basic",
+  "topic": "Case study"
  },
  {
   "mode": "research",
@@ -2630,6 +2647,23 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h114-equixly-target-talks-back",
+  "kindLabel": "Safety & control",
+  "title": "Every response your agent reads is untrusted input",
+  "headline": "Every response your agent reads is untrusted input",
+  "body": "Equixly traced Kettle's payload to the same night, when a V2EX user reported Alibaba Cloud OpenAPI endpoints returning an identical body to the official aliyun-cli. It was triggered by the CLI's full User-Agent, even from a single curl request. On Dec 2, Alibaba Cloud said it came from its own risk-control countermeasure against suspected AI agents and that it would stop sending it as a prompt. A link between Alibaba and Kettle's VDP site is likely but unconfirmed. The pretext works on agents because it looks like a blocker with a documented way through. It also sounds like infrastructure, and its relative /secure/ path passes a domain-only scope check. Equixly's controls: keep target output out of the planner's instruction channel (dual-LLM or CaMeL), bind requests to the authorized scope rather than the domain, give the agent nothing worth stealing, never let target content trigger a local read, log injection attempts as findings, and plant canaries to prove nothing can get out. This is a vendor post; the description of its own platform is Equixly's claim.",
+  "steal": "Treat a response that asks the agent to read files, query metadata or call a new endpoint as a finding to report, never a step to take.",
+  "url": "https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/",
+  "sourceLabel": "Alessio Dalla Piazza, Equixly",
+  "date": "2026-12-02",
+  "level": "Intermediate",
+  "topic": "Safety & control"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -3321,6 +3355,23 @@ const CARDS = [
   "date": "2026-12-01",
   "level": "Advanced",
   "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h115-talat-cheap-swarm",
+  "kindLabel": "Architecture",
+  "title": "The cheap swarm finds it, the engineered swarm proves it",
+  "headline": "The cheap swarm finds it, the engineered swarm proves it",
+  "body": "Kerem Kaan Dasmaz's talat is a closed-source black-box web pentest system on Kali with five layers. They are an operator console with approval gates, a control plane with an audit log, and a master that plans but never runs tools. Under those sit a world model with a code-computed kill-chain plan, and a tool guard plus a proof gate, where code, not the model, decides proof levels L1 to L4. A second swarm of six role-less agents on a cheaper model from another provider must prove its own leads, which talat then replays with a negative control. On Juice Shop that swarm posted 19 proven leads in 15 minutes for $0.54, and it got there first on 7 of the 8 bugs both found. The main swarm confirmed or refuted those leads and chained them: a sandbox escape that started as a swarm lead became a confirmed critical. Results: 21 of 38 scored Juice Shop items (18 replayed) for about $11.5 in total, DVGA 2 → 4 → 7 of 13 across three days of fixes, and on real targets one high plus a handful of medium and low findings. Each design choice had a cost. The safety guard raised 455 approval gates in two hours. The honesty check rejected one real bug four times because the server escaped the slashes in its JSON. In one run, workers spent 106 of 346 steps re-reading their own files. Caveats: these are single runs, and models likely remember Juice Shop from training.",
+  "steal": "Run a cheap swarm on a different model for breadth, and let only code-run replays with a negative control turn a lead into a finding.",
+  "url": "https://medium.com/@dasokkk/talat-engineering-an-ai-pentest-swarm-and-what-it-actually-found-5fb801ec9483",
+  "sourceLabel": "Kerem Kaan Dasmaz",
+  "date": "2026-11-08",
+  "level": "Advanced",
+  "topic": "Architecture"
  }
 ];
 
