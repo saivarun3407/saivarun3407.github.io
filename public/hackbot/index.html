@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 125 cards</span>
+ <span class="metric-rest" id="metricRest">/ 129 cards</span>
  </div>
  </div>
 
@@ -2596,6 +2596,40 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h110-securityinfinity-finding-store",
+  "kindLabel": "Architecture",
+  "title": "Shared finding store, verify before report",
+  "headline": "Shared finding store, verify before report",
+  "body": "SecurityInfinity's orchestrator runs specialized recon, web/API and secrets agents in parallel over a tool harness. The harness returns structured findings, not raw HTTP. A shared finding store is summarized into each agent's loop, and the orchestrator dispatches follow-ups, for example a new subdomain starts a web-agent run. Every finding gets a verification pass: an IDOR counts only if account A actually gets B's data. Other choices: progressive summarization, a model picked per task, caching, and treating web content as data. This is a vendor post, and the low false-positive claim is theirs.",
+  "steal": "A central finding store with cross-agent dispatch rules, and a separate verification step.",
+  "url": "https://securityinfinity.com/tech/how-we-built-agentic-pentest-scanner",
+  "sourceLabel": "Athul Jayaram, SecurityInfinity",
+  "date": "2026-11-16",
+  "level": "Intermediate",
+  "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h112-sophos-openclaw-runbooks",
+  "kindLabel": "Safety & control",
+  "title": "Runbooks as skills behind egress walls",
+  "headline": "Runbooks as skills behind egress walls",
+  "body": "Sophos's red team ran OpenClaw with standard red-team tools on a real legacy on-prem network, kept away from its crown-jewel cloud workloads. Strict ingress and egress controls were designed around the \"lethal trifecta\" (untrusted input, sensitive data, a way out). The agent used only in-house skills built from the team's documented procedures, with a lightweight human approval step. The test was deliberately noisy, not stealthy. Results: the agent stayed within its configured boundaries for the whole test. Active Directory recon dropped from three days to three hours, the run produced 23 actionable findings, and the audit trail made report writing much easier. When one attack path was blocked, it proposed spinning up an EC2 GPU instance to crack a hash and did so only after approval. Model refusals over malicious-use concerns added friction throughout.",
+  "steal": "Turn your own runbooks into skills instead of using public ones, make egress the hard boundary, and gate any step that adds new infrastructure behind human approval.",
+  "url": "https://www.sophos.com/en-us/blog/we-let-openclaw-loose-on-an-internal-network-heres-what-it-found",
+  "sourceLabel": "Ross McKerchar, Sophos",
+  "date": "2026-04-09",
+  "level": "Intermediate",
+  "topic": "Safety & control"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -3251,6 +3285,40 @@ const CARDS = [
   "url": "https://arxiv.org/abs/2611.37035",
   "sourceLabel": "Tiantian Sun, Yuyang Xie, Jinlong He and colleagues",
   "date": "2026-11-27",
+  "level": "Advanced",
+  "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h109-anthropic-logic-bugs",
+  "kindLabel": "Evaluation",
+  "title": "Simple agentic review beat fuzzing for logic bugs",
+  "headline": "Simple agentic review beat fuzzing for logic bugs",
+  "body": "Anthropic's Frontier Red Team (Dec 2) built a benchmark of 21 historical logic bugs in SQLite, zstd, brotli and image-png. Agents submit triggering inputs. Grading compares behavior between the unpatched and patched builds, with no feedback during the run. Four techniques were compared: LLM-written fuzz asserts, LLM-driven symbolic execution, agentic code review, and informal correctness proofs. With no hints, agentic review rediscovered 11 of 21, and fuzzing and symbolic execution found none. When given the invariant, agents found 20–21 of 21, so forming the hypothesis is the hard part. Memorization was checked separately.",
+  "steal": "Use a patched-vs-unpatched differential grader, and let the agent choose its tools instead of forcing findings through a fixed pipeline.",
+  "url": "https://www.anthropic.com/research/finding-logic-bugs",
+  "sourceLabel": "Frontier Red Team, Anthropic",
+  "date": "2026-12-02",
+  "level": "Advanced",
+  "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h111-codit-bench-find-vs-fix",
+  "kindLabel": "Evaluation",
+  "title": "Finding bugs is harder than fixing them",
+  "headline": "Finding bugs is harder than fixing them",
+  "body": "Codit-Bench (arXiv 2612.01110, Shanghai Jiao Tong University) turns real GitHub issues and linked PRs into 516 tasks from 39 repositories. Each task has a bounded call graph, a behavioral spec and hidden ground truth. Models use read-only tools with no execution feedback. Scoring checks the predicted faulty functions, and an LLM judge matches the root-cause explanation. Across 11 LLMs, pass rates were 12.02–48.06%. In paired tests, bug-fixing pass rates beat bug-finding by 48–50 points.",
+  "steal": "Score finding separately from fixing, and grade the root-cause explanation, not just the location.",
+  "url": "https://arxiv.org/abs/2612.01110",
+  "sourceLabel": "Yuesong Feng, Zheng Zhang, Haoran Ding and Zhaoguo Wang",
+  "date": "2026-12-01",
   "level": "Advanced",
   "topic": "Evaluation"
  }
