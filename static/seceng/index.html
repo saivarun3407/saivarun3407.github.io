@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 160 research</span>
+ <span class="metric-rest" id="metricRest">/ 164 research</span>
  </div>
  </div>
 
@@ -3484,6 +3484,66 @@ const CARDS = [
   "sourceLabel": "Vaibhav Thakur, Money Forward India",
   "date": "2026-10-05",
   "practice": "Keep attack coverage in a reviewable taxonomy file, and test for over-refusal as well as jailbreaks."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-03-nightfalcon-business-workflow",
+  "kindLabel": "Team practice",
+  "title": "Review the business workflow, not the single service",
+  "headline": "Review the business workflow, not the single service",
+  "body": "Intuit and OpenAI open-sourced NightFalcon, a security-review harness. It builds a code graph across repositories and follows business workflows, for example a maker-checker reimbursement where the amount changes after approval. It scores candidates with CVSS. Higher-severity findings go to separate agents that debate them and can reject, narrow, or leave a question. Then it tries a proof-of-concept test and writes Markdown/JSON/SARIF reports. If a repo can't be downloaded, the review stops. Of closed findings, 87% were confirmed real and fixed. Authorization gaps were about 3 in 10.",
+  "url": "https://www.intuit.com/blog/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/",
+  "sourceLabel": "Abhinav Verma, Intuit",
+  "date": "2026-12-03",
+  "practice": "Pick one cross-service business rule and find which service actually enforces it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-03-grav-oss-scanner-advisories",
+  "kindLabel": "Team practice",
+  "title": "99 AI findings became 22 advisories",
+  "headline": "99 AI findings became 22 advisories",
+  "body": "Grav's maintainer enrolled in Anthropic's opt-in OSS Scanner. He gave it a Dockerfile and a threat model built on SECURITY.md trust boundaries. The first report had 99 findings (1 critical, 35 high). He re-ran all 112 reproducer scripts against the scanned commit and the dev branch, and 106 reproduced on both. Grouping by root cause gave 22 advisories (1 critical, 18 high, 3 moderate). The scan also showed that an August advisory claimed a fix that never landed. Before release: reproducers re-run clean, 2,638 tests passed, and a 500+ page crawl diff.",
+  "url": "https://getgrav.org/blog/oss-scanner-security-releases",
+  "sourceLabel": "Andy Miller, Grav",
+  "date": "2026-10-31",
+  "practice": "Give AI scanners your threat model, and re-run every reproducer before filing anything."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-03-redhat-networkpolicy-loop",
+  "kindLabel": "Team practice",
+  "title": "A policy you haven't tested is only intent",
+  "headline": "A policy you haven't tested is only intent",
+  "body": "Red Hat's zero trust validated pattern for OpenShift treats every NetworkPolicy as unproven until it goes through a loop. Design the flows and draft default-deny plus per-pod allow rules. Test on a live cluster: verify every flow and force pod restarts. Commit to Git so Argo CD syncs only the verified state. Watch real traffic against intent in Advanced Cluster Security, and repeat when components change. The loop exists because of failures they saw repeatedly: per-pod rules without a default-deny base, egress left open (cluster-wide DNS, API server, internet), and behavior that depends on the CNI. In their live demo, a rogue pod reached Vault, ACS central and the internet, while only the database had its own ingress policy.",
+  "url": "https://www.redhat.com/en/blog/closing-loop-network-policy-intent-verified-reality",
+  "sourceLabel": "Przemysław Roguski, Red Hat",
+  "date": "2026-09-10",
+  "practice": "Before you trust a namespace's policies, launch a throwaway pod there and try DNS, the API server, another namespace and the internet."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-03-vanta-authz-platform",
+  "kindLabel": "Team practice",
+  "title": "Choosing the authz engine is the start, not the platform",
+  "headline": "Choosing the authz engine is the start, not the platform",
+  "body": "Vanta's authorization started as GraphQL Shield rules. Those grew into hundreds of hard-to-test expressions that mixed enforcement with business logic. Vanta adopted an external engine and built a platform layer on top. Org roles (Admin, Editor, Collaborator) set the baseline, and resource roles (Owner, Reviewer, Viewer) with inheritance set precise access. The platform handles enforcement, data sync and inheritance. Permission matrices are generated from declarative policy and land with tests in the same PR. An authorization audit checked that enforcement matched policy. Posted Apr 16, 2026.",
+  "url": "https://www.vanta.com/resources/how-we-built-authorization-as-a-platform-lessons-from-scaling-fine-grained-access-controls-at-vanta",
+  "sourceLabel": "Eeshan Agarwal, Vanta",
+  "date": "2026-04-16",
+  "practice": "Generate your permission matrix from policy code and review it with every change."
  }
 ];
 
