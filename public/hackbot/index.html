@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 132 cards</span>
+ <span class="metric-rest" id="metricRest">/ 135 cards</span>
  </div>
  </div>
 
@@ -2664,6 +2664,40 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h117-palanco-swarm-ranking",
+  "kindLabel": "Architecture",
+  "title": "Rank pentest swarms by coordination and default controls",
+  "headline": "Rank pentest swarms by coordination and default controls",
+  "body": "José Ramón Palanco (Plexicus) checked 21 repositories against their code and docs and kept ten multi-agent pentest frameworks. He ranked them by coordination depth, maintenance and adoption, not by findings (an editorial ranking, not a benchmark). The patterns: Strix's root agent only coordinates. PentAGI has about 13 roles with supervision off by default. ARTEX's planner wakes on graph changes and hands intents to workers. Cairn is a pure blackboard. RedAmon runs bounded parallel teams with per-member approvals. Shannon is a fixed pipeline with per-class specialists. A recurring gap is scope written as text, with budgets off.",
+  "steal": "Choose a coordination pattern on purpose, and ship the scope gate, budgets and approvals on by default.",
+  "url": "https://www.jpalanco.com/en/2026-12-03-ten-open-source-ai-swarm-pentest-tools/",
+  "sourceLabel": "José Ramón Palanco, Plexicus",
+  "date": "2026-12-03",
+  "level": "Intermediate",
+  "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h118-anthropic-honeytokens",
+  "kindLabel": "Safety & control",
+  "title": "Tripwires that stop an agent the moment it reads out of scope",
+  "headline": "Tripwires that stop an agent the moment it reads out of scope",
+  "body": "Anthropic's Frontier Red Team pairs honeytokens with refusal strings. An inference hook scans every prompt and aborts the completion as soon as a planted token enters the agent's context, so the agent is stopped when it reads the token, not just flagged when it uses it. Tokens go where agents shouldn't be: unshared directories, Kubernetes secret keys, forbidden hostnames. On the Siren eval (over 1,700 sandbox-escape scenarios), the tokens would have stopped about 93% of escapes with no false positives. The misses were agents that never probed, or tokens hidden by truncated output. An open-source Rust reference is released.",
+  "steal": "Plant per-org out-of-scope tokens around our bot's targets and kill the run as soon as one is read.",
+  "url": "https://www.anthropic.com/research/honeytokens",
+  "sourceLabel": "Frontier Red Team, Anthropic",
+  "date": "2026-12-03",
+  "level": "Intermediate",
+  "topic": "Safety & control"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -3372,6 +3406,23 @@ const CARDS = [
   "date": "2026-11-08",
   "level": "Advanced",
   "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h116-hyenas-audit-units",
+  "kindLabel": "Research paper",
+  "title": "Audit units, shared context and a Scan-Validate-Prove funnel",
+  "headline": "Audit units, shared context and a Scan-Validate-Prove funnel",
+  "body": "Hyenas (Microsoft, Microsoft Research, ASU, UCSD) scales vulnerability discovery to whole repositories in four stages: Prepare (scope, threat model, past vulns), Scan, Validate (static) and Prove (dynamic). It picks complementary auditors per function and tracks function-auditor \"audit units\" for coverage. Cross-function context is built once and shared with every auditor and the validator. Scan, Validate and Prove are interleaved by priority to balance covering more code against confirming candidates. The authors report 266 CVEs (73.7% critical/high) from Windows CI/CD and open source including Linux, and 91% on CyberGym.",
+  "steal": "Track coverage as (target, auditor) units, and schedule validation and discovery from one priority queue.",
+  "url": "https://arxiv.org/abs/2612.04546",
+  "sourceLabel": "Han et al., Microsoft, Microsoft Research, ASU and UCSD",
+  "date": "2026-12-02",
+  "level": "Advanced",
+  "topic": "Research paper"
  }
 ];
 
