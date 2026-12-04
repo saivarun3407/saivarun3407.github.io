@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 164 research</span>
+ <span class="metric-rest" id="metricRest">/ 168 research</span>
  </div>
  </div>
 
@@ -3544,6 +3544,66 @@ const CARDS = [
   "sourceLabel": "Eeshan Agarwal, Vanta",
   "date": "2026-04-16",
   "practice": "Generate your permission matrix from policy code and review it with every change."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-04-figma-multiplayer-agent",
+  "kindLabel": "Team practice",
+  "title": "Agent credentials should only work from the sandbox they were issued to",
+  "headline": "Agent credentials should only work from the sandbox they were issued to",
+  "body": "Figma's security engineers explain how they contain agents in Figma Make and the Figma agent. Every prompt gets a short-lived, signed token with a capability profile. Services outside the sandbox enforce it with YAML policies. File scope is enforced in the central permissions system, so shared helper functions can't skip the check. Request bodies only go to allowlisted hosts. Each editor gets their own sandbox per file, and credentials arrive just in time with each prompt. An egress proxy swaps an encrypted token for the real one, which stopped copied tokens being reused for LLMjacking.",
+  "url": "https://www.figma.com/blog/how-we-secure-figmas-multiplayer-agent-platform/",
+  "sourceLabel": "Griffin Choe, Nick Frost and Max Serrano, Figma",
+  "date": "2026-12-02",
+  "practice": "Log which capabilities each agent token actually uses, then narrow its profile in shadow mode before you enforce."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-04-hexpm-incident",
+  "kindLabel": "Team practice",
+  "title": "Your error reporter is a code path attackers can reach",
+  "headline": "Your error reporter is a code path attackers can reach",
+  "body": "On Nov 23, 2026, an attacker sent 69 requests and got command execution on six hex.pm web servers. Traffic was blocked and a patched build was deployed within about 20 minutes. The root cause (CVE-2026-129514) was a parser that decoded unauthenticated Erlang-term bodies before routing and auth, and let struct values through. Error logging and Sentry then ran library code on them. Database reads weren't logged, so Hex rotated every credential that could have been read and logged everyone out. The fix rejects structs in that one decoder, with more hardening in plug, ecto and db_connection.",
+  "url": "https://hex.pm/blog/security-incident-on-hexpm",
+  "sourceLabel": "Peter Ullrich, Jonatan Männchen and Eric Meadows-Jönsson, Hex",
+  "date": "2026-11-24",
+  "practice": "Never deserialize rich types before authentication, and treat logging of request data as attack surface."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-04-push-threat-hunting",
+  "kindLabel": "Team practice",
+  "title": "Hunt for techniques, then promote validated queries to detections",
+  "headline": "Hunt for techniques, then promote validated queries to detections",
+  "body": "Push Security's research team describes the agentic pipeline behind its browser detections (May 2026, vendor post). A browser \"flight recorder\" keeps event metadata locally. Agents take a TTP knowledge base and new research, write hunt hypotheses and queries, refine them against stored data, and promote validated queries to scheduled jobs. Triage agents hand matches to a deep-analysis agent with whois, URLScan and DOM tools, and other agents write the detections. Humans start hunts and tune them. Push says detections shipped have tripled. When agents miss, the team asks what context they lack.",
+  "url": "https://pushsecurity.com/blog/can-ai-replace-a-threat-researcher-what-we-learned-building-an-agentic-threat-hunting-pipeline",
+  "sourceLabel": "Kelly Davenport, Push Security",
+  "date": "2026-05-12",
+  "practice": "Back-test every agent-written hunt query against stored telemetry before you schedule it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-04-secops-purple-team",
+  "kindLabel": "Team practice",
+  "title": "Validate detections from the rule backwards, and prove each stage",
+  "headline": "Validate detections from the rule backwards, and prove each stage",
+  "body": "A practitioner's purple-team agent reads Sigma rules backwards to generate labelled, Sysmon-shaped synthetic events instead of running attack tools. Rule retrieval combines structured filters, a keyword index and a local vector store using Reciprocal Rank Fusion. Code, not the model, builds each event, tags it with a run marker, blocks any batch with an unmarked event, and allowlists ingest as the only write. It also confirms the events became searchable before judging a detection. Human approval gates live ingestion (enforced in the workflow, not yet at the API). \"Nothing fired\" is broken out by failure stage.",
+  "url": "https://security.googlecloudcommunity.com/google-security-operations-2/how-we-built-an-agentic-purple-team-system-for-detection-validation-in-google-secops-8124",
+  "sourceLabel": "Kumar Sashank Ghanta and colleagues",
+  "date": "2026-08-18",
+  "practice": "Tag synthetic test telemetry with a run marker, and prove it is searchable before you call a detection broken."
  }
 ];
 
