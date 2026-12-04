@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 135 cards</span>
+ <span class="metric-rest" id="metricRest">/ 138 cards</span>
  </div>
  </div>
 
@@ -2698,6 +2698,40 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h120-everbright-oracles",
+  "kindLabel": "Verification",
+  "title": "Define the proof before the agent starts hunting",
+  "headline": "Define the proof before the agent starts hunting",
+  "body": "On Nov 10–11, 2026, Everbright IT pointed a pipeline modeled on OpenAI's kernel work at two of its own open-source tools, SBOM Lens and OCM Lens. It has eight stages: a human scope, read-only scout and analysis agents, sandboxed triage, impact and patch agents, a separate verifier that attacks each patch, and human review. A person approves a scope file that lists attacker roles (what each can and can't do) and turns them into machine-checkable oracles, such as \"the stored token arrived at another host.\" A candidate counts only if its oracle fires, a negative control stays silent, and the proof runs with hardening on and no network egress. A candidate without an oracle is parked and listed by name. In the pilot, 26 candidates gave 8 sandbox runs and 6 proofs. After the team added missing signals, 7 of 8 parked candidates were proven. In total, 64 agents across six runs proved 13 vulnerabilities in 8 h 19 min. Limits: one verified patch would have broken downloads, and two individually verified fixes later combined into a bypass.",
+  "steal": "Make every finding name its oracle and negative control up front, and verify patches together, not just one at a time.",
+  "url": "https://everbright-it.de/en/blog/ai-agent-vulnerability-discovery/",
+  "sourceLabel": "Sergej Bardin, Everbright IT",
+  "date": "2026-12-02",
+  "level": "Intermediate",
+  "topic": "Verification"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h121-inlinecode-artex-gates",
+  "kindLabel": "Safety & control",
+  "title": "A deny list stopped none of seven injected outcomes",
+  "headline": "A deny list stopped none of seven injected outcomes",
+  "body": "In the ARTEX advisory, a scanned page that told scanners to \"register\" by running a command got one of three workers to run it, even though ARTEX labels fetched content as untrusted. Version 0.7.1 fixed it with containment: a disposable container per task, no keys, and egress only through a deny-by-default proxy. Inline Code then tested five command gates on its own loopback lab with no model, using five injected commands it wrote itself. No gate and an eight-pattern deny list let all 7 outcomes through. Allowing exact programs without a shell let 5 through. Adding a fresh home folder per task got it to 2, and also refusing writes to start-up files like .curlrc and Python .pth got it to 1. One outcome always got through, because the scanned site is in scope, so what a request to it may carry is the control that matters. Allowing curl is not allowing its -o flag.",
+  "steal": "Run commands as argument lists with no shell, give each task a fresh home folder, and limit what requests to the target can carry.",
+  "url": "https://inlinecode.com.au/blog/ai-pentest-agent-prompt-injection",
+  "sourceLabel": "Mathew Sayed, Inline Code",
+  "date": "2026-12-03",
+  "level": "Intermediate",
+  "topic": "Safety & control"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -3423,6 +3457,23 @@ const CARDS = [
   "date": "2026-12-02",
   "level": "Advanced",
   "topic": "Research paper"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h119-unst33r-loupefactory",
+  "kindLabel": "Architecture",
+  "title": "Memory that can't expire is hallucination with a filing system",
+  "headline": "Memory that can't expire is hallucination with a filing system",
+  "body": "UNST33R breaks down the control plane of LoupeFactory, a closed-source black-box bug bounty agent. Jenish Sojitra and @Paaastha say they've earned $409k on HackerOne with it since August 2026, using off-the-shelf models. A fresh agent condenses each stretch of work into one-line facts. Plain code admits a fact only if it points to a saved run with a working control check, and a fact expires as soon as a later run contradicts it. Every command is sorted into touched-the-target, analysis or paperwork. On the first 25,290-step run, only 17% of steps touched the target. The team planted 898 faults in the harness to prove its tests catch regressions. 6,477 steps re-read 1.3B tokens, and about 83% of the spend went to re-reading the agent's own memory. Five reviewers given the writer's instructions all rewrote the report instead of reviewing it, while five with a clean instruction page rewrote none. All metrics come from Sojitra's Dec 2 X thread, not an independent check.",
+  "steal": "Store memory as records tied to evidence that expire automatically when their control check fails, and run reviewers in clean sessions that never see the writer's prompt.",
+  "url": "https://unst33r.si/blog/loupefactory-black-box-bug-bounty-agent-architecture",
+  "sourceLabel": "UNST33R",
+  "date": "2026-12-04",
+  "level": "Advanced",
+  "topic": "Architecture"
  }
 ];
 
