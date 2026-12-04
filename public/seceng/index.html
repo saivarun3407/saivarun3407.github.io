@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 168 research</span>
+ <span class="metric-rest" id="metricRest">/ 169 research</span>
  </div>
  </div>
 
@@ -3604,6 +3604,21 @@ const CARDS = [
   "sourceLabel": "Kumar Sashank Ghanta and colleagues",
   "date": "2026-08-18",
   "practice": "Tag synthetic test telemetry with a run marker, and prove it is searchable before you call a detection broken."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "SecEng",
+  "kind": "post",
+  "id": "seceng-2026-12-04-google-confused-deputy-ctf",
+  "kindLabel": "Team practice",
+  "title": "A prompt rule cut breaches nearly 80% and still wasn't a boundary",
+  "headline": "A prompt rule cut breaches nearly 80% and still wasn't a boundary",
+  "body": "Google's AI Red Team ran an open-box Confused Deputy CTF against a Gemma email agent with two tools, one that fetches a secret and one that sends replies. Players made 848 attack attempts at DEF CON 34 AI Village, 0x0G and with internal teams. With no rules, 15.2% of attempts breached. A negative rule brought that to 3.2%, and adding anti-override rules brought it to 2.1%. That nearly 80% drop looks safe before launch, but forged delimiters, ciphers and fake system annotations still leaked the full flag. A separate tool-less pre-execution filter held breaches to 0.8%: 2 yes/no side-channel answers and no full-flag leaks. When the 464 distinct Level 1–3 emails were replayed against it, the filter stopped 450 (97%) before they reached the agent, and none got the agent to call get_secret(). The CTF is open-sourced.",
+  "url": "https://bughunters.google.com/blog/defending-the-confused-deputy",
+  "sourceLabel": "David Szabo, Google AI Red Team",
+  "date": "2026-12-03",
+  "practice": "Put a tool-less classifier in front of any agent that reads untrusted input, and enforce a deterministic rule that a send can't follow a secret read."
  }
 ];
 
