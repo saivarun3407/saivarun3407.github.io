@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 140 cards</span>
+ <span class="metric-rest" id="metricRest">/ 141 cards</span>
  </div>
  </div>
 
@@ -3508,6 +3508,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Put the LLM outside the trusted computing base"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h124-xbow-chrome-full-chain",
+  "kindLabel": "Case study",
+  "title": "Six days to a Chrome full chain: humans steer, agents dig",
+  "body": "XBOW's team of four researchers worked with GPT-5.6 Sol and its predecessors, all publicly available models with no special security access, to build a Chrome full-chain exploit that takes over a Windows machine from an ordinary web page. It won a $250,000 Google bounty, the first under Google's new 2026 rules, and all three bugs are now fixed. The agents searched Chrome's source, tested ideas, built proofs of concept and wrote the first exploit drafts. The humans set strategy, chose where to look, checked the agents' work and redirected them. Google already knew about one bug in their first chain, so it was disqualified. The key human decision was to build the chain as three independent parts, each with an alternative, so a reported bug could be swapped out. The awarded chain was built in six days, from August 2 to 7, using $40,000 of compute. XBOW thinks agents could find each of the three bugs on their own within a year.",
+  "steal": "Design each exploit chain as interchangeable stages with backups, and keep a human checkpoint for choosing targets and checking the agents' work.",
+  "url": "https://xbow.com/blog/xbow-built-a-chrome-full-chain-exploit",
+  "sourceLabel": "Oege de Moor, XBOW",
+  "date": "2026-10-13",
+  "level": "Advanced",
+  "topic": "Case study",
+  "headline": "Six days to a Chrome full chain: humans steer, agents dig"
  }
 ];
 
