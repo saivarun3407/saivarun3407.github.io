@@ -3628,7 +3628,7 @@ const CARDS = [
   "id": "seceng-2026-12-05-mitiga-detector-timeouts",
   "kindLabel": "Team practice",
   "title": "A detector that times out looks exactly like a clean day",
-  "body": "Mitiga's CloudTrail detectors on Spark started going over their execution budgets. Runs that get killed return nothing, which looks the same as no attack. Two months of manual tuning became 34 rules, each with the conditions under which it stops being safe. An agent plans per detector, applies the rules, then has to pass separate data-engineering, cost and filter-behavior gates plus a before/after run with identical output. A human merges. More than 300 detectors upgraded; the ones that improved run 15–60% faster. Their latency percentiles hid the killed runs, because terminated jobs never reached the metrics store.",
+  "body": "Mitiga's CloudTrail detectors on Spark started going over their execution budgets. A run that gets killed returns nothing, which looks the same as no attack. Two months of manual tuning became 34 rules, each listing the conditions under which it stops being safe. An agent plans a change per detector and applies the rules. Each change must then pass separate data-engineering, cost and filter-behavior gates, plus a before/after run with identical output, and a human merges it. More than 300 detectors were upgraded, and the ones that improved run 15–60% faster. Their latency percentiles hid the killed runs, because terminated jobs never reached the metrics store.",
   "url": "https://www.mitiga.io/blog/detection-engineering-data-engineering-problem",
   "sourceLabel": "Yafit Shayo, Mitiga",
   "date": "2026-10-06",
@@ -3643,9 +3643,9 @@ const CARDS = [
   "id": "seceng-2026-12-05-databricks-5400-npm",
   "kindLabel": "Team practice",
   "title": "Trusted publishing proves where a package came from, not that it's safe",
-  "body": "Databricks Threat Research analyzed about 5,400 malicious npm packages published Dec 2025–Oct 2026. Compromised legitimate packages are 7% of the set but over 99% of downloads. 54% use a lifecycle script, so blocking install scripts covers about half. 85% of the trusted-published packages in the set were compromises pushed from hijacked CI. 38% talk to legitimate services, so domain reputation doesn't help. The registry's security takedown comes at a median of 7 days. A distinct class of activity targets MCP hosts and AI assistant config.",
+  "body": "Databricks Threat Research analyzed about 5,400 malicious npm packages published from Dec 2025 to Oct 2026. Compromised legitimate packages are 7% of the set but over 99% of downloads. 54% use a lifecycle script, so blocking install scripts covers about half. 85% of the trusted-published packages in the set were compromised real packages, which the authors tie to attackers moving to CI after npm revoked long-lived tokens. 38% talk to legitimate services, so domain reputation doesn't help. The registry's security takedown comes at a median of 7 days. A distinct class of activity targets MCP hosts and AI assistant config.",
   "url": "https://www.databricks.com/blog/what-5400-malicious-npm-packages-reveal-about-software-supply-chain-risk-2026",
-  "sourceLabel": "Rizzo, Sakkos and Ropek, Databricks Threat Research",
+  "sourceLabel": "Alessandra Rizzo, Panos Sakkos and Ariel Ropek, Databricks Threat Research",
   "date": "2026-11-23",
   "practice": "Diff lifecycle scripts between dependency versions (78% of compromised versions add or change one), allowlist build egress, and watch AI assistant config the way you watch SSH keys.",
   "headline": "Trusted publishing proves where a package came from, not that it's safe"
@@ -3658,11 +3658,11 @@ const CARDS = [
   "id": "seceng-2026-12-05-tanstack-postmortem",
   "kindLabel": "Team practice",
   "title": "The pipeline was the way in, and no token was stolen",
-  "body": "On May 11, 2026, 84 malicious versions of 42 @tanstack packages went out in about six minutes through TanStack's own release workflow. The postmortem traces three chained CI weaknesses: a pull_request_target workflow that ran fork code, an Actions cache poisoned across the fork/base boundary and later restored by the release job, and an OIDC token minted on the runner. A StepSecurity researcher spotted it within 20–26 minutes. Fixes already landed: pull_request_target removed, release caches dropped, every action pinned to a SHA, and non-SMS 2FA. zizmor and CODEOWNERS on .github are planned.",
+  "body": "On May 11, 2026, 84 malicious versions of 42 @tanstack/* packages went out to npm in about six minutes. A renamed fork opened a PR that triggered a pull_request_target workflow, which ran fork code in the base repo's cache scope and saved a poisoned pnpm store under the key the release workflow would restore. When the release job next ran on main, malware from that cache ran during the test and cleanup phase. It minted an OIDC publish token from the job's own id-token: write permission and published straight to npm. The workflow's real publish step was skipped because tests failed. No npm tokens were stolen, and the publish workflow itself wasn't compromised. StepSecurity spotted it publicly within about 20–26 minutes. Setting permissions: contents: read doesn't stop cache writes.",
   "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem",
-  "sourceLabel": "Tanner Linsley, TanStack (follow-up: tanstack.com/blog/incident-followup)",
+  "sourceLabel": "Tanner Linsley, TanStack",
   "date": "2026-05-11",
-  "practice": "Treat CI caches as a trust boundary: no fork-triggered job should write a cache your release job restores.",
+  "practice": "Treat the Actions cache and fork PRs as trust boundaries: no pull_request_target with fork code, separate caches for release jobs, and an alert on publishes that don't come from the defined publish step.",
   "headline": "The pipeline was the way in, and no token was stolen"
  }
 ];
