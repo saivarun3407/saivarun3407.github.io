@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 138 cards</span>
+ <span class="metric-rest" id="metricRest">/ 140 cards</span>
  </div>
  </div>
 
@@ -1400,6 +1400,23 @@ const CARDS = [
   "date": "2026-11-30",
   "level": "Basic",
   "topic": "Case study"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h122-apis-review",
+  "kindLabel": "Research paper",
+  "title": "Agents ace single steps and get lost between them",
+  "body": "Five CSUSB researchers reviewed 111 experimental studies from 2025–2026 and built the Autonomous Penetration Intelligence Stack (APIS): seven stages from recon to persistence, plus layers for decision-making and multi-agent cooperation and for defensive evaluation. Success at single stages doesn't carry end to end; they cite PentestEval at 31% end-to-end success. Agents work from stale or misfiled assets, credentials, sessions and routes, and treat plausible output as proof. APIS is a reference architecture, not a tested system.",
+  "steal": "A typed, provenance-tracked state store (source, owner, allowed target, expiry for each credential or asset), effect checks run by something other than the acting model, and measured cleanup.",
+  "url": "https://www.mdpi.com/2624-800x/6/6/218",
+  "sourceLabel": "Kirk et al., Journal of Cybersecurity and Privacy (MDPI)",
+  "date": "2026-12-01",
+  "level": "Basic",
+  "topic": "Research paper",
+  "headline": "Agents ace single steps and get lost between them"
  },
  {
   "mode": "research",
@@ -3474,6 +3491,23 @@ const CARDS = [
   "date": "2026-12-04",
   "level": "Advanced",
   "topic": "Architecture"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h123-agentic-security-sok",
+  "kindLabel": "Architecture",
+  "title": "Put the LLM outside the trusted computing base",
+  "body": "A hands-on systematization that tests ten static, dynamic, cloud, orchestration and AI red-team tools inside unattended pipelines and scores them on an Integration Friction Index. It models agents as stochastic LLM policies wrapped by a deterministic mediator, and derives these rules: long sessions lose evidence, so short-lived sub-agents with summaries go further; two-stage verdict cascades help only when the scorers' errors aren't correlated; logging \"couldn't evaluate\" as \"attack failed\" skews results. It also argues scope enforcement can't live in a system prompt. Its example platform, Inspectra, marks each mechanism as shipped, partial or planned.",
+  "steal": "A deterministic mediator that filters what actually runs, and \"unscorable\" recorded as its own outcome.",
+  "url": "https://arxiv.org/abs/2608.21423",
+  "sourceLabel": "Noumi, Nowshin, Nipu, Mahmood, Hossain and Mridha (arXiv 2608.21423)",
+  "date": "2026-08-16",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Put the LLM outside the trusted computing base"
  }
 ];
 
