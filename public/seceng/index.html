@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 172 research</span>
+ <span class="metric-rest" id="metricRest">/ 176 research</span>
  </div>
  </div>
 
@@ -3664,6 +3664,66 @@ const CARDS = [
   "date": "2026-05-11",
   "practice": "Treat the Actions cache and fork PRs as trust boundaries: no pull_request_target with fork code, separate caches for release jobs, and an alert on publishes that don't come from the defined publish step.",
   "headline": "The pipeline was the way in, and no token was stolen"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-06-datadog-mitigeddon",
+  "kindLabel": "Team practice",
+  "title": "Most CVEs never touch you, and the ones that do move fast",
+  "headline": "Most CVEs never touch you, and the ones that do move fast",
+  "body": "In 2026 so far, well over 100k CVEs have been published. Mitigeddon puts osv.dev, CISA KEV and VulnCheck KEV next to telemetry from thousands of real applications. Of 34k application CVEs, 38% are present in monitored environments, 12% are exploitable and 0.8% are known exploited in the wild. The weaponization clock is shrinking: the median time from disclosure to exploitation fell to 33 days, from 60 in 2025 and 163 in 2024. 17% of exploited vulnerabilities were exploited the same day they were released.",
+  "url": "https://securitylabs.datadoghq.com/articles/introducing-mitigeddon/",
+  "sourceLabel": "Tafani-Dereeper, Krug and Henniart, Datadog Security Labs",
+  "date": "2026-11-23",
+  "practice": "Rank patches by presence, exploitability and KEV status, not CVSS alone."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-06-datadog-entra-access-packages",
+  "kindLabel": "Team practice",
+  "title": "Self-service access is a privilege path",
+  "headline": "Self-service access is a privilege path",
+  "body": "Entra entitlement management bundles roles, groups and data into access packages that users request through My Access. Part 2 of this series shows three ways that becomes escalation. First, a compromised user who is already eligible requests a package that has no approval step. Second, indirect eligibility through self-joinable groups, dynamic groups or owned agent identities. Third, ID Governance roles such as Lifecycle Workflow Administrator can add their own account to an eligible group or change the user attributes that dynamic groups key on. Datadog says the next post will cover hardening and monitoring.",
+  "url": "https://securitylabs.datadoghq.com/articles/entra-access-packages-part-2-escalations/",
+  "sourceLabel": "Katie Knowles, Datadog Security Labs",
+  "date": "2026-12-01",
+  "practice": "Inventory every access package that grants a privileged role, and require approval on it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-06-tob-package-manager-integrity",
+  "kindLabel": "Team practice",
+  "title": "TLS protects the pipe, not the package",
+  "headline": "TLS protects the pipe, not the package",
+  "body": "Trail of Bits built a harness of Docker containers and mitmproxy that plays a compromised package repository and injects code into legitimate packages. It tested 25 package managers this way. Only Go and vcpkg verified every download. npm, Cargo, uv, Bundler and others verified only when a lockfile was present, and pip, Gradle and NuGet needed extra steps. Only Go verified signatures by default, and cpanminus used plain HTTP by default. The author notes the limits: one package, one version and one platform per manager.",
+  "url": "https://blog.trailofbits.com/2026/10/14/package-managers-have-an-integrity-problem/",
+  "sourceLabel": "Keegan Ryan, Trail of Bits",
+  "date": "2026-10-14",
+  "practice": "Commit lockfiles with hashes and enforce verification in CI for every ecosystem you ship."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-06-github-pvr-backlog",
+  "kindLabel": "Team practice",
+  "title": "Opening the inbox is easy, keeping up with it is the hard part",
+  "headline": "Opening the inbox is easy, keeping up with it is the hard part",
+  "body": "GitHub's private vulnerability reporting received 85,520 reports from January to August 2026, which is 8.4× all of 2025. 1.89 million eligible repositories had it turned on by the end of August. Maintainers made more triage decisions than in any previous full year, but reports waiting for triage still grew from 6,256 (28.5%) to 40,440 (37.6%). The share of reports with a first action within 30 days fell to 52.3%, from a 58.4% average in 2024–25. Reports waiting more than 180 days rose from 3,832 to 5,959.",
+  "url": "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github/",
+  "sourceLabel": "Jonathan Evans, GitHub",
+  "date": "2026-11-30",
+  "practice": "Before you open a reporting channel, staff triage for it and set response-time targets."
  }
 ];
 
