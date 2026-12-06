@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 143 cards</span>
+ <span class="metric-rest" id="metricRest">/ 145 cards</span>
  </div>
  </div>
 
@@ -1434,6 +1434,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Open-source agent",
   "headline": "Where does the brain live?"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h128-atlas-9-agent-htb",
+  "kindLabel": "Multi-agent",
+  "title": "Automate the boring loop, keep the hard calls human",
+  "body": "GP Singh built ATLAS, a nine-agent pipeline for Hack The Box practice, after a single looping harness failed: context ballooned and the model mixed old tool output with new findings. Specialist agents now handle recon, planning, enumeration, web, exploit, privilege escalation and reporting, and a planner picks the stage order after recon, with the orchestrator still able to veto impossible routes. Cheap models do the routine parsing; stronger ones handle the reasoning stages. Every risky step pauses on a human checkpoint, with only lower-risk actions auto-approved. Across 12 authorised runs on retired boxes he captured both flags on 7 (58.3%), and he tracks that rate as a portfolio metric.",
+  "steal": "Give each stage its own agent and model tier, and let a state machine veto plans that don't match the facts.",
+  "url": "https://greenbladesec.com/blog/atlas-9-agent-htb-pipeline/",
+  "sourceLabel": "GP Singh",
+  "date": "2026-10-29",
+  "level": "Basic",
+  "topic": "Multi-agent",
+  "headline": "Automate the boring loop, keep the hard calls human"
  },
  {
   "mode": "research",
@@ -2760,6 +2777,23 @@ const CARDS = [
   "date": "2026-12-03",
   "level": "Intermediate",
   "topic": "Safety & control"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h127-gill-hunting-cves",
+  "kindLabel": "Hunting pipeline",
+  "title": "Follow one target all the way through",
+  "body": "Andy Gill's third post on LLM-assisted vulnerability research walks one target all the way through his MCP and fuzzing pipeline. When he wrote the first post he had four CVEs, two of them from before this work; the public list is now at sixteen. He uses two routes: a library-first path that starts with a widely used parser and then checks which products ingest it, and a hardware-first path that compares firmware with a live device. Every finding stays untrusted until it passes four gates, including a compiling proof of concept and a replay in a clean snapshot, and he rewrites each report himself rather than submitting automatically.",
+  "steal": "Split hunts into a library-first path and a hardware-first path, and rewrite every report yourself before it goes out.",
+  "url": "https://blog.zsec.uk/hunting-cves-with-llms/",
+  "sourceLabel": "Andy Gill, ZSec",
+  "date": "2026-12-05",
+  "level": "Intermediate",
+  "topic": "Hunting pipeline",
+  "headline": "Follow one target all the way through"
  },
  {
   "mode": "research",
