@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 141 cards</span>
+ <span class="metric-rest" id="metricRest">/ 143 cards</span>
  </div>
  </div>
 
@@ -1417,6 +1417,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Concepts",
   "headline": "Agents ace single steps but lose the campaign"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h126-karytka-brain-landscape",
+  "kindLabel": "Open-source agent",
+  "title": "Where does the brain live?",
+  "body": "A practitioner tested 12 open-source agentic pentest tools against an app he was authorized to test, and sorted them by one axis: where the reasoning lives. Strix is self-contained, with a root agent that hands work to sub-agents, a rule that every turn ends in a tool call, and PoC-validated findings. HexStrike AI is a tool layer of 150+ tools over MCP with no brain of its own. PentAGI is a platform with memory, per-role models and human-in-the-loop modes. His takeaway: the bottleneck is tool-calling discipline, not security knowledge.",
+  "steal": "Separate the brain from the hands so models and tools can be swapped on their own.",
+  "url": "https://dev.to/mkarytka/the-agentic-pentest-framework-landscape-2026-5e37",
+  "sourceLabel": "Mikalai Karytka, DEV Community",
+  "date": "2026-10-26",
+  "level": "Basic",
+  "topic": "Open-source agent",
+  "headline": "Where does the brain live?"
  },
  {
   "mode": "research",
@@ -3525,6 +3542,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Case study",
   "headline": "Six days to a Chrome full chain: humans steer, agents dig"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h125-metavul-harness-search",
+  "kindLabel": "Evaluation",
+  "title": "Let the harness search for its own better shape",
+  "body": "MetaVul treats a vulnerability-detection agent's scaffolding as something to optimize. It starts from a structured reasoning seed and refines the harness using feedback from paired vulnerable and patched functions. Each round searches every earlier candidate, including its trajectories, logs and metrics, and the loop returns a Pareto set of harnesses instead of a single winner. It was applied to Codex CLI and Claude Code harnesses. It gained up to 23.3 points on validation (Opus 4.6) and 25.8 on held-out PrimeVul (DeepSeek V4 Flash), and a harness tuned on Opus 4.6 lifted Opus 5 by 14.7 points.",
+  "steal": "Score harness changes on paired vulnerable and patched cases, and keep a held-out set.",
+  "url": "https://arxiv.org/abs/2610.40721",
+  "sourceLabel": "Ceka, Garg, Lutz, Zhang, Widyasari, Kaiser and Ray (arXiv 2610.40721)",
+  "date": "2026-10-29",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Let the harness search for its own better shape"
  }
 ];
 
