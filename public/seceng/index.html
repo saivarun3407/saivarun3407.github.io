@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 176 research</span>
+ <span class="metric-rest" id="metricRest">/ 179 research</span>
  </div>
  </div>
 
@@ -3724,6 +3724,51 @@ const CARDS = [
   "sourceLabel": "Jonathan Evans, GitHub",
   "date": "2026-11-30",
   "practice": "Before you open a reporting channel, staff its triage and set response-time targets."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-07-tob-binance-signing",
+  "kindLabel": "Team practice",
+  "title": "After Binance, check what your signing systems can approve",
+  "headline": "After Binance, check what your signing systems can approve",
+  "body": "Binance's November 3 report describes an attacker who reached its wallet-signing service and got valid signatures, with no evidence that private keys leaked. A compromised server that is allowed to request signatures can misuse a protected key without extracting it. An EIP-7702 delegation, a standing instruction that stays in place until the wallet's key changes it, allowed repeated transfers, including of funds deposited after the first theft. Trail of Bits gives four steps, each with a \"verify the result\" test: inventory everything that can request signatures, treat delegation as an administrative privilege, limit damage even if signing is compromised, and detect changes in wallet authority.",
+  "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+  "sourceLabel": "Bansal, Iglesias and Naik, Trail of Bits",
+  "date": "2026-11-06",
+  "practice": "List every service that can request a signature and what it can authorize, then test one compromise path end to end."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-07-datadog-entra-access-packages-defense",
+  "kindLabel": "Team practice",
+  "title": "Securing Entra access packages: protect, detect, respond",
+  "headline": "Securing Entra access packages: protect, detect, respond",
+  "body": "The last part of Datadog's series turns the escalation paths from part 2 into defenses. To protect, limit ID Governance roles such as Catalog Owner and Access Package Manager, keep privileged resources in their own catalogs, require approval and regular reviews on privileged packages, avoid dynamic groups, and never use the \"All users\" policy setting, which lets external users add themselves as guests. To detect, existing role-assignment alerts already catch grants made through access packages; add EntitlementManagement and Lifecycle Workflows audit events to catch tampering set up in advance. To respond, remove the rogue packages, policies, assignments and ID Governance roles.",
+  "url": "https://securitylabs.datadoghq.com/articles/entra-access-packages-part-3-security/",
+  "sourceLabel": "Katie Knowles, Datadog Security Labs",
+  "date": "2026-12-07",
+  "practice": "Alert on \"Update access package assignment policy\" and \"Auto approve access package assignment request\" events."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-07-doyensec-protospector",
+  "kindLabel": "Team practice",
+  "title": "Test Protobuf and gRPC-web inside Burp",
+  "headline": "Test Protobuf and gRPC-web inside Burp",
+  "body": "Doyensec's open-source ProtoSpector adds a tab to Burp that decodes and re-encodes Protobuf messages on the fly. In white-box testing it decodes from .proto schemas compiled to .pb descriptors. In black-box testing, with no schema, it infers the structure and lets you edit fields and preview other types, including in Repeater. With a .pb loaded, you can send any gRPC method to Repeater with the request already structured. Doyensec lists the current limits: only grpc-web and raw Protobuf content types for now, limited persistence for standalone descriptors that can't be edited yet, and an occasionally flaky type preview.",
+  "url": "https://blog.doyensec.com/2026/11/12/protospector.html",
+  "sourceLabel": "Luca Molteni, Doyensec",
+  "date": "2026-11-12",
+  "practice": "On your next gRPC-web target, load the .pb if you have it and compare it with the black-box view."
  }
 ];
 
