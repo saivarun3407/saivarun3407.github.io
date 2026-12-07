@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 145 cards</span>
+ <span class="metric-rest" id="metricRest">/ 148 cards</span>
  </div>
  </div>
 
@@ -1451,6 +1451,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Architecture",
   "headline": "Nine narrow agents beat one agent arguing with itself"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h131-flawfence-agent-loop",
+  "kindLabel": "Architecture",
+  "title": "Observe, hypothesize, test, prove",
+  "body": "Flawfence explains a pentest agent as a language model in a loop with tools and limits. It observes what the target returns, forms a specific hypothesis from it, sends a non-destructive test, and keeps the request, the response and the data reached as proof. If the test fails, it starts over with one more piece of information. The guardrails are part of the product: an imposed perimeter, payloads bounded to the proof, capped throughput and everything logged. Because a model can talk itself into a flaw that doesn't exist, only findings with reproducible proof get reported, and that is enforced as an architecture rule, not a prompt instruction. It's a vendor post, but it's about architecture.",
+  "steal": "Filter the agent's output on reproducible proof in code, not by asking the model.",
+  "url": "https://flawfence.com/blog/en/how-ai-pentest-agent-works/",
+  "sourceLabel": "Thibaud Robin, Flawfence",
+  "date": "2026-10-05",
+  "level": "Basic",
+  "topic": "Architecture",
+  "headline": "Observe, hypothesize, test, prove"
  },
  {
   "mode": "research",
@@ -2794,6 +2811,40 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Verification",
   "headline": "Every finding is a hallucination until it survives the gates"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h129-copilot-multi-reviewer",
+  "kindLabel": "Architecture",
+  "title": "More reviewers, fewer blind spots",
+  "body": "GitHub found that, at a fixed price, several smaller independent reviewers on complementary models often beat one reviewer on a stronger model. If one pass catches a bug with probability p, n independent passes catch it with probability 1 − (1 − p)^n, but repeating the same model hits diminishing returns after about three runs because each model has blind spots. Mixing GPT-6.1 Sol and Claude Opus 5.5 raised the critical bugs caught on ReviewBench from 61.3% to 66.2% at $3 per PR. Findings are merged by vote thresholds, which is cheap and fast, or by an agentic aggregator, which costs more and was higher quality in their tests.",
+  "steal": "Run independent finders on different models, then dedupe with votes or an aggregator that checks each finding.",
+  "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "sourceLabel": "Carderera de Diego and Defoin, GitHub Blog",
+  "date": "2026-11-30",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "More reviewers, fewer blind spots"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h130-mewtwo-scope-guarded-sidekick",
+  "kindLabel": "Open-source agent",
+  "title": "A bug bounty sidekick that won't get you banned",
+  "body": "Mewtwo is an early (v1.2.0) open-source toolkit by an AppSec engineer. Its main check is an authorization matrix: it replays your own traffic as a second account and as an anonymous user, and when a response matches, another user is reading your data. Everything it learns goes into one attack graph per target, which ranks chains to test by hand. Its autonomous mode is rule-based and needs no AI key. It has observe, safe and active levels, request, time and action budgets, and a checkpoint before each phase. It never replays write methods on its own and never submits a report. Every request goes through one scope guard that enforces scope and rate limits and logs everything.",
+  "steal": "Route every request through one scope guard where out-of-scope rules always win and everything is logged.",
+  "url": "https://dev.to/mithunsreeram/i-built-a-bug-bounty-sidekick-that-maps-the-target-as-an-attack-graph-and-wont-get-me-banned-4d64",
+  "sourceLabel": "MithunSreeram, DEV Community (repo: github.com/MithunSreeram/Mewtwo)",
+  "date": "2026-12-07",
+  "level": "Intermediate",
+  "topic": "Open-source agent",
+  "headline": "A bug bounty sidekick that won't get you banned"
  },
  {
   "mode": "research",
