@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 148 cards</span>
+ <span class="metric-rest" id="metricRest">/ 152 cards</span>
  </div>
  </div>
 
@@ -1468,6 +1468,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Architecture",
   "headline": "Observe, hypothesize, test, prove"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h135-chainless-oss-agents-2026",
+  "kindLabel": "Open-source agent",
+  "title": "Open-source pentest agents in 2026, and how to wire a model in",
+  "body": "A late-2026 survey, checked against each project's README, of the main open-source AI pentesting tools: PentestGPT, PentAGI and Strix are active, CAI is archived and frozen, and nuclei's -ai flag writes templates from a prompt but has no bring-your-own model. They use an LLM to plan, run and summarise standard tooling rather than replace it, and most accept a custom OpenAI-compatible endpoint. The post is clear on where the model helps (triage, reading code, drafting checks, reports, state) and where it does not (scope, impact judgement, verification, care with production). It's from a model-API vendor, but the tool comparison is useful.",
+  "steal": "Encode scope in an allow-list at the network, and still reproduce every finding yourself.",
+  "url": "https://dev.to/chainless/ai-for-pentesting-tools-in-2026-open-source-agents-what-they-do-how-to-wire-a-model-in-4k84",
+  "sourceLabel": "Chainless Team, DEV Community",
+  "date": "2026-12-02",
+  "level": "Basic",
+  "topic": "Open-source agent",
+  "headline": "Open-source pentest agents in 2026, and how to wire a model in"
  },
  {
   "mode": "research",
@@ -2849,6 +2866,40 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h133-mulakaluri-agentic-pentest",
+  "kindLabel": "Architecture",
+  "title": "The hardest part wasn't the model",
+  "body": "An engineer describes a three-layer agentic pentest system he pointed at his own infrastructure: a recon agent that maps assets into a knowledge graph, a planning agent that retrieves context with RAG to propose the next step, and a human approval gate before any exploit runs. Attack-chain reasoning was better than he expected. The hard part was keeping the agent's picture of the target consistent across a long assessment. His fix was aggressive grounding: every action has to cite retrieved evidence, and uncited claims trigger another retrieval before the work continues.",
+  "steal": "Ground every agent action in cited evidence, and require a human to approve before any exploit runs.",
+  "url": "https://dev.to/sssmulakaluri/agentic-pentesting-how-i-built-an-ai-system-that-attacks-its-own-infrastructure-2ec7",
+  "sourceLabel": "Srinivasa Sitapavani Srikanth Mulakaluri, DEV Community",
+  "date": "2026-11-25",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "The hardest part wasn't the model"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h134-hackernotes-local-hackbots",
+  "kindLabel": "Architecture",
+  "title": "Small local models hunt well with a better harness",
+  "body": "HackerNotes Ep. 197 argues that the model is only one part of a hunting system. Smaller local models can hunt well when the harness gives them narrow jobs, memory and verifiers, and leaves harder reasoning to a stronger model. Verifiers should be separate from the finder and should demand proof for each bug class, not confidence. The episode also covers the trade-offs of local hardware, privacy and control versus cost, maintenance and orchestration, and notes that recon data is useful even when it doesn't produce a finding.",
+  "steal": "Split hunting into narrow jobs with a separate verifier, and keep recon evidence traceable when you compress it.",
+  "url": "https://blog.criticalthinkingpodcast.io/p/hackernotes-ep-197-local-hackbots-better-harnesses-crowdrecon-and-race-conditions",
+  "sourceLabel": "Critical Thinking Podcast, HackerNotes Ep. 197",
+  "date": "2026-10-22",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Small local models hunt well with a better harness"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -3644,6 +3695,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Let the harness search for its own better shape"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h132-pentestit-discovery-harness",
+  "kindLabel": "Architecture",
+  "title": "No evidence, no finding",
+  "body": "Mayuresh of PenTestIT shares nine tips from building harnesses for agent-driven SAST and DAST. A finding needs evidence a script can check: for SAST, the file, the lines and the call graph; for DAST, the request, the response and the expected output. A second, separate verifier attacks that evidence and never sees the discoverer's reasoning. A third agent gets only the report and builds the proof of concept against a default install it didn't set up, so it can't tailor the environment to the exploit. None of this stops agents from lying; it makes every lie fail a check it cannot pass.",
+  "steal": "Split discovery, verification and proof into three agents, and have non-AI code check the evidence.",
+  "url": "https://pentestit.com/ai-vulnerability-discovery-harness/",
+  "sourceLabel": "Mayuresh, PenTestIT",
+  "date": "2026-11-30",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "No evidence, no finding"
  }
 ];
 
