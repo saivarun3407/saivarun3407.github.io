@@ -2887,15 +2887,15 @@ const CARDS = [
   "category": "Hackbot",
   "id": "hackbot-h134-hackernotes-local-hackbots",
   "kindLabel": "Architecture",
-  "title": "Small local models hunt well with a better harness",
-  "body": "HackerNotes Ep. 197 argues that the model is only one part of a hunting system. Smaller local models can hunt well when the harness gives them narrow jobs, memory and verifiers, and leaves harder reasoning to a stronger model. Verifiers should be separate from the finder and should demand proof for each bug class, not confidence. The episode also covers the trade-offs of local hardware, privacy and control versus cost, maintenance and orchestration, and notes that recon data is useful even when it doesn't produce a finding.",
-  "steal": "Split hunting into narrow jobs with a separate verifier, and keep recon evidence traceable when you compress it.",
+  "title": "Small models hunt well when the harness gives them narrow jobs",
+  "body": "These are show notes from Critical Thinking episode 197. The main lesson is that the harness matters more than the model. Split the work into recon, JavaScript and source analysis, checks for specific bug classes, long-running execution, review and report validation, and smaller models become useful. Fast models read big APKs and bundles, and a stronger model looks only at the few leads worth it. Summaries have to keep the evidence line, or later agents can't prove the data flow. Verifiers sit apart from the finder, with acceptance criteria for each bug class. For example, a callback isn't SSRF until it reaches an internal service. A skill that never ran is a pipeline gap, not a clean target. Running agents locally adds privacy but brings cost, maintenance and orchestration work. Agents need separate queues, endpoint claims and isolated browser sessions, or they overwrite each other's work.",
+  "steal": "Track which specialist checks actually ran on each target, and treat a skipped check as missing coverage.",
   "url": "https://blog.criticalthinkingpodcast.io/p/hackernotes-ep-197-local-hackbots-better-harnesses-crowdrecon-and-race-conditions",
   "sourceLabel": "Critical Thinking Podcast, HackerNotes Ep. 197",
   "date": "2026-10-22",
   "level": "Intermediate",
   "topic": "Architecture",
-  "headline": "Small local models hunt well with a better harness"
+  "headline": "Small models hunt well when the harness gives them narrow jobs"
  },
  {
   "mode": "research",
@@ -3702,16 +3702,16 @@ const CARDS = [
   "kind": "post",
   "category": "Hackbot",
   "id": "hackbot-h132-pentestit-discovery-harness",
-  "kindLabel": "Architecture",
-  "title": "No evidence, no finding",
-  "body": "Mayuresh of PenTestIT shares nine tips from building harnesses for agent-driven SAST and DAST. A finding needs evidence a script can check: for SAST, the file, the lines and the call graph; for DAST, the request, the response and the expected output. A second, separate verifier attacks that evidence and never sees the discoverer's reasoning. A third agent gets only the report and builds the proof of concept against a default install it didn't set up, so it can't tailor the environment to the exploit. None of this stops agents from lying; it makes every lie fail a check it cannot pass.",
-  "steal": "Split discovery, verification and proof into three agents, and have non-AI code check the evidence.",
+  "kindLabel": "Verification",
+  "title": "Make every lie cost the agent a check it can't pass",
+  "body": "Mayuresh's nine tips from building agent-driven SAST and DAST harnesses. No evidence means no finding. SAST claims carry file, lines and a call graph, and DAST claims carry the exact request and response. Plain code checks the evidence, not the model. A separate verifier never sees the finder's reasoning and gets two instructions that only work together: disprove each assertion, and treat a false negative as worse than a false positive. It's calibrated on three control findings, including a real line that doesn't support the claim. One agent builds a default Docker target. A second writes the PoC from the report alone, without seeing the setup. The PoC passes only on an outside signal, such as a planted canary it couldn't have known, a callback from the target's own IP, or a crash. Each PoC runs three times. Other tips: one subagent per subsystem plus a chaining pass, an allowlist of intentional features with a \"holds only if\" condition that still gets tested, escalating to a frontier model after three failed attempts at the PoC gate, an internal-only Docker network with a drift check against the image, and treating code comments and target responses as hostile input.",
+  "steal": "Write proofs blind against a default target, and accept only signals a script checks from outside the PoC.",
   "url": "https://pentestit.com/ai-vulnerability-discovery-harness/",
   "sourceLabel": "Mayuresh, PenTestIT",
   "date": "2026-11-30",
   "level": "Advanced",
-  "topic": "Architecture",
-  "headline": "No evidence, no finding"
+  "topic": "Verification",
+  "headline": "Make every lie cost the agent a check it can't pass"
  }
 ];
 
