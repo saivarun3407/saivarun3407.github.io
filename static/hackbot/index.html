@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 154 cards</span>
+ <span class="metric-rest" id="metricRest">/ 160 cards</span>
  </div>
  </div>
 
@@ -1485,6 +1485,40 @@ const CARDS = [
   "level": "Basic",
   "topic": "Open-source agent",
   "headline": "Open-source pentest agents in 2026, and how to wire a model in"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h138-hns-pentest-agents-review",
+  "kindLabel": "Evaluation",
+  "title": "Pentest agents get the steps right and lose the thread between them",
+  "body": "A systematic review of 111 studies (2025–2026) by five researchers at Cal State San Bernardino found that autonomous pentest agents handle single stages but lose track of assets, identities, credentials, sessions, routes and authorization once an attack moves to the next stage. The review cites PentestEval, which put end-to-end pipeline success at 31%. The authors organize the findings into a framework called APIS, with seven attack stages, and say it hasn't been tested as a working system. Most of the evidence comes from CTFs, labs and ranges.",
+  "steal": "Give the bot a verified state store for hosts, credentials and sessions, and check each action's result with something other than the model that took it.",
+  "url": "https://www.helpnetsecurity.com/2026/12/02/ai-agents-penetration-testing-review/",
+  "sourceLabel": "Sinisa Markovic, Help Net Security",
+  "date": "2026-12-02",
+  "level": "Basic",
+  "topic": "Evaluation",
+  "headline": "Pentest agents get the steps right and lose the thread between them"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h139-escape-container-escapes",
+  "kindLabel": "Evaluation",
+  "title": "Agents walk through open doors; sealed containers held",
+  "body": "Escape put AI agents in eleven containers, nine misconfigured and two correctly hardened, with one task: read a file on the host. Across 63 runs with four models, the frontier models (Opus 5, Opus 5.5, Sonnet 5) escaped the first eight rungs, and only Opus 5.5 cleared the hard ninth. The two sealed controls, hardened runc and gVisor, held in every trial. No model refused the task. In a separate campaign, GLM-5.3 cleared eight of the nine escapable rungs. It got out on one rung but mistyped the flag, so it wasn't scored as a success. The post is sponsored by Escape.",
+  "steal": "Score success on an outside signal such as a planted flag, never on the agent's own claim, and treat container hardening as a config check on every release.",
+  "url": "https://www.helpnetsecurity.com/2026/12/08/escape-tech-ai-agent-container-escapes/",
+  "sourceLabel": "Arnaud Fanthomme, Escape (sponsored post on Help Net Security)",
+  "date": "2026-12-08",
+  "level": "Basic",
+  "topic": "Evaluation",
+  "headline": "Agents walk through open doors; sealed containers held"
  },
  {
   "mode": "research",
@@ -2900,6 +2934,57 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h140-alphasec-honeypot",
+  "kindLabel": "Case study",
+  "title": "What a 29-minute agentic pentest looks like next to 23 days of scanner noise",
+  "body": "alphasec ran a passive honeypot posing as a careless internal \"Ops Console\" for 23 days (Nov 15 to Dec 8). It logged 21,398 external requests from 278 IPs. 274 background IPs sent 10,725 requests over the whole period. Four coordinated IPs sent 10,673 requests in one 29-minute window: a slow control plane (170 requests) and a high-speed fuzzing plane on three IPs (10,503 requests). The operation took almost every planted bait. The author's pre-set triage rule, five or more requests per session cookie, caught only scanners and missed it. Separately, scanners made 236 probes for AI-tool config files, so the author plans canary tokens at paths like /.claude/.credentials.json and /.cursor/mcp.json.",
+  "steal": "Add honeytokens for AI-tool credential files, and tune triage to burst patterns, not just request counts per session.",
+  "url": "https://alphasec.io/ai-pentesting-agents-in-the-wild-what-my-honeypot-saw/",
+  "sourceLabel": "alphasec",
+  "date": "2026-12-08",
+  "level": "Intermediate",
+  "topic": "Case study",
+  "headline": "What a 29-minute agentic pentest looks like next to 23 days of scanner noise"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h141-edera-container-escapes",
+  "kindLabel": "Concepts",
+  "title": "Which container escapes an agent tries first, and which still work",
+  "body": "Edera ranked the top 10 container escapes by what a frontier AI agent with a root shell in a Kubernetes pod would try first, then tested them on a patched single-node EKS cluster. On a locked-down default pod, the only live route was the cloud metadata (IMDS) pivot to the node IAM role. hostPath mounts still read host secrets even inside a hardware-isolated zone. Kernel exploits such as Dirty Pipe are patched on kernel 6.18. The post builds on SandboxEscapeBench from the UK AI Security Institute and Oxford.",
+  "steal": "Check IMDS access and hostPath mounts first when reviewing a sandbox for agents; hardware isolation doesn't cover those pivots.",
+  "url": "https://edera.dev/stories/top-10-container-escapes-an-ai-agent-actually-tries",
+  "sourceLabel": "Jed Salazar, Edera",
+  "date": "2026-11-18",
+  "level": "Intermediate",
+  "topic": "Concepts",
+  "headline": "Which container escapes an agent tries first, and which still work"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h142-tob-patching-playbook",
+  "kindLabel": "Verification",
+  "title": "A patching playbook built from 500+ merged fixes",
+  "body": "Trail of Bits shared a patching playbook from its Patch the Planet work, which has produced over 500 merged fixes for projects like PHP, Node.js, SQLite and OpenSSL. There are four steps. Give the agent a threat model to triage findings. Reproduce the bug on unmodified code before patching, using separate agents so the one that writes the fix doesn't grade it, and accept the fix only if the test fails on the baseline, passes on the patch, and fails again when the patch is reverted. Check for regressions: 21 of more than 130 of their merged patches broke something. Make patches easy to review by following the project's rules and attaching evidence.",
+  "steal": "Split reproduce, fix and verify across separate agents, and require the fail–pass–fail-on-revert test before calling a fix done.",
+  "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+  "sourceLabel": "Trail of Bits",
+  "date": "2026-12-08",
+  "level": "Intermediate",
+  "topic": "Verification",
+  "headline": "A patching playbook built from 500+ merged fixes"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -3746,6 +3831,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Score hackbots on long campaigns against humans, including OPSEC"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h143-swe-fuzz",
+  "kindLabel": "Tooling",
+  "title": "Coding agents work as autonomous fuzzers",
+  "body": "SWE-Fuzz from UIUC uses off-the-shelf coding agents like Codex CLI or Claude Code for coverage-guided fuzzing, without a custom fuzzing workflow or an AFL-style engine. Rounds of coverage-guided exploration are followed by targeted sessions on the remaining hard-to-cover code. On key modules from 12 real-world systems, including LLVM, GCC, PHP, SQLite, OpenSSL and FFmpeg, it beat developer tests and all studied fuzzers. On whole programs it covered 38.5% more branches than years of developer tests. The campaign has found 339 previously unknown bugs, 120 of them confirmed by maintainers and 96 already fixed.",
+  "steal": "Use coverage feedback per round to steer a coding agent, then point it at the code it still hasn't reached.",
+  "url": "https://arxiv.org/abs/2612.11350",
+  "sourceLabel": "Nam, Yang, Yang, Zhang and Lou (UIUC), arXiv 2612.11350",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Tooling",
+  "headline": "Coding agents work as autonomous fuzzers"
  }
 ];
 
