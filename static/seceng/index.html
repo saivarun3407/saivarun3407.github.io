@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 179 research</span>
+ <span class="metric-rest" id="metricRest">/ 183 research</span>
  </div>
  </div>
 
@@ -3769,6 +3769,66 @@ const CARDS = [
   "sourceLabel": "Luca Molteni, Doyensec",
   "date": "2026-11-12",
   "practice": "When an app speaks gRPC-web, load its .proto into the proxy so you test the real fields instead of skipping the API."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-07-synthesia-bouncer",
+  "kindLabel": "Team practice",
+  "title": "Make the security check something the coding agent waits for",
+  "headline": "Make the security check something the coding agent waits for",
+  "body": "Coding agents keep working on a PR until every check is green and every comment is answered. Synthesia's old automated review replied minutes after a push, in a separate issue, so the agent had often moved on, and over half of PRs merged before results arrived. Bouncer, their new security check, runs on every push. Triage combines deterministic rules with a decision model that scores a risk rubric. The model can raise risk but never lower it, and rule hits, model errors and oversized changes all get flagged. A push that passes triage gets a green check in about four seconds, and about 30% of pushes pass today. For flagged pushes the check keeps running while parallel agents (about 34 on average, up to around 170) trace entry points to sinks. Duplicates are merged and each finding is validated. Findings post as inline review comments in about a minute and a half. The check is never required and never goes red. About 72% of findings were fixed inside the PR before merge. Synthesia calls Bouncer a fast signal, not a security approval, and a human stays responsible for every merge.",
+  "url": "https://www.synthesia.io/post/security-as-backpressure-for-coding-agents",
+  "sourceLabel": "Gianluca Brindisi, Synthesia",
+  "date": "2026-12-07",
+  "practice": "Put security feedback in the two places a coding agent already reads, the check status and inline review comments, and flag any push for review when triage is unsure."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-04-aws-credential-daemon",
+  "kindLabel": "Team practice",
+  "title": "Take the cloud keys off the laptop's disk",
+  "headline": "Take the cloud keys off the laptop's disk",
+  "body": "A coding agent running as your user can read anything in plaintext ~/.aws, because file permissions can't tell the agent from you. AWS Credential Daemon (credsd, open source under Apache 2.0) seals long-lived refresh tokens and static keys in the macOS data protection keychain or a Linux TPM 2.0. On a Linux host without a TPM, installation fails instead of downgrading, unless an administrator deliberately chooses a file backend. credsd issues short-lived sessions over a local Unix socket and logs each request with the caller's kernel-reported uid, PID and executable path. That log stays on the host. With Strands Box, an egress gateway gets a session from credsd and signs requests as they leave the sandbox, so the agent only sees placeholder keys. sts:GetScopedCredentials narrows each session when it's issued. The AWS CLI integration is in preview.",
+  "url": "https://aws.amazon.com/blogs/security/introducing-aws-credential-daemon/",
+  "sourceLabel": "Abhi Yadav, Jeff Lombardo and Khaled Sinno, AWS Security Blog",
+  "date": "2026-12-04",
+  "practice": "Treat developer laptops as credential stores. Keep long-lived keys out of plaintext files, and log which process asked for each credential."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-07-google-formbox-template-rce",
+  "kindLabel": "Team practice",
+  "title": "Four small sins made one $75,000 RCE",
+  "headline": "Four small sins made one $75,000 RCE",
+  "body": "Simon Koeck followed a CSP entry on the YouTube blog to Formbox, a Google forms app on services.google.com that was also reachable through www.google.com. Formbox compiled submitted answers as Django templates. A custom csp_render tag let him render a second parameter as a fresh template. From objects in the template context he reached pathlib, sys.modules and the garbage collector, and pulled a Datastore token. Form definitions stored in Datastore were passed to eval(), so writing one gave code execution. The service account had 58 permissions in its project. Code execution needed all four defects: user input compiled as a template, powerful objects in the template context, eval() on stored form definitions, and a broad service account. Google's fix closes the first link by treating answers as plain text. He reported it on Aug 31, the $75,000 reward was decided on Oct 15, and it was marked fixed on Nov 26.",
+  "url": "https://simonkoeck.com/writeups/google-formbox-django-template-rce",
+  "sourceLabel": "Simon Koeck",
+  "date": "2026-12-07",
+  "practice": "In code review, flag any template built from user input and any eval of stored data. Scope service accounts so one bug doesn't become a cloud foothold."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-02-arcticwolf-agentic-intrusions",
+  "kindLabel": "Team practice",
+  "title": "Same tradecraft, timeline in seconds",
+  "headline": "Same tradecraft, timeline in seconds",
+  "body": "Since October 2026, Arctic Wolf has tracked threat actors using agentic pentest frameworks: ARTEX, PentAGI, CyberStrikeAI, CAIRN and Redamon. Across 54.6 million network observations from October to November, activity came in bursts that often spread to another host or service within minutes. In confirmed intrusions, the steps between discovery, credential use, service probing and data access were often seconds apart. In one AWS sequence, access-denied calls involving several IAM users were followed seven seconds later by use of an EC2 instance-role identity. In another, a production application secret was retrieved and then modified 16 times. The initial access methods and techniques weren't new, and successful access came from only a small subset of the activity. Arctic Wolf's detections caught web shells, malicious web-server commands and malicious outbound communications regardless of which model was behind them.",
+  "url": "https://arcticwolf.com/resources/blog/agentic-intrusions-in-the-wild/",
+  "sourceLabel": "Arctic Wolf Labs",
+  "date": "2026-12-02",
+  "practice": "Detect the behavior, not the model behind it. Shrink exposed admin surfaces, and keep durable credentials out of config and telemetry."
  }
 ];
 
