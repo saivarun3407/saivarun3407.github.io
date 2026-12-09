@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 183 research</span>
+ <span class="metric-rest" id="metricRest">/ 187 research</span>
  </div>
  </div>
 
@@ -3829,6 +3829,66 @@ const CARDS = [
   "sourceLabel": "Arctic Wolf Labs",
   "date": "2026-12-02",
   "practice": "Detect the behavior, not the model behind it. Shrink exposed admin surfaces, and keep durable credentials out of config and telemetry."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-08-hashicorp-bot-timeline",
+  "kindLabel": "Team practice",
+  "title": "#190 Your bot accounts can already push to main",
+  "headline": "#190 Your bot accounts can already push to main",
+  "body": "On Dec 5, two compromised HashiCorp bot accounts pushed secret-stealing workflows to 12 hashicorp repositories. Working only from GitHub's public metadata and source, StepSecurity shows the attacker changing technique six times in about 80 minutes. It ran a harmless \"echo hello\" canary, and after a second run was held for approval it switched to payloads that never contact an outside host. The compromised accounts could already write to a default branch and a release branch of Vault, though every malicious commit went to a new branch. Every attacker commit from the Vault bot used an author email that appears on no default-branch commit on GitHub. HashiCorp's investigation (HCSEC-2026-64) is ongoing.",
+  "url": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline",
+  "sourceLabel": "StepSecurity, Dec 2026",
+  "date": "2026-12",
+  "practice": "Alert when a bot commits under an author identity it has never used on a default branch."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-08-semgrep-invisible-rotation",
+  "kindLabel": "Team practice",
+  "title": "#191 A rotation your users can't see is a fix they can't check",
+  "headline": "#191 A rotation your users can't see is a fix they can't check",
+  "body": "After the HashiCorp CI theft, Semgrep points out that a key rotation is invisible from outside. A new fingerprint doesn't say what else was stolen (registry, artifact and deployment tokens went too), whether the old key signed anything in the gap, or how long that gap was. The post compares transparency logs, TUF, reproducible builds, Sigstore and HSM-backed signing services, each with its catch. For your own CI, it recommends keeping the raw signing key out of the job, and telling users what you rotated and when.",
+  "url": "https://semgrep.dev/blog/2026/hashicorp-stolen-signing-keys/",
+  "sourceLabel": "Katie Paxton-Fear, Semgrep, Dec 8, 2026",
+  "date": "2026-12",
+  "practice": "Get signing keys out of CI environment variables and sign through a service the pipeline calls."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-04-elastic-aws-containment-approval",
+  "kindLabel": "Team practice",
+  "title": "#192 Contain on one approval, then prove it worked",
+  "headline": "#192 Contain on one approval, then prove it worked",
+  "body": "Elastic published four AWS containment workflows: deactivate a compromised IAM access key, quarantine an EC2 network interface, restart a stopped CloudTrail, and apply all four S3 Block Public Access controls. Each pulls its target from the alert and shows the analyst the exact change against current AWS state. Nothing changes until the analyst approves. The workflow then reads the target back from AWS and fails if the state is wrong. The key workflow supports only long-term AKIA keys, sets them inactive instead of deleting them, and sends temporary ASIA credentials to session revocation. Each workflow uses a dedicated least-privilege connector.",
+  "url": "https://www.elastic.co/security-labs/blog/aws-remediation-workflows-analyst-approval",
+  "sourceLabel": "Elastic Security Labs, Dec 2026",
+  "date": "2026-12",
+  "practice": "Make every automated containment step verify the change by reading state back, not by trusting the API call."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-08-github-gh-secure",
+  "kindLabel": "Team practice",
+  "title": "#193 Five repo security settings in two commands",
+  "headline": "#193 Five repo security settings in two commands",
+  "body": "GitHub Security Lab's gh secure is a free gh CLI extension. You install it with `gh extension install GitHubSecurityLab/gh-secure` and run `gh secure`. It turns on five settings for a public repository: branch protection, private vulnerability reporting, secret scanning with push protection, Dependabot alerts and security updates, and CodeQL code scanning. It changes settings, not code, and `gh secure --dry-run` previews every change. If the repo already has active rulesets, it asks before enabling legacy branch protection. It doesn't add the SECURITY.md file that GitHub's six-settings list includes. Repo: https://github.com/GitHubSecurityLab/gh-secure",
+  "url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+  "sourceLabel": "Xavier René-Corail, GitHub, Dec 8, 2026",
+  "date": "2026-12",
+  "practice": "Run `gh secure --dry-run` on one public repo you own and close the gaps it lists."
  }
 ];
 
