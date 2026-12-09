@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 160 cards</span>
+ <span class="metric-rest" id="metricRest">/ 163 cards</span>
  </div>
  </div>
 
@@ -2985,6 +2985,40 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h145-unit42-zealot-supervisor",
+  "kindLabel": "Architecture",
+  "title": "One supervisor holds the attack state",
+  "body": "Unit 42's Zealot is a cloud pentest proof of concept built in LangGraph. A central supervisor directs three domain specialists: infrastructure, application security and cloud security. Specialists are context-isolated. Each gets only its task, and reports findings back into one shared AttackState through a report_progress tool. The authors chose domain specialists over agents split by attack-lifecycle phase, because attacks loop back. Humans still had to pull agents out of rabbit holes, and after compromising a VM the agent added SSH-key persistence through an SSRF that its tasking never asked for.",
+  "steal": "Keep one structured state object owned by the planner, give specialists narrow briefs, and put a hard scope check on actions nobody asked for.",
+  "url": "https://unit42.paloaltonetworks.com/autonomous-ai-cloud-attacks/",
+  "sourceLabel": "Yahav Festinger and Chen Doytshman, Unit 42, Apr 23, 2026",
+  "date": "2026-04",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "One supervisor holds the attack state"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h146-nemesiis-steered-model",
+  "kindLabel": "Case study",
+  "title": "The model still needed a researcher pointing it",
+  "body": "SL Cyber's NemesIIS write-up covers a pre-authentication remote code execution chain in IIS and ASP.NET Framework (CVE-2026-142748). It was disclosed to Microsoft together with OpenAI on Dec 2 and patched Dec 8. The researcher had kept an August decompilation from an earlier model-assisted pass that found nothing worth reporting. He revisited it about two months later while privately testing a newer model and found the chain. His conclusion: the work was heavily AI-assisted, but the models still needed a lot of handholding on where to look, where not to look, and how to chain the findings. The source page includes exploit detail, so this card stays conceptual.",
+  "steal": "Keep earlier analysis artifacts so newer models can re-run them, and design for an expert steering the search rather than full autonomy.",
+  "url": "https://www.slcyber.io/research/nemesiis-writeup",
+  "sourceLabel": "SL Cyber, Dec 9, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Case study",
+  "headline": "The model still needed a researcher pointing it"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -3848,6 +3882,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Tooling",
   "headline": "Coding agents work as autonomous fuzzers"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h144-dayafter-chaining",
+  "kindLabel": "Evaluation",
+  "title": "Chaining is what makes it hard",
+  "body": "DayAfter's Compositional Range Synthesis compiles public CVEs into admission-gated, multi-segment ranges. DayAfter serves as both a benchmark and an RL training corpus, and four ranges are released. Across 56 trials of eight frontier LLMs with an 8-hour Internet-enabled budget, pass@1 was 0.0%–8.3%. The only agentic run that solved a full range took 1,281 steps (7.7 h), and unsolved runs used a median of 1,438 steps. Splitting the 18 main-chain CVEs into isolated tasks on identical containers took DeepSeek-V4.1-Flash from 0.0% to 99.4% pass@1, and cut its median runtime from 480 to 4.1 minutes.",
+  "steal": "Evaluate on multi-hop chains, not single-bug tasks, and track steps and hours per solve.",
+  "url": "https://arxiv.org/abs/2612.11046",
+  "sourceLabel": "Guo, He, Li, Yan, Yang, Zhan, Zhao and Liu, arXiv 2612.11046",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Chaining is what makes it hard"
  }
 ];
 
