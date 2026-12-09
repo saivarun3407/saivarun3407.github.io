@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 163 cards</span>
+ <span class="metric-rest" id="metricRest">/ 166 cards</span>
  </div>
  </div>
 
@@ -1519,6 +1519,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Evaluation",
   "headline": "Agents walk through open doors; sealed containers held"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h149-xbow-verify-fix",
+  "kindLabel": "Verification",
+  "title": "A retest that shows its work: four outcomes instead of two",
+  "body": "XBOW's Verify Fix now reports four outcomes per retest instead of two. Each retest starts from the original finding (same request, parameter and method), then tries variations, then tries ways around the defense that was added. Reproduced means the original steps still work. Partially reproduced means the original steps are blocked but a variation reaches the same weakness, and both reopen a Fixed finding. Not reproduced means all of these failed, so the finding is marked Fixed with a record that the fix was verified. Inconclusive leaves the status unchanged. Up to 100 findings can be batched into one retest, and the evidence is saved on the finding.",
+  "steal": "When retesting a fix, replay variations and bypass attempts too, and report partial fixes separately from verified ones.",
+  "url": "https://xbow.com/blog/verify-fix-now-shows-its-work",
+  "sourceLabel": "David Minkovski, XBOW, Dec 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Verification",
+  "headline": "A retest that shows its work: four outcomes instead of two"
  },
  {
   "mode": "research",
@@ -3019,6 +3036,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h148-selection-bias-scanner-evidence",
+  "kindLabel": "Evaluation",
+  "title": "Scanner output can steer which target an attack agent picks",
+  "body": "Horizon3.ai and academic researchers prompted seven LLMs to choose one of four real CVEs while varying what the prompt showed about the candidates. Without CVSS scores, models tended to favor publicly prominent vulnerabilities, and with scores they picked the highest one in nearly every trial. Scanner evidence changed the choice again: once a CVSS-7.5 target was reported as VULNERABLE, models picked it in 52–88% of trials despite three competing CVSS-10 alternatives, even when the report's version conflicted with the candidate. Builders should know their agent's target choice can be steered, and defenders can use that for deception.",
+  "steal": "Treat scanner findings and scores in the agent's context as inputs an adversary may control, and check what drives target selection.",
+  "url": "https://arxiv.org/abs/2612.12039",
+  "sourceLabel": "Lilianne Brush, Joshua Knox, Snehal Antani (Horizon3.ai) and Z. Berkay Celik, arXiv 2612.12039",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Scanner output can steer which target an attack agent picks"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -3899,6 +3933,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Chaining is what makes it hard"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h147-scannolo-bounded-agency",
+  "kindLabel": "Architecture",
+  "title": "Let explicit control logic run the scan, and ask the LLM only for meaning",
+  "body": "Scannolo is an LLM-based web vulnerability scanner that gives the model bounded agency. Explicit control logic orchestrates the scan as a whole. The model is consulted for semantic calls in three components: one proposes which workflows the application supports, a second chooses the browser actions needed to carry them out, and a third judges the outcome of each execution. The authors compared it with 10 classical scanners, commercial, open-source and academic, and two agentic penetration-testing tools, on 17 instances of 8 real-world web applications. It placed first in both code and form coverage on 11 instances.",
+  "steal": "Keep the scan loop in deterministic code and call the LLM only where meaning matters, like finding workflows, choosing actions and judging outcomes.",
+  "url": "https://arxiv.org/abs/2612.13578",
+  "sourceLabel": "Gianluca De Stefano, Aleksei Stafeev, Prerak Mittal and others, arXiv 2612.13578",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Let explicit control logic run the scan, and ask the LLM only for meaning"
  }
 ];
 
