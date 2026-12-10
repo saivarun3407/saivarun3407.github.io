@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 169 cards</span>
+ <span class="metric-rest" id="metricRest">/ 172 cards</span>
  </div>
  </div>
 
@@ -3087,6 +3087,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h153-patchlessbench",
+  "kindLabel": "Evaluation",
+  "title": "Spotting silent security fixes before the advisory exists",
+  "body": "When an open-source vulnerability is fixed, the fix is committed in public before anyone announces it. Until the advisory appears, that's the patchless window: attackers can read the commit and work out the vulnerability, while scanners that wait for the advisory stay silent. For recent high-severity fixes the window is almost always open, and most of their commit titles don't hint that the change is a security fix. PatchlessBench measures whether coding agents can find such fixes. Each task gives an agent five repositories and 200 recent commits and asks it to raise the 89 high-severity fixes among them. Across eight agent configurations with three attempts each, even the best agent misses 59% of the fixes, and 31 of the 89 are raised by no agent. Reading the code isn't what stops them: 22 of those 31 had at least 90% of their changed code shown to an agent at least once.",
+  "steal": "Treat public commits without advisories as a recon surface, and benchmark agents on finding silent fixes with precision and recall reported side by side.",
+  "url": "https://arxiv.org/abs/2612.13924",
+  "sourceLabel": "Liav Eitan, Amit Berger, Lilach Saban and Roy Hajaj, arXiv 2612.13924",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Spotting silent security fixes before the advisory exists"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4001,6 +4018,40 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Open-source agent",
   "headline": "Move the harness out of the prompt and into code"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h154-argot-nlir",
+  "kindLabel": "Architecture",
+  "title": "A natural-language plan that guides agentic bug discovery",
+  "body": "ARGOT is a paradigm for agentic vulnerability discovery built around a natural-language intermediate representation (NLIR). The NLIR unifies known vulnerability patterns and the repository context, and that unified layer guides the whole discovery process. It bridges concrete program semantics with general vulnerability knowledge, so agents can adapt their reasoning to different vulnerability scenarios and construct new attack chains. Evaluated on 100 popular open-source repositories, ARGOT found hundreds of previously unknown vulnerabilities, which the authors reported to their developers, and consistently outperformed state-of-the-art approaches.",
+  "steal": "Turn known vulnerability patterns and repo context into one shared natural-language plan that steers each discovery step.",
+  "url": "https://arxiv.org/abs/2612.13651",
+  "sourceLabel": "Zhijie Liu, Xinyou Huang, Linxi Jiang, Haotian Luo and Zhiqiang Lin, arXiv 2612.13651",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "A natural-language plan that guides agentic bug discovery"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h155-spell-petri-net-planner",
+  "kindLabel": "Architecture",
+  "title": "Deterministic planning over a graph of what the agent knows",
+  "body": "SPELL supports authorized red-team assessments, and this paper studies its planning and operational-memory subsystem. A Colored Petri Net plan-space graph declares capability requirements and possible outcomes, and a schema-driven property graph records what is known about the target, with typed capability tokens connecting the two. Deterministic routines check bindings, search category-level dependencies and process observations, while LLMs support extraction, candidate selection and runtime decisions. The authors formalize witness preservation and a category-reachability bound under explicit assumptions. Historical LLM planning agreement ranged from 32% to 68% against an enumerator-derived reference, which the authors note doesn't measure independently validated correctness.",
+  "steal": "Let a graph of capability requirements and target knowledge drive planning deterministically, and use the LLM only to extract information and propose candidates.",
+  "url": "https://arxiv.org/abs/2612.15265",
+  "sourceLabel": "Kristina Bodeman, Mattias Gaalnander, Dalton Duvio and Marko Orescanin, arXiv 2612.15265",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Deterministic planning over a graph of what the agent knows"
  }
 ];
 
