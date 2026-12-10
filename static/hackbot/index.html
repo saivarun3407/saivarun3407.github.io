@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 166 cards</span>
+ <span class="metric-rest" id="metricRest">/ 169 cards</span>
  </div>
  </div>
 
@@ -3053,6 +3053,40 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h150-benoit-scope-config",
+  "kindLabel": "Architecture",
+  "title": "Scope is a config the tool layer enforces",
+  "body": "Raphael Benoit built a pentest agent on local small models for a confidential engagement where the data couldn't leave their environment. He names six problems that appear once the AI can act, including that each success changes the map and the same action can mean different things for different users. His design uses a choose-investigate-update loop, a scope boundary the client sets, one coherent task at a time, focused memory, tracking of who is signed in, and execution kept behind controls. Candidate findings end as confirmed, rejected or unresolved, and a rejected suspicion stays in the record so another task doesn't restart the same false alarm. A completion review runs before the report.",
+  "steal": "Let the model propose actions and let only the scope config authorize them. Keep rejected candidates in the record.",
+  "url": "https://raphaelbenoit.com/en/blog/agentic-pentest/",
+  "sourceLabel": "Raphael Benoit, Sep 8, 2026",
+  "date": "2026-09",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Scope is a config the tool layer enforces"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h151-aws-security-agent-pipeline",
+  "kindLabel": "Architecture",
+  "title": "Static coverage first, then dynamic tasks, then validators",
+  "body": "AWS describes its pentest pipeline. It starts with a sign-in component, then baseline scanning, then multi-phased exploration. Fixed tasks and a guided explorer that adapts to the app both send work to specialist swarm workers. Specialized validators re-validate findings independently, and an LLM scores them with CVSS. On CVE-Bench v2.0 it scored 92.5% with CTF instructions and grader checks after each tool call, and 80% without them. Because the agent referenced some CVEs from memory, AWS reran with a model whose knowledge cutoff predates CVE-Bench v1.0 and got 65% attack success rate. Vendor post.",
+  "steal": "Run fixed coverage tasks before free exploration, and benchmark with a pre-cutoff model to check for memorized answers.",
+  "url": "https://aws.amazon.com/blogs/security/inside-aws-security-agent-a-multi-agent-architecture-for-automated-penetration-testing/",
+  "sourceLabel": "AWS Security Blog, Feb 26, 2026",
+  "date": "2026-02",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Static coverage first, then dynamic tasks, then validators"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -3950,6 +3984,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Let explicit control logic run the scan, and ask the LLM only for meaning"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h152-cloudflare-security-audit-skill",
+  "kindLabel": "Open-source agent",
+  "title": "Move the harness out of the prompt and into code",
+  "body": "Cloudflare's Dan Jones says the first version ran the whole audit inside one agent session. In the new version, scripts plan, split, merge and report, and models only review and check. The checker goes back to the source and says \"unclear\" instead of guessing. Cloudflare built an attack catalogue of nearly 500 classes and ships a 451-case benchmark in the repo. Blind, on 10 past real bugs, it found seven and the critical part of an eighth, and missed two, both in third-party library code it didn't read. That run cost $190 across all 10 repos. Two runs on the same code agreed on nearly 90% of the known bugs they found. Vendor post. Repo: https://github.com/cloudflare/security-audit-skill",
+  "steal": "Let code own the workflow, and drop prompt features your benchmark can't show help.",
+  "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+  "sourceLabel": "Dan Jones, Cloudflare, Dec 9, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Open-source agent",
+  "headline": "Move the harness out of the prompt and into code"
  }
 ];
 
