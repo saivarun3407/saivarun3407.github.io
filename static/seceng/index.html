@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 187 research</span>
+ <span class="metric-rest" id="metricRest">/ 192 research</span>
  </div>
  </div>
 
@@ -3889,6 +3889,81 @@ const CARDS = [
   "sourceLabel": "Xavier René-Corail, GitHub, Dec 8, 2026",
   "date": "2026-12",
   "practice": "Run `gh secure --dry-run` on one public repo you own and close the gaps it lists."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-07-28-github-supply-chain-links",
+  "kindLabel": "Team practice",
+  "title": "#194 Cut the supply-chain attack at every link",
+  "headline": "#194 Cut the supply-chain attack at every link",
+  "body": "GitHub's Greg Ose and Zachary Steindler sort the npm and Actions worm attacks into stages and name the control they shipped at each one. High-impact npm accounts go read-only for 72 hours when they change their email or use a 2FA recovery code. By default, actions/checkout no longer checks out untrusted code from forks on commonly exploited triggers, unless you opt out. Less trusted workflows get a read-only Actions cache. Staged npm publishing holds a new version until someone gives additional approval with 2FA. npm v12 turns install scripts off by default. Dependabot version updates wait at least three days before opening a pull request, while security updates still open immediately. This is a vendor post about GitHub's own platform, and the Actions network firewall is still in technical preview.",
+  "url": "https://blog.github.com/security/supply-chain-security/disrupting-supply-chain-attacks-on-npm-and-github-actions/",
+  "sourceLabel": "Greg Ose and Zachary Steindler, GitHub, Jul 28, 2026",
+  "date": "2026-07",
+  "practice": "Turn on trusted publishing and staged publishing for every package you own, and set workflow-trigger policies at the org level."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-09-syself-k8s-advisory-to-release",
+  "kindLabel": "Team practice",
+  "title": "#195 Assess against your trust model, then ship the patch anyway",
+  "headline": "#195 Assess against your trust model, then ship the patch anyway",
+  "body": "The Kubernetes project disclosed two High vulnerabilities on Dec 8: a garbage-collector token exposure (CVE-2026-126533, CVSS 8.8) and a data race in the API server involving CRD printer columns (CVE-2026-124275, CVSS 8.0). Syself worked out which permissions each one needs before it can be exploited and concluded that neither gives an outside attacker a new way into its single-customer clusters. It also named where they still matter: clusters where untrusted code or users can get those permissions, such as CI runners that build pull requests from external contributors. It still shipped three tested releases 14.5 hours after the upstream patches, with 89 minutes of actual release work. Vendor post.",
+  "url": "https://syself.com/resources/from-advisory-to-release-in-hours",
+  "sourceLabel": "Syself, Dec 9, 2026",
+  "date": "2026-12",
+  "practice": "In every CVE assessment, write down who must already hold which permission. Then patch anyway."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-08-protsenko-agent-sandbox-egress",
+  "kindLabel": "Team practice",
+  "title": "#196 An endsWith allowlist is not an allowlist",
+  "headline": "#196 An endsWith allowlist is not an allowlist",
+  "body": "Dmitry Protsenko says an agent sandbox must limit four kinds of access: files, processes, network egress and secrets. He compares vendor defaults. The Claude Code sandbox is off until you turn it on, and inside it commands can read \"most of the machine.\" The Codex docs say the agent runs with network access turned off by default. His case study is hex.pm, where a security researcher's AI agent, meant to test a local copy, ran against the real site. He then shows four problems in a naive Java HTTP-tool guard, each with a unit test: an endsWith suffix match that accepts lookalike domains, redirects that aren't re-checked, a hostname check that ignores the IP the name resolves to, and case or trailing-dot mismatches that block good hosts.",
+  "url": "https://protsenko.dev/ai-agent-sandbox/",
+  "sourceLabel": "Dmitry Protsenko, Dec 8, 2026",
+  "date": "2026-12",
+  "practice": "Match hosts exactly, re-check every redirect hop, and reject resolved addresses in internal ranges."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-06-lethain-design-out-categories",
+  "kindLabel": "Team practice",
+  "title": "#197 Design out the category instead of chasing one-offs",
+  "headline": "#197 Design out the category instead of chasing one-offs",
+  "body": "Will Larson lays out Imprint's security strategy for a time when attacks are getting cheaper. Give the scanners full context: Imprint moved its Cloudflare configuration into Terraform so the scanners can see it alongside the code. Automate getting new findings into existing issues, and use a central harness to propose the first fix. Cluster findings into categories with an automated weekly process, then have experienced engineers design whole categories out, in the spirit of John Ousterhout's \"defining errors out of existence.\"",
+  "url": "https://lethain.com/security-strategy",
+  "sourceLabel": "Will Larson, Imprint, Dec 6, 2026",
+  "date": "2026-12",
+  "practice": "Each week, take your biggest finding cluster and design it out with a type, lint or safer default."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-02-wizardcyber-hunt-agentic-tempo",
+  "kindLabel": "Team practice",
+  "title": "#198 Hunt for tempo, not new CVEs",
+  "headline": "#198 Hunt for tempo, not new CVEs",
+  "body": "Heider Albadawi brings together CISA's Nov 30 alert on agentic offensive frameworks, as described in coverage of the alert, and Microsoft's write-up. In Microsoft's ISP case, PHP web shells were on three peer servers about 13 minutes in. Microsoft says its evidence \"does not establish complete autonomy.\" The post adds its own Defender XDR and Sentinel KQL hunts: an application runtime running 15 or more distinct commands in a minute, credential-file reads from an application context, and uploads to webhook services. It calls these starting points to baseline over 30 days before alerting, and notes that several need Defender for Endpoint on Linux servers.",
+  "url": "https://wizardcyber.com/agentic-offensive-frameworks-hunting-defender-sentinel/",
+  "sourceLabel": "Heider Albadawi, Wizard Cyber, Dec 2, 2026",
+  "date": "2026-12",
+  "practice": "Alert on rate. A web runtime that runs 15 different commands in a minute is rarely normal, but baseline it first."
  }
 ];
 
