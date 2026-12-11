@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 192 research</span>
+ <span class="metric-rest" id="metricRest">/ 197 research</span>
  </div>
  </div>
 
@@ -3964,6 +3964,81 @@ const CARDS = [
   "sourceLabel": "Heider Albadawi, Wizard Cyber, Dec 2, 2026",
   "date": "2026-12",
   "practice": "Alert on rate. A web runtime that runs 15 different commands in a minute is rarely normal, but baseline it first."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-10-github-may-2026-incident",
+  "kindLabel": "Team practice",
+  "title": "#199 Treat editor extensions like code dependencies",
+  "headline": "#199 Treat editor extensions like code dependencies",
+  "body": "GitHub's completed review of its May 2026 incident (Dec 10) says that on May 18 a malicious version of the Nx Console VS Code extension auto-updated onto a GitHub employee's laptop and stole their GitHub CLI token. The attacker ran workflows that dumped repository secrets and deleted the runs, and copied about 4,300 internal repositories. Automated detections flagged the deleted workflow runs together with bulk archive downloads about 85 minutes after the initial compromise. Audit-log records of the secrets passed to each run showed which secrets were exposed despite the deleted logs, and canary tokens later alerted GitHub to the use of stolen Slack bot tokens. GitHub is now enforcing an extension allowlist and auto-update controls, building automatic revocation of anomalous tokens, and making it impossible to erase a workflow run's forensic record by deleting it.",
+  "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+  "sourceLabel": "GitHub, Dec 10, 2026",
+  "date": "2026-12",
+  "practice": "Inventory the editor extensions on developer machines, allowlist them, and control automatic extension updates."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-07-elastic-github-50-rules",
+  "kindLabel": "Team practice",
+  "title": "#200 Group the quiet GitHub alerts into one investigation",
+  "headline": "#200 Group the quiet GitHub alerts into one investigation",
+  "body": "Elastic now ships 50 GitHub threat detection rules, 30 of them new, covering stolen identities and tokens, OAuth apps, SSH and deploy keys, self-hosted runners, weakened branch protection and deleted Actions runs. The post includes an ES|QL query that groups open GitHub alerts by shared source IP and keeps the groups where two or more distinct rules fired. The audit-based rules need GitHub Enterprise Cloud with an enterprise plan; GitHub Enterprise Server audit logs are not supported.",
+  "url": "https://www.elastic.co/security-labs/blog/github-threat-detection-identity-tokens-cicd",
+  "sourceLabel": "Bryan Porras Blanch, Elastic Security Labs, Dec 7, 2026",
+  "date": "2026-12",
+  "practice": "Group open GitHub alerts by source IP, token or user, and review any group that fired two or more different rules."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-02-elastic-rule-tuning-workflows",
+  "kindLabel": "Team practice",
+  "title": "#201 Score every detection rule before an analyst complains",
+  "headline": "#201 Score every detection rule before an analyst complains",
+  "body": "Elastic's analysts used to flag noisy rules with a toggle inside each Kibana case. A weekly Elastic Workflow now scores every production rule with ES|QL and the detection engine API for noise, alert volume, silence of 45 days or more, execution errors and recent edits, and an AI agent writes a Slack digest for the weekly review. On the first run, every rule in the false-positive dataset had a noise rate of 94% or higher, and 20 rules had fired no alerts in 46–50 days.",
+  "url": "https://www.elastic.co/security-labs/blog/detection-rule-tuning-elastic-workflows",
+  "sourceLabel": "Sean Hoffmann, Elastic Security Labs, Dec 2, 2026",
+  "date": "2026-12",
+  "practice": "Each week, rank rules by false-positive rate and list rules that have gone silent, before analysts raise them."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-10-tob-orjson-unpatched",
+  "kindLabel": "Team practice",
+  "title": "#202 An unpatched parser is still in your dependency tree",
+  "headline": "#202 An unpatched parser is still in your dependency tree",
+  "body": "Trail of Bits and OpenAI independently found severe bugs in orjson, a fast Python JSON library that about 3,000 packages depend on directly and 17,000 indirectly. One class can allow code execution when serializing untrusted data. Another abuses a weak hash in a key cache that persists between parses, so a later parse can read back a different key, such as an admin flag. There is no patched upstream release. The teams recommend Python's json module or pydantic_core, or their temporary fork meteorjson, which Trail of Bits will patch through May 31, 2027.",
+  "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+  "sourceLabel": "Alexis Challande and William Tan, Trail of Bits; Predrag Gruevski, OpenAI; Dec 10, 2026",
+  "date": "2026-12",
+  "practice": "Find every direct and transitive use of orjson, and plan a move to json, pydantic_core or meteorjson."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-11-portswigger-dom-invader-v3",
+  "kindLabel": "Team practice",
+  "title": "#203 Confirm the finding actually runs, and check the defenses first",
+  "headline": "#203 Confirm the finding actually runs, and check the defenses first",
+  "body": "DOM Invader v3 adds Confirm, which opens a finding's exploit in a background tab and waits for its payload to run. The payload's alert carries a number only that run knows, and the finding is then marked Confirmed, Not confirmed or Can't confirm. Every sink that can lead to script now gets a Defences verdict on what the page's Content Security Policy and Trusted Types do to the canary there. New checks cover DOM clobbering and the page's own URL parameters, and an agent can drive it all through a command API.",
+  "url": "https://portswigger.net/research/dom-invader-v3",
+  "sourceLabel": "Gareth Heyes, PortSwigger Research, Dec 11, 2026",
+  "date": "2026-12",
+  "practice": "Before triaging a DOM XSS lead, confirm it executes and check whether CSP or Trusted Types already block it."
  }
 ];
 
