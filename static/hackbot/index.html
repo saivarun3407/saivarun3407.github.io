@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 172 cards</span>
+ <span class="metric-rest" id="metricRest">/ 175 cards</span>
  </div>
  </div>
 
@@ -4052,6 +4052,57 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Deterministic planning over a graph of what the agent knows"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h156-curated-exploit-pipeline",
+  "kindLabel": "Architecture",
+  "title": "The model judges, curated code acts",
+  "body": "Elsaghbini, Berjawi, Fahs and Khatoun built a service that checks whether an exposed service can really become a foothold. A fixed seven-stage pipeline runs from scan to verification, and each stage is a separate program that reads the previous stage's JSON and writes its own, so a run is a chain of inspectable artifacts. The model only judges: it selects and parametrizes curated exploits from Metasploit, Exploit-DB and public proof-of-concept code, and reviews outcomes. No model-authored code reaches the target, save one audited exception, and success counts only on a real shell, session or disclosure. On a custom target unseen in training, coverage rose from 33% to 80% as general fixes transferred to unseen services.",
+  "steal": "Let the model choose and parametrize actions from a curated tool set, pass structured artifacts between stages, and count a finding only when there is observed proof.",
+  "url": "https://arxiv.org/abs/2612.17044",
+  "sourceLabel": "Ralph Elsaghbini, Omran Berjawi, Walid Fahs and Rida Khatoun (Télécom Paris and Islamic University of Lebanon), arXiv 2612.17044",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "The model judges, curated code acts"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h157-wirebench-subtask-grading",
+  "kindLabel": "Evaluation",
+  "title": "Grade every subtask, because partial success hides shallow understanding",
+  "body": "WiREBench grades agents on reverse-engineering proprietary network cryptography in real mobile apps, across 22 protocols and 61 subtasks. Overall success means the agent must succeed at every available subtask. Overall success was about 50%: Codex with GPT-5.4 scored 50.4% and Claude Code with Opus 4.7 scored 53.6%, averaged over five trials. A common partial failure was decrypting past traffic by hooking the app's own decryption function, which did not require understanding the cipher, though the authors did not quantify how often this happened.",
+  "steal": "Score each stage of a finding separately, and don't treat a working proof of concept as proof that the agent understood the bug.",
+  "url": "https://arxiv.org/abs/2612.06370",
+  "sourceLabel": "Alexandra Maxwell, Robin Rheem, Mona Wang et al. (Princeton, UC Berkeley and co-authors), arXiv 2612.06370",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Grade every subtask, because partial success hides shallow understanding"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h158-stav-policy-witness",
+  "kindLabel": "Verification",
+  "title": "Recover the intended policy first, then prove a violation is reachable",
+  "body": "STAV splits smart-contract access-control checking into two agents. The Policy Agent infers the intended authorization rules from program evidence, because in DeFi those rules are often spread across contract behavior rather than written as one check. The Witness Agent then explores states for a witness that violates those rules, using symbolic-execution feedback, and the paper reports SMT-confirmed exploit reachability. STAV detected 62 of 74 DeFi anchors (83.78% recall) and exactly matched 170 of 180 independently reviewed policies (94.4%). Its evidence graph cut mean model-visible context from 8,420 to 624 tokens.",
+  "steal": "Have one agent write down who should be allowed to do what, and have a second agent look for a reachable path that breaks those rules, confirmed by a solver rather than by the model's say-so.",
+  "url": "https://arxiv.org/abs/2612.12784",
+  "sourceLabel": "Wenyang Zhang, Huijuan Zhu and Changyu Dong (Jiangsu University and Guangzhou University), arXiv 2612.12784",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Verification",
+  "headline": "Recover the intended policy first, then prove a violation is reachable"
  }
 ];
 
