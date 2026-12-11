@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 175 cards</span>
+ <span class="metric-rest" id="metricRest">/ 177 cards</span>
  </div>
  </div>
 
@@ -1536,6 +1536,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Verification",
   "headline": "A retest that shows its work: four outcomes instead of two"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h159-bountyscout-token-trace",
+  "kindLabel": "Tooling",
+  "title": "Trace the agent before you trust its token bill",
+  "body": "Sandi traced BountyScout, a small agent that triages bug bounty program pages, with Sentry Agent Tracing. One program page sent about 187,000 tokens because the extractor passed the whole raw HTML, scripts and styles included, when the model needed only a couple of kilobytes of visible text. In v2 the fetcher strips tags, keeps visible text and only the lines about rewards, scope, KYC and eligibility, and caps the excerpt at about 6,000 characters. Across a two-program run that cut total tokens by 98.1%. The trim was not free: on one page it dropped the scope list, and the verdict moved from GAS (90) to PARK (65). The traces also showed the v1 fetcher had no timeout, no User-Agent, and three blind retries.",
+  "steal": "Send the model the visible text it needs, not the raw page, and check that the trim did not drop a fact the verdict depends on. Give every fetch a timeout.",
+  "url": "https://dev.to/sandi215/i-traced-my-bug-bounty-triage-agent-and-found-it-burning-187000-tokens-on-one-web-page-18o4",
+  "sourceLabel": "Sandi, DEV Community, Dec 10, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Tooling",
+  "headline": "Trace the agent before you trust its token bill"
  },
  {
   "mode": "research",
@@ -4103,6 +4120,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Verification",
   "headline": "Recover the intended policy first, then prove a violation is reachable"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h160-agentic-fault-analysis",
+  "kindLabel": "Case study",
+  "title": "An agent loop can package hardware fault expertise",
+  "body": "Saß and Seifert ask whether an LLM agent can do the expert work of a fault-injection attack: choose injection parameters, model the induced faults, and recover the key from faulty observations. Given the objective and control of fault-injection hardware through agentlab, their reusable abstraction layer, the agent derives attacks from established techniques and runs them end to end. Across eight ciphers implemented in firmware and hardware, agents recovered the master key for each. Temporal redundancy was not a remedy: Opus 5.5 recovered the key in 12 of 20 attempts using multiple fault injection. Once set up, each key cost a few dollars in model usage and no human intervention. The authors conclude that fault attacks scale with hardware instances rather than available experts, and that hardware sensors that detect fault injection are needed.",
+  "steal": "Treat packaged hardware expertise as a capability to evaluate, and assume a countermeasure that only raises the expert's cost may not stop an agent loop.",
+  "url": "https://arxiv.org/abs/2612.16737",
+  "sourceLabel": "Xhani Marvin Saß and Jean-Pierre Seifert, arXiv 2612.16737",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Case study",
+  "headline": "An agent loop can package hardware fault expertise"
  }
 ];
 
