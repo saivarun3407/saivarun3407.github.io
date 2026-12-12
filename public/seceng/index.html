@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 197 research</span>
+ <span class="metric-rest" id="metricRest">/ 201 research</span>
  </div>
  </div>
 
@@ -4039,6 +4039,66 @@ const CARDS = [
   "sourceLabel": "Gareth Heyes, PortSwigger Research, Dec 11, 2026",
   "date": "2026-12",
   "practice": "Before triaging a DOM XSS lead, confirm it executes and check whether CSP or Trusted Types already block it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-11-posthog-ai-traces-secrets",
+  "kindLabel": "Team practice",
+  "title": "#204 Every place that stores AI traces is now a secrets store",
+  "headline": "#204 Every place that stores AI traces is now a secrets store",
+  "body": "Between Dec 6 and 8, an attacker chained bugs in PostHog. A bug in PostHog's MCP server let them send requests to internal services, and through it they reached a deprecated internal endpoint with a SQL injection bug. A separate bug in PostHog's validation logic then raised their account's access level. The attacker searched for secrets and took 329 third-party AI provider keys that had been sent to PostHog in plain text, such as in LLM traces, AI chats and SQL queries. With the elevated access they also viewed names and email addresses for 321 customers. PostHog signed everyone out, revoked connected app tokens, replaced long-lived passwords with short-lived tokens where possible, and says it is adding a step that removes keys and passwords from AI events before storing them.",
+  "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+  "sourceLabel": "PostHog Security Team, Dec 11, 2026",
+  "date": "2026-12",
+  "practice": "Scan and redact secrets at ingest for LLM traces, chat logs and query logs, and retire deprecated internal endpoints."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-10-qovery-k8s-admission-stopgap",
+  "kindLabel": "Team practice",
+  "title": "#205 Block the attack path at admission while the provider patches",
+  "headline": "#205 Block the attack path at admission while the provider patches",
+  "body": "Two Kubernetes control-plane CVEs were fixed on Dec 8. CVE-2026-124275 is a data race in kube-apiserver's JSONPath printer-column code; it needs CRD create or update rights, and on some binaries and CPU architectures it leads to code execution as kube-apiserver. CVE-2026-126533 lets anyone who can create an object use a crafted owner reference to make the garbage collector send its service account token, which can read and delete every Secret. Both are fixed in 1.37.4, 1.36.8 and 1.35.12. The guide maps EKS, GKE and AKS status, gives the upstream ValidatingAdmissionPolicies as a stopgap, and notes that 126533 leaves traces in the API server audit log while 124275 has no reliable signature.",
+  "url": "https://www.qovery.com/blog/kubernetes-cve-2026-124275-126533-patch-rotate-harden-eks-gke-aks",
+  "sourceLabel": "Guillaume Da Silva, Qovery, Dec 10, 2026",
+  "date": "2026-12",
+  "practice": "Apply the admission-policy stopgaps until your control plane is patched, and audit who holds CRD-create rights."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-08-18-dabase-three-secrets-domains",
+  "kindLabel": "Team practice",
+  "title": "#206 Three secrets domains on purpose: laptop, CI, workload",
+  "headline": "#206 Three secrets domains on purpose: laptop, CI, workload",
+  "body": "A large org keeps developer, CI and workload secrets in separate systems. Developers use 1Password with op:// references run through op run, so secret values don't sit on disk. CI uses GitHub OIDC, with the trust policy's sub claim pinned to the repo and ref rather than repo:myorg/*, which would let any workflow in the org assume the role. Workloads use AWS roles, and Secrets Manager access is scoped to specific secret ARNs, never Resource \"*\" on GetSecretValue. A Stripe example gives test keys, live restricted keys and webhook secrets each their own home.",
+  "url": "https://dabase.com/blog/2026/three-secrets-domains-on-purpose/",
+  "sourceLabel": "Kai Hendry, dabase.com, Aug 18, 2026",
+  "date": "2026-08",
+  "practice": "Audit OIDC trust policies for wildcard sub claims and GetSecretValue on \"*\"."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-11-cloudflare-pq-domain-tls",
+  "kindLabel": "Team practice",
+  "title": "#207 Your PQ migration has two TLS legs and a certificate deadline",
+  "headline": "#207 Your PQ migration has two TLS legs and a certificate deadline",
+  "body": "Cloudflare covers the visitor-to-Cloudflare and Cloudflare-to-origin connections separately. As an interim step before post-quantum certificates for the public web arrive, it is reissuing its Cloudflare-managed edge certificates from P-256 to P-384 by Jan 15, 2027. Customers who upload their own certificates may need to replace them by Feb 23, 2027, when Windows will distrust P-256 CA certificates. No public root store trusted PQ certificates as of December 2026, so Cloudflare Tunnel will use a private ML-DSA CA whose trust anchor ships in cloudflared, enabled by a configuration flag in January 2027.",
+  "url": "https://blog.cloudflare.com/pq-your-domain/",
+  "sourceLabel": "Sharon Goldberg, Alex Krivit and Steve Goldsmith, Cloudflare, Dec 11, 2026",
+  "date": "2026-12",
+  "practice": "Inventory uploaded certificates and both TLS legs per domain before these deadlines."
  }
 ];
 
