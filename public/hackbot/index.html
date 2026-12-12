@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 177 cards</span>
+ <span class="metric-rest" id="metricRest">/ 180 cards</span>
  </div>
  </div>
 
@@ -1553,6 +1553,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Tooling",
   "headline": "Trace the agent before you trust its token bill"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h161-chhen-hackbot-v1-prohibitions-coverage",
+  "kindLabel": "Architecture",
+  "title": "Start with what the hackbot must not do, then make it prove coverage",
+  "body": "Sonal Chhen describes a supervised bug bounty agent built on Claude Code. The instruction file starts with what the agent must not do: stay in the program's scope, don't run DoS or brute force, and don't delete test accounts. The agent is then told to analyze JavaScript with AST parsing (Babel), test its checker with assertions, and report checked, failed, skipped and unresolved cases. If AST analysis can't run, it should stop and explain the blocker rather than silently fall back to text search or claim complete coverage. In one run the agent at first missed three JavaScript files saved as .html, then caught them later in the same run.",
+  "steal": "Write the prohibitions first, and make every analysis report its own coverage gaps and stop instead of silently falling back.",
+  "url": "https://nalchhen.com/posts/building-hackbot-v1/",
+  "sourceLabel": "Sonal Chhen, Oct 29, 2026",
+  "date": "2026-10",
+  "level": "Basic",
+  "topic": "Architecture",
+  "headline": "Start with what the hackbot must not do, then make it prove coverage"
  },
  {
   "mode": "research",
@@ -3121,6 +3138,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h162-nahamsec-recon-hackbot-leads",
+  "kindLabel": "Case study",
+  "title": "Make the hackbot return leads, not verdicts",
+  "body": "NahamSec (Ben) describes a recon hackbot that sends leads to Slack, where buttons route each one into escalation, research or verification instead of the bot giving a confident verdict. His report archive, going back to around 2013 or 2014, gives the bot examples of past finds. Comparing custom headers against patterns in previous reports surfaced several authentication bypasses. A prompt focused too narrowly on localhost missed an open service on another internal IP, so the missed path was added to the next workflow. He sees templates encoding known checks while agents follow exploratory leads.",
+  "steal": "Return a lead queue for a human to route, and turn every missed finding into a new check.",
+  "url": "https://blog.criticalthinkingpodcast.io/p/hackernotes-ep-203-nahamsec-on-blind-xss-ssrf-the-hackbot",
+  "sourceLabel": "Aituglo, Critical Thinking Bug Bounty Podcast, Dec 10, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Case study",
+  "headline": "Make the hackbot return leads, not verdicts"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4137,6 +4171,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Case study",
   "headline": "An agent loop can package hardware fault expertise"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h163-eggshell-adaptive-prompt-injection",
+  "kindLabel": "Evaluation",
+  "title": "Test agents against attackers that adapt",
+  "body": "Eggshell, from Check Point AI Security, benchmarks automated prompt-injection attackers rather than fixed payload lists. It builds threat snapshots from recorded agent runs in coding, research, clinical assistance and customer service, freezing one model call per snapshot. The attacker controls one source and gets scored feedback for up to ten attempts. Across 19 prompted general-purpose models and one cyber-specialized model, the strongest attacker succeeded in 12.6% of sessions against three target LLMs, and the cyber model showed no clear advantage. The authors report submission rates alongside success, since provider blocks and refusals can prevent attacks, and state that code and datasets are being open-sourced.",
+  "steal": "Evaluate our agent's defenses against adaptive attackers with a fixed attempt budget, not only static datasets.",
+  "url": "https://arxiv.org/abs/2612.09713",
+  "sourceLabel": "Mateo Rojas-Carulla, Julia Bazińska, Henrique Da Silva Gameiro et al., Check Point AI Security, Dec 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Test agents against attackers that adapt"
  }
 ];
 
