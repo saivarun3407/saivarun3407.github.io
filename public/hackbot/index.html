@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 180 cards</span>
+ <span class="metric-rest" id="metricRest">/ 182 cards</span>
  </div>
  </div>
 
@@ -3155,6 +3155,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h164-mozilla-gpt6-cyber-firefox",
+  "kindLabel": "Case study",
+  "title": "Make every finding pass a deterministic check before review",
+  "body": "Mozilla built an agentic GPT-6 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues. The agent runs in its own virtual machine with access to Firefox's source code and Mozilla's fuzzing tools. It develops theories about potential vulnerabilities and tests them, and a finding must pass a deterministic check, such as producing a reproducible test case, before it counts. Verified findings then move into Mozilla's engineering review, where browser engineers assess the evidence and develop the final patches, and another engineer reviews each fix before it is merged.",
+  "steal": "Let the agent hunt and test, but count a finding only after a deterministic check, and keep engineers in the loop before a fix merges.",
+  "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+  "sourceLabel": "OpenAI, Dec 11, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Case study",
+  "headline": "Make every finding pass a deterministic check before review"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4188,6 +4205,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Test agents against attackers that adapt"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h165-project-zero-zforge-zlib",
+  "kindLabel": "Tooling",
+  "title": "Build tools that test hypotheses instead of trusting model reasoning",
+  "body": "Brendon Tiska of Project Zero writes that in dense binary parsers, verifying a hypothesis by writing a test or proof of concept can take an unreasonable amount of time, and in deep code paths LLMs often have trouble verifying vulnerability hypotheses. Instead of asking models to confirm those hypotheses, they used agents to build tools: synthesizers that output syntactically valid but semantically invalid bitstreams behind simple APIs, and fuzzers that lift bitstreams to an intermediate language, mutate them, and lower them back. ZForge is the first implementation, built for zlib. Using it, they found CVE-2026-28920, an uninitialized memory disclosure in Apple's zlib inflate implementation that works on Apple devices, including those with Memory Integrity Enforcement.",
+  "steal": "When a parser is too deep for the model to confirm a bug, have the agent build a synthesizer or fuzzer that can reach the code and test it.",
+  "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+  "sourceLabel": "Brendon Tiska, Project Zero, Dec 10, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Tooling",
+  "headline": "Build tools that test hypotheses instead of trusting model reasoning"
  }
 ];
 
