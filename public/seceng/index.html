@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 201 research</span>
+ <span class="metric-rest" id="metricRest">/ 204 research</span>
  </div>
  </div>
 
@@ -4099,6 +4099,51 @@ const CARDS = [
   "sourceLabel": "Sharon Goldberg, Alex Krivit and Steve Goldsmith, Cloudflare, Dec 11, 2026",
   "date": "2026-12",
   "practice": "Inventory uploaded certificates and both TLS legs per domain before these deadlines."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-06-gambit-agentic-attacks-reinfection",
+  "kindLabel": "Team practice",
+  "title": "#208 Agentic attacks are noisy, adaptive, and come back after partial cleanup",
+  "headline": "#208 Agentic attacks are noisy, adaptive, and come back after partial cleanup",
+  "body": "After investigating hundreds of AI-enabled attacks, Gambit Security reports that autonomous agents run in parallel across organizations and within individual targets. They write custom tools for individual tasks and chain low- and medium-severity weaknesses together. Because their techniques follow the victim's own gaps rather than a fixed playbook, traditional TTPs help less with attribution and anticipation. Many of these attacks are still noisy, leaving obvious test accounts, \"pentest\" markers and operational error-log spikes that can look like app bugs. The bigger risk is rapid reinfection after partial remediation, since the agent already knows the environment and credentials.",
+  "url": "https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents",
+  "sourceLabel": "Eyal Sela, Gambit Security, Dec 6, 2026",
+  "date": "2026-12",
+  "practice": "Treat a burst of \"pentest\"-style accounts and markers as an incident, and rotate everything before calling it contained."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-11-gcp-machine-speed-ato",
+  "kindLabel": "Team practice",
+  "title": "#209 Close the four account-takeover paths before an agent finds them",
+  "headline": "#209 Close the four account-takeover paths before an agent finds them",
+  "body": "Google Cloud's CISO groups machine-speed account takeover into four primary risks: long-lived credentials held by third parties, overprovisioned long-lived keys, leaks in development environments, and secret-store or ARTEX-style agentic attacks. Each control is rated Basic or Intermediate. Key steps include replacing static keys with Workload Identity Federation pinned to exact orgs, repos and branches, capping unavoidable service-account key expiry at 90 days, setting spend caps and billing anomaly detection, and treating coding agents and MCP servers as dedicated, least-privilege identities. Organization policies are not retroactive, so every new policy has to be paired with an audit of existing keys and permissions. Mandiant links 83% of cloud and SaaS intrusions to identity compromise.",
+  "url": "https://cloud.google.com/blog/products/identity-security/practical-steps-to-harden-your-cloud-against-machine-speed-account-takeover",
+  "sourceLabel": "Chris Betz, Google Cloud, Dec 11, 2026",
+  "date": "2026-12",
+  "practice": "Inventory every long-lived key held by a third party, and migrate one to federation this week."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-06-uber-securing-ai-agents",
+  "kindLabel": "Team practice",
+  "title": "#210 Authorized is not the same as appropriate",
+  "headline": "#210 Authorized is not the same as appropriate",
+  "body": "Uber found that traditional identity and authorization checks cannot stop an agent manipulated into an unintended action when the user, agent, tool and API calls are all legitimately authorized. Its defense-in-depth framework spans provisioning-time validation, runtime enforcement and continuous assurance: an AI Registry defining each agent's persona, permitted intents and constraints, tool and MCP validation, and runtime prompt provenance with evidence chaining that ties privileged actions back to what the user actually requested. Guardrails are calibrated per agent with replay before enforcement, run in parallel, and rely on small, locally hosted specialized models to stay within strict latency budgets.",
+  "url": "https://www.uber.com/us/en/blog/securing-ai-agents",
+  "sourceLabel": "Sean Tout, Max Zhurovich and Adi Raghavendra, Uber, Nov 6, 2026",
+  "date": "2026-11",
+  "practice": "For each privileged agent action, record which user request justified it, and block actions that fall outside that intent."
  }
 ];
 
