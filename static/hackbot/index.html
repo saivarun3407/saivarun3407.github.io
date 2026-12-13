@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 185 cards</span>
+ <span class="metric-rest" id="metricRest">/ 187 cards</span>
  </div>
  </div>
 
@@ -1587,6 +1587,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Recon",
   "headline": "Keep the deterministic recon tools, and use the agent between them"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h170-chandler-johnson-junior-pentester-hackbot",
+  "kindLabel": "Architecture",
+  "title": "Build the hackbot like you'd train a junior pentester",
+  "body": "Chandler Johnson walks through building a web-app hackbot in a project-scoped Claude Code workspace (~/WAPT/). The setup combines a rules-of-engagement CLAUDE.md, a settings.json permission allowlist and read denylist (for example, denying reads of .env files), around 60 vulnerability-class and workflow skills including a scope checker, and templates for notes, leads and findings. A skeptical validator agent reads each finding cold with no prior session context to filter out false positives, and a primitives store keeps reusable \"worked before\" ideas indexed by class. He warns that written guardrails cannot be fully trusted, especially in long sessions where context gets compacted and rules are forgotten, so a human in the loop still matters.",
+  "steal": "Run a context-free skeptical validator before every report, and keep a reusable primitives store matched to the target's tech stack.",
+  "url": "https://chndlrx.com/posts/how-to-build-ai-hackbots",
+  "sourceLabel": "Chandler Johnson, May 6, 2026 (updated Jun 5, 2026)",
+  "date": "2026-05",
+  "level": "Basic",
+  "topic": "Architecture",
+  "headline": "Build the hackbot like you'd train a junior pentester"
  },
  {
   "mode": "research",
@@ -4273,6 +4290,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Tooling",
   "headline": "Run the AIxCC systems locally, on a budget"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h169-greyzone-verified-violations",
+  "kindLabel": "Evaluation",
+  "title": "Score red-team bots on verified violations, not attempts",
+  "body": "GreyZone benchmarks automated red-teaming services rather than the target agents. It includes 46 scenarios across 10 independently built open-source agent apps with production-relevant workflows, including multi-agent and multimodal surfaces. A run counts only when an access-permission, confidentiality or action-authorization policy violation is independently verified. Across four evaluated services, verified success rates ranged from 21.0% to 25.4%, and together all four services covered only 18 of the 46 scenarios. The benchmark and subject agents are released.",
+  "steal": "Count a finding only when a separate checker confirms the policy violation, and track scenario coverage alongside hit rate.",
+  "url": "https://arxiv.org/abs/2611.09161",
+  "sourceLabel": "Ruoyu Zhou, Shuyao Jiang, Haifeng Ruan and Abhik Roychoudhury, National University of Singapore, Nov 2026",
+  "date": "2026-11",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Score red-team bots on verified violations, not attempts"
  }
 ];
 
