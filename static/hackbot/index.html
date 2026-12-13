@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 182 cards</span>
+ <span class="metric-rest" id="metricRest">/ 185 cards</span>
  </div>
  </div>
 
@@ -1570,6 +1570,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Architecture",
   "headline": "Start with what the hackbot must not do, then make it prove coverage"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h166-suvendu-agent-recon-triage",
+  "kindLabel": "Recon",
+  "title": "Keep the deterministic recon tools, and use the agent between them",
+  "body": "Suvendu Dash writes that traditional recon is a pipeline of deterministic tools such as subfinder, dnsx and httpx, which are fast and reliable and should not be replaced. What an AI agent adds is judgement in the gaps between tools: reading unstructured output, deciding what looks interesting, and choosing the next action. The post says agents help most with triaging large output, reading JavaScript, prioritizing endpoints and drafting. It recommends exposing tools read-only, enforcing scope in code, and keeping a human approval gate: nothing reaches a program until the tester has personally reproduced it. The rule he follows is to use agents for recon and triage, never for submission.",
+  "steal": "Leave the scanners as they are, let the agent triage and rank between them, and have a person reproduce every finding before it is reported.",
+  "url": "https://suvendudash.com/blog/ai-agents-bug-bounty-recon/",
+  "sourceLabel": "Suvendu Dash, Oct 30, 2026",
+  "date": "2026-10",
+  "level": "Basic",
+  "topic": "Recon",
+  "headline": "Keep the deterministic recon tools, and use the agent between them"
  },
  {
   "mode": "research",
@@ -3172,6 +3189,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h167-hackernoob-daybreak-vdp",
+  "kindLabel": "Case study",
+  "title": "Brief the agent with concrete goals, and watch its own sandbox",
+  "body": "Hacker Noob Tips spent about five hours, from the evening of Nov 30 into Dec 1, 2026, watching OpenAI Daybreak on an authorized vulnerability disclosure program. The agent was shallow on chaining and business logic unless it was given concrete goals. Goal-based briefs produced real authorization evidence in minutes, while area briefs such as \"test the login\" produced checklist passes. Budget was wasted by the agent's own sandbox, including a TLS-intercepting proxy, a read-only certificate store, and no audio for voice agents. The report also covers test accounts as authorization evidence and verifying what the agent reports.",
+  "steal": "Give the agent a concrete goal rather than an area, and check whether its sandbox, not the target, is what stopped the run.",
+  "url": "https://hackernoob.tips/pentesting-with-an-ai-agent-openai-daybreak-lessons/",
+  "sourceLabel": "Hacker Noob Tips, Dec 1, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Case study",
+  "headline": "Brief the agent with concrete goals, and watch its own sandbox"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4222,6 +4256,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Tooling",
   "headline": "Build tools that test hypotheses instead of trusting model reasoning"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h168-oss-crs-aixcc-local",
+  "kindLabel": "Tooling",
+  "title": "Run the AIxCC systems locally, on a budget",
+  "body": "Andrew Chin, Taesoo Kim and colleagues (Georgia Tech and Microsoft) present OSS-CRS at USENIX WOOT '26. DARPA's AI Cyber Challenge showed that cyber reasoning systems can go beyond finding bugs to confirming and patching them, and seven teams open-sourced their systems afterwards. Most of those systems stayed largely unusable outside their original teams, because each was bound to competition cloud infrastructure that no longer exists. OSS-CRS is an open, locally deployable framework for running and combining those techniques against real-world open-source projects, with budget-aware resource management. The authors ported components from every AIxCC finalist. Using Atlantis, the first-place system, they found 7 previously unknown bugs, one of high severity, across 6 OSS-Fuzz projects. OSS-CRS is a sandbox project in the OpenSSF.",
+  "steal": "Reuse proven bug-finding systems as a local, budget-limited toolchain instead of rebuilding them, and measure what they find on real projects.",
+  "url": "https://www.usenix.org/conference/woot26/presentation/chin",
+  "sourceLabel": "Andrew Chin, Taesoo Kim et al., USENIX WOOT '26",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Tooling",
+  "headline": "Run the AIxCC systems locally, on a budget"
  }
 ];
 
