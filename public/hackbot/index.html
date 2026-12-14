@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 187 cards</span>
+ <span class="metric-rest" id="metricRest">/ 189 cards</span>
  </div>
  </div>
 
@@ -3223,6 +3223,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h171-openaev-autonomous-attack-chaining",
+  "kindLabel": "Safety & control",
+  "title": "The orchestrator decides, the platform runs the steps and holds the scope",
+  "body": "In OpenAEV's autonomous attack chaining, an operator gives a plain-language objective and an authorized scope. The XTM One orchestrator plans the attack, decides each step and consults the specialist agents you allow, while OpenAEV holds the run, executes its steps as a chained simulation, enforces the scope, and shows the live attack path. Every move streams to a decision timeline whose entries each have a type: narration, decision, action, handover, agent delegation, capability gap, question, proof, directive and status. When no installed action can run a technique the orchestrator needs, that is logged as a capability gap. A question pauses the run in a waiting-for-input state until you answer. Autonomous runs need Enterprise Edition.",
+  "steal": "Keep a decision log whose entries each have a type, including explicit capability-gap and question entries, and have the executor enforce scope rather than the model.",
+  "url": "https://docs.openaev.io/latest/usage/autonomous-attack-chaining/overview/",
+  "sourceLabel": "OpenAEV / XTM documentation",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Safety & control",
+  "headline": "The orchestrator decides, the platform runs the steps and holds the scope"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4307,6 +4324,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Score red-team bots on verified violations, not attempts"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h172-sok-agent-security-benchmarking",
+  "kindLabel": "Evaluation",
+  "title": "Fix the generation limits and report false refusals",
+  "body": "This systematization of knowledge (SoK) by Antony Samuel, Vignesh Kumar Kembu, Antonino Nocera and Vinod P reviews AI agent security benchmarks published from 2022 to 2026 across offensive security, defensive security and agentic-AI security. Frontier agents excel at tactical planning but score below 20% on deterministic, repository-scale proof-of-concept exploit tasks. Stronger reasoning and instruction-following increase susceptibility to indirect prompt injection, control-flow hijacking and protocol abuse. Unstandardized generation limits cause up to 30% variance in attack success rates, and leaving out false refusal rates can mask up to 70% over-refusal on benign security tasks. The authors also flag missing testbed coverage for setups spanning MCP and Agent-to-Agent (A2A) communication.",
+  "steal": "Pin generation limits and report the false-refusal rate in every eval run.",
+  "url": "https://arxiv.org/abs/2612.06948",
+  "sourceLabel": "Samuel, Kembu, Nocera and Vinod P, arXiv 2612.06948 (Dec 4, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Fix the generation limits and report false refusals"
  }
 ];
 
