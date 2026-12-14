@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 204 research</span>
+ <span class="metric-rest" id="metricRest">/ 208 research</span>
  </div>
  </div>
 
@@ -4144,6 +4144,66 @@ const CARDS = [
   "sourceLabel": "Sean Tout, Max Zhurovich and Adi Raghavendra, Uber, Nov 6, 2026",
   "date": "2026-11",
   "practice": "For each privileged agent action, record which user request justified it, and block actions that fall outside that intent."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-04-falconforce-ingestion-time",
+  "kindLabel": "Team practice",
+  "title": "#211 Filter detections on ingestion time, not event time",
+  "headline": "#211 Filter detections on ingestion time, not event time",
+  "body": "FalconForce follows a Defender for Endpoint event from TimeGenerated, which the device's local clock sets, through cloud receipt to ingestion_time(). In one reasonably sized production environment it took a bit over an hour (65 minutes) for 96% of DeviceNetworkEvents data to be ingested, so about 4% was still missing at that point. A laptop closed at the end of the day buffers its events locally and ships them the next morning. A rule that filters on TimeGenerated >= ago(timeframe) never sees those late events. Their fixes: filter on ingestion_time(), measure per-table delay percentiles with the KQL they include, and double lookbacks to absorb scheduler drift. A test in a tenant with preview features enabled suggests Microsoft is moving custom-detection lookback to ingestion time.",
+  "url": "https://falconforce.nl/its-about-time/",
+  "sourceLabel": "Rogier Boon and Olaf Hartong, FalconForce, Dec 4, 2026",
+  "date": "2026-12",
+  "practice": "Measure the ingestion delay of each log source and key every rule's time window to ingestion time."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-02-valsorda-nsa-advisory",
+  "kindLabel": "Team practice",
+  "title": "#212 Get off 256-bit elliptic curves, starting with key exchange",
+  "headline": "#212 Get off 256-bit elliptic curves, starting with key exchange",
+  "body": "Filippo Valsorda reads the NSA's call for an immediate transition to post-quantum cryptography, which followed something disclosed by AI companies. His interpretation: 256-bit elliptic curves (P-256 and X25519/Ed25519) are likely broken or significantly weaker than thought, and RSA and P-384 can only be stopgaps. His short plan: move TLS to X25519MLKEM768 hybrids, move private PKI to ML-DSA (or RSA 3072/P-384 if you really can't), get ready to rotate WebPKI certificates and update your TLS/ACME stack, and update to OpenSSH 10.6 with ssh-mldsa44-ed25519 keys. A later update on the page, where he says he stands by his reading, quotes Chrome's intent to stop trusting ECDSA P-256 CA keys as of March 15, 2027. He calls the post hastily drafted, and it is one expert's interpretation, not the advisory itself.",
+  "url": "https://words.filippo.io/nsa-advisory",
+  "sourceLabel": "Filippo Valsorda, Dec 2, 2026",
+  "date": "2026-12",
+  "practice": "Inventory every key-exchange, signature and certificate algorithm you use, and flag 256-bit ECC first."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-10-07-aws-ai-vulnerability-harness",
+  "kindLabel": "Team practice",
+  "title": "#213 Three filters between a scanner finding and an engineer",
+  "headline": "#213 Three filters between a scanner finding and an engineer",
+  "body": "AWS narrows raw scanner findings to a short list backed by documented evidence. Layer 1 is multi-scanner agreement: when only one scanner reports an issue and no other tool agrees, the finding gets extra scrutiny. Layer 2 is structural verification: it uses the abstract syntax tree (AST) to check that the cited files and functions exist and that data can actually flow along the described path. Layer 3 reads infrastructure-as-code to weigh WAF rules, network isolation, authentication and input validation, treating control effectiveness as a spectrum rather than a checkbox. Suggested adoption order: an AST index, multi-scanner triage of existing Semgrep or CodeQL output, AI hypothesis generation, infrastructure context, and live proof-of-concept verification against pre-production last.",
+  "url": "https://aws.amazon.com/blogs/security/building-your-ai-vulnerability-harness-part-1/",
+  "sourceLabel": "Nidhi Ramakant, Ievgeniia Ieromenko and Justin Kontny, AWS, Oct 7, 2026",
+  "date": "2026-10",
+  "practice": "Reject any AI finding whose cited code path doesn't exist before a human ever sees it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-09-github-bug-bounty-12-years",
+  "kindLabel": "Team practice",
+  "title": "#214 Pay for verified impact when AI floods the inbox",
+  "headline": "#214 Pay for verified impact when AI floods the inbox",
+  "body": "Between January 1 and November 30, 2026, GitHub's bug bounty paid $967,280 and received over 4,100 submissions, up 119% on all of 2025, driven in part by AI-assisted research. Its record $100,000 award went to Wiz for a critical RCE in the git push pipeline (CVE-2026-3854); in under two hours GitHub validated it, deployed a fix to github.com and launched a forensic investigation that found no exploitation. GitHub also saw a sharp rise in unverified, theoretical submissions. It responded by publishing what makes a great report and asking researchers to validate findings and show real impact, restructuring around its VIP program with a new pay table, running VIP engagements on new and upcoming features, and clarifying its in-scope and out-of-scope breakdown.",
+  "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+  "sourceLabel": "Shilpa Kumari, GitHub, Dec 9, 2026",
+  "date": "2026-12",
+  "practice": "Publish what a valid report must prove, and bring your best researchers onto features before launch."
  }
 ];
 
