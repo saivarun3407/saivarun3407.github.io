@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 189 cards</span>
+ <span class="metric-rest" id="metricRest">/ 192 cards</span>
  </div>
  </div>
 
@@ -1604,6 +1604,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Architecture",
   "headline": "Build the hackbot like you'd train a junior pentester"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h174-miessler-harness-vs-models",
+  "kindLabel": "Concepts",
+  "title": "Tell the harness what you want, not how to do it",
+  "body": "Daniel Miessler argues that the harness-versus-models debate has a middle answer: the problem is not the harness itself but its content. Applying Rich Sutton's Bitter Lesson, he says harnesses should stop prescribing how the model works and instead state what you want. A model, however capable, still can't read your mind, so it needs your definition of the ideal output, your preferences, and constraints such as your security model and policy. His recommendation for builders is to go through skills, hooks, workflows and doctrine, separate prescriptive steps from statements of the desired outcome, and migrate toward a harness that gets better as models improve instead of adding friction.",
+  "steal": "Audit the hackbot's skills and prompts for step-by-step instructions, and replace them with the goal, the ideal output and the constraints it must respect.",
+  "url": "https://danielmiessler.com/blog/harness-vs-models-unified-theory",
+  "sourceLabel": "Daniel Miessler, Dec 8, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Concepts",
+  "headline": "Tell the harness what you want, not how to do it"
  },
  {
   "mode": "research",
@@ -3236,6 +3253,40 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Safety & control",
   "headline": "The orchestrator decides, the platform runs the steps and holds the scope"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h173-neo-architecture-evolution",
+  "kindLabel": "Architecture",
+  "title": "Split the work by context, duration and quality, one limit at a time",
+  "body": "Atiq Gauri traces how ProjectDiscovery's Neo grew from a single agent with a sandbox and a large toolset into a phased, multi-agent system. The design evolved along three axes: context, because each step resends history and security evidence doesn't compress cleanly; duration, because complex tasks outlast a single agent loop; and quality, because execution without verification produces false positives. The single agent hit its context ceiling, and summarization and truncation fell apart on complex assessments. Phase 2 split each capability into its own subagent under an orchestrator that is \"the conductor, not the musician\" and receives only concise summaries back, but that made the orchestrator depend on subagent reports and turned context limits into a coordination problem. Phase 3 added phases: optional planning that can ask clarifying questions, execution by an orchestrator with parallel specialized subagents, and a verification phase whose vulnerability-verifier-agent checks each finding separately, builds a proof of concept, and can trigger re-execution. The costs they name: more failure surfaces, no suspend/resume mid-verification, hard cross-phase context, and more tokens. Average tasks take about 26 LLM steps and 40 tool calls; the longest single run they cite lasted 14.7 hours.",
+  "steal": "Add planning, specialist subagents or a separate verification phase only when context, task length or false positives actually break the simpler design, and log what each change costs.",
+  "url": "https://projectdiscovery.io/blog/neo-agent-architecture",
+  "sourceLabel": "Atiq Gauri, ProjectDiscovery, Jun 1, 2026",
+  "date": "2026-06",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Split the work by context, duration and quality, one limit at a time"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h175-runsybil-aixcc-general-access",
+  "kindLabel": "Evaluation",
+  "title": "General-access models match finalist findings, but not finalist precision",
+  "body": "Michael Brown at RunSybil ran Claude Code with Opus 4.8 and OpenAI Codex with GPT-5.5 on 71 released AIxCC challenge problems (47 delta, 24 full), using a deliberately simple prompt, no custom scaffolding or orchestration, and one 4 vCPU / 32 GB VM at a time. RunSybil reports that both setups identified more vulnerabilities in the challenge problems than any competitor did during the AIxCC, and that Opus 4.8 proved and patched vulnerabilities on par with the third-place winner, for about $600 in subscriptions and compute. The gaps were in noise and proof: likely false-positive rates were 43.6% for Claude Code and 89.5% for Codex, while the top two AIxCC winners were much more accurate with virtually no false positives. End to end, from detection through a reproducible proof of vulnerability to a validated patch, Opus 4.8 succeeded on 38.9% of the 95 injected vulnerabilities and GPT-5.5 on 10.5%. Full challenges cost roughly 6 times more per run than delta challenges. RunSybil concludes that best-in-class performance still comes from purpose-built systems that combine AI with conventional techniques.",
+  "steal": "Benchmark a general-access coding agent with a plain prompt before building custom tooling, and score it on false positives and verified proofs, not just how many bugs it reports.",
+  "url": "https://www.runsybil.com/blog/reproducing-top-results-from-the-aixcc-with-general-access-ai-models-and-600",
+  "sourceLabel": "Michael Brown, RunSybil, Jun 29, 2026",
+  "date": "2026-06",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "General-access models match finalist findings, but not finalist precision"
  },
  {
   "mode": "research",
