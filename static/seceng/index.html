@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 208 research</span>
+ <span class="metric-rest" id="metricRest">/ 210 research</span>
  </div>
  </div>
 
@@ -4204,6 +4204,36 @@ const CARDS = [
   "sourceLabel": "Shilpa Kumari, GitHub, Dec 9, 2026",
   "date": "2026-12",
   "practice": "Publish what a valid report must prove, and bring your best researchers onto features before launch."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-06-scanner-llms-threat-detection",
+  "kindLabel": "Team practice",
+  "title": "#215 Build the detection program before adding LLMs",
+  "headline": "#215 Build the detection program before adding LLMs",
+  "body": "Scanner Labs argues that most security teams have detections but not a detection program, and often lack a coverage model, a testing framework and an improvement loop. Its blueprint runs in six stages: build a coverage model (scoring each data source's visibility separately from detections), design a detection document, keep detections as code in git with pull requests and CI, test against the environment with scripted attacks, deploy and route alerts, then monitor, improve and retire rules. Its hard line is to keep LLMs out of the event path, because security logs are attacker-controlled input. Instead, use LLMs to produce durable assets such as detections, tests and investigation summaries. Find the stage where the program is actually stuck before adding an LLM, because a faster path to a bad detection is still a bad detection. This is a vendor blog.",
+  "url": "https://scanner.dev/blog/how-llms-are-changing-threat-detection",
+  "sourceLabel": "Scanner Labs, Nov 6, 2026",
+  "date": "2026-11",
+  "practice": "Add an injection string to your detection test corpus and confirm your enrichment step doesn't act on it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-07-15-gaynor-bugfix-vulnpocalypse",
+  "kindLabel": "Team practice",
+  "title": "#216 Treat every vuln report as proof of a gap in your tooling",
+  "headline": "#216 Treat every vuln report as proof of a gap in your tooling",
+  "body": "Alex Gaynor, who notes he works for Anthropic, argues that the point of vulnerability research after code is merged is to find gaps in your tooling and abstractions. Each bug is proof that a gap exists, so fixing only that bug wastes the lesson. Not every class can be prevented outright, but he says effectively every vulnerability can have its chance of recurring dramatically reduced by better tools and abstractions. All of the top three causes of 2025 Known Exploited Vulnerabilities, and six of the top ten, are amenable to systemic fixes. His example is an old VBScript codebase where every SQL statement was injectable: a new SQLExecute function that took a query and an array of parameters, plus a CI rule allowing only SQLExecute with a string literal, fixed thousands of vulnerabilities in a week or two, and they stayed fixed.",
+  "url": "https://alexgaynor.net/2026/jul/15/you-cant-bugfix-your-way-out-of-the-vulnpocalypse/",
+  "sourceLabel": "Alex Gaynor, Jul 15, 2026",
+  "date": "2026-07",
+  "practice": "For your last three vulnerabilities, write down the safe default or lint rule that would have stopped the whole class."
  }
 ];
 
