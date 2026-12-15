@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 195 cards</span>
+ <span class="metric-rest" id="metricRest">/ 197 cards</span>
  </div>
  </div>
 
@@ -3342,6 +3342,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h180-kaptor-ai-pentesting-approaches",
+  "kindLabel": "Architecture",
+  "title": "Match the AI pentest setup to the job, and verify before you trust a finding",
+  "body": "José Rabal Sastre of Kaptor Security compares six ways to use AI in a pentest: classic chat queries, classic scanners with AI in the loop, a basic agent with a bag of tools, an orchestrator with specialized subagents, a human-in-the-loop copilot, and generalist code agents such as Claude Code. He then covers the parts that separate a useful tool from a token-burner: memory kept outside the model, context compression, prompt calibration, verification against hallucination, and knowing when to abandon a path. On verification, he recommends a deterministic check after each significant finding, such as replaying a claimed XSS in a headless browser to confirm the alert fires, and leaving business-logic and authorization findings to a human to confirm. His advice is that no approach wins everywhere. For recurring personal use he suggests a human-in-the-loop copilot backed by a code agent, for narrow tasks a basic agent with targeted tools plus deterministic checks, and he is cautious about fully autonomous pentesting paying off for an individual pentester.",
+  "steal": "Pick the AI setup for the task, and require observable proof, or a human decision, before a finding counts.",
+  "url": "https://kaptor.ai/blog/ai-pentesting-approaches.html",
+  "sourceLabel": "José Rabal Sastre, Kaptor Security, May 14, 2026",
+  "date": "2026-05",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Match the AI pentest setup to the job, and verify before you trust a finding"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4443,6 +4460,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Fix the generation limits and report false refusals"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h179-bbhunt-rebuilt-hunter",
+  "kindLabel": "Architecture",
+  "title": "Most of the gains came from fixing drift, stalls and overclaiming, not prompts",
+  "body": "Marius du Preez (@mdp_sec) says his old linear bug-hunting pipeline, which ran fixed phases from recon through auth, sweep and triage to report, got him past $200K in bounties but missed plenty of bugs. He threw it out and rebuilt it as BBHunt, where the AI hunts across 10 to 15 targets at once and he still picks the programs, reads every report and submits himself. BBHunt runs on two linked graphs, one for what exists on the target and one for what was tried and what came back, plus a live queue of one-sentence intents, and every finding has to point to recorded live traffic. He says prompts are the least interesting part: almost every real jump came from fixing where agents drift, stall, overclaim or break their own cache. For example, on hunts with 6 to 10 hosts one busy host ate about three quarters of worker effort, so he now caps each task at 3 to 5 related hosts. Because discovery workers tag about 97% of candidate findings as high, later passes re-verify each bug live, and a second model flags claims that don't hold. A submit gate and his own manual review cut further, and roughly 1 in 5 candidates survive. Two cache changes, turning off 1-hour caching and replacing rolling context trimming with one summary compaction, got it to about a 95% prompt cache rate.",
+  "steal": "Before rewriting prompts, measure where your agents stall, drift out of scope or overclaim, and fix those with structure and gates.",
+  "url": "https://x.com/mdp_sec/status/2132319707479093665",
+  "sourceLabel": "Marius du Preez (@mdp_sec), X Article, Dec 14, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Most of the gains came from fixing drift, stalls and overclaiming, not prompts"
  }
 ];
 
