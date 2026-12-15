@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 192 cards</span>
+ <span class="metric-rest" id="metricRest">/ 195 cards</span>
  </div>
  </div>
 
@@ -1621,6 +1621,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Concepts",
   "headline": "Tell the harness what you want, not how to do it"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h176-detectify-combating-hallucination",
+  "kindLabel": "Verification",
+  "title": "The agent proposes, a deterministic check confirms",
+  "body": "Luke Stephens (hakluke), writing on the Detectify blog, explains why hacking agents report bugs that don't exist: training rewards confident guesses and agreeable answers, so adding \"be skeptical\" to the system prompt won't reliably fix it, and asking \"are you sure?\" can just push the model to change its answer to agree with you. He cites Anthropic's sycophancy paper and OpenAI's paper on why language models hallucinate. The fix is to take the decision away from the model: treat AI-reported vulnerabilities as leads, then have a deterministic tool or a human confirm each one. For XSS, that means loading the page in a headless browser and believing the finding only if a dialog actually fires. Log every check in what Detectify calls a security ledger, a record of every tool call that the agent itself can't edit, so a reviewer can bin any finding whose recorded tests don't match the claim. It builds on H41, also by hakluke for Detectify, by explaining why prompting fails.",
+  "steal": "Count a finding only if a recorded check that the agent didn't write confirms it.",
+  "url": "https://detectify.com/blog/combating-hallucination-why-your-agent-keeps-finding-bugs-that-arent-there",
+  "sourceLabel": "Luke Stephens (hakluke), Detectify, Dec 10, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Verification",
+  "headline": "The agent proposes, a deterministic check confirms"
  },
  {
   "mode": "research",
@@ -3287,6 +3304,40 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Evaluation",
   "headline": "General-access models match finalist findings, but not finalist precision"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h177-ostorlab-proof-of-exploit",
+  "kindLabel": "Verification",
+  "title": "Evidence rules per bug class, plus a re-test that downgrades what won't reproduce",
+  "body": "Mohammed Lachhab at Ostorlab maps the ways AI security testing hallucinates to the parts of the harness that catch each one, such as intended behavior reported as a bug, code an attacker can't reach, and impact the code can't produce. The harness defines the minimum evidence for each vulnerability class, requires an explicit attacker model with severity measured as capability gained beyond existing privileges, and requires demonstrated impact for Medium and above. A separate validation run re-tests every finding against the real target, and anything that doesn't reproduce is downgraded by default. The post argues that \"avoid false positives\" prompts, confidence scores, majority voting and a second model as judge all fall short, because each one consults a model again rather than the target. In its words: \"The model proposes; the target's behavior decides.\" This is a vendor post about Ostorlab's Agentic Deep Scan.",
+  "steal": "Add a separate validation stage that re-tests every finding and downgrades it by default if it doesn't reproduce.",
+  "url": "https://blog.ostorlab.co/does-ai-security-testing-hallucinate-proof-of-exploit.html",
+  "sourceLabel": "Mohammed Lachhab, Ostorlab, Nov 9, 2026",
+  "date": "2026-11",
+  "level": "Intermediate",
+  "topic": "Verification",
+  "headline": "Evidence rules per bug class, plus a re-test that downgrades what won't reproduce"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h178-cisco-sec-ace-benchmark",
+  "kindLabel": "Evaluation",
+  "title": "Score your agent across offense, defense and patching",
+  "body": "Cisco Foundation AI released Sec-ACE, an open benchmark and evaluation framework with 1,294 challenges in 18 categories, from recent CTF problems to remediating real GitHub Security Advisories in projects such as pip, Axios, LangChain and the MCP SDKs. Each task runs in isolation with resource limits, and every run records the agent's tool calls, time, turns, token use and cost. For patches, an LLM judge checks the fix against its advisory, and the post also reports whether the proof-of-concept exploit still works and whether the patch passes the project's hidden tests. Across the 28 models on the public leaderboard, no single model leads every task family, and none solves more than 79% of the CTF challenges. Among the 15 models with a public list price, the average cost of a CTF task varies more than 60-fold, from $0.06 to $3.84, and spending more doesn't buy a better score.",
+  "steal": "Run the bot on a fixed task set with per-run traces and costs, and compare versions per task family.",
+  "url": "https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents",
+  "sourceLabel": "Zhuoran Yang and Amin Karbasi, Cisco Foundation AI, Dec 2, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Score your agent across offense, defense and patching"
  },
  {
   "mode": "research",
