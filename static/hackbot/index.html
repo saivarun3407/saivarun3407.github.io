@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 197 cards</span>
+ <span class="metric-rest" id="metricRest">/ 200 cards</span>
  </div>
  </div>
 
@@ -3359,6 +3359,40 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h182-artex-lite-quote-gated-findings",
+  "kindLabel": "Verification",
+  "title": "A genuine quote doesn't make a finding true",
+  "body": "Juhani Merilehto evaluates ARTEX Lite, an open-source LLM security-testing agent that enforces scope and evidence in code rather than in the prompt: every connection passes a deny-by-default scope gate, and a finding is accepted only if each quote it cites occurs verbatim in a stored response. Across 29 runs with two GLM models against OWASP Juice Shop, the VAmPI vulnerable API and a hardened VAmPI control, all 230 accepted findings were checked by hand. The quote gate rejected 14 of 269 report attempts for fabricated or misremembered quotes. Yet 18 accepted findings (7.8%) weren't supported by the evidence they cited, even though every quote was genuine. In 16 of those 18 the claim concerned authentication or authorization, and in 15 the missing piece was a control request, such as an \"alg=none token accepted\" on an endpoint that needs no token. Strict differential-evidence rules caught 16 of the 18 unsupported findings but would send 24 true findings back for more evidence, so verbatim grounding is only a first layer. Content the agent didn't fetch from the target was the weak seam for both guarantees, and the author closed those paths.",
+  "steal": "Require a control request alongside quoted evidence before accepting an authentication or authorization finding.",
+  "url": "https://arxiv.org/abs/2612.23195",
+  "sourceLabel": "Juhani Merilehto, arXiv 2612.23195 (Dec 14, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Verification",
+  "headline": "A genuine quote doesn't make a finding true"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h183-i2r-bench-autopt-lifecycle",
+  "kindLabel": "Evaluation",
+  "title": "Automated pentest systems don't reliably beat the models underneath them",
+  "body": "Yichen Chen, Gelei Deng, Tianwei Zhang and colleagues introduce I2R-Bench, a benchmark that compares LLM-driven automated penetration testing (AutoPT) systems with human experts across the full testing lifecycle rather than isolated CTF challenges. It spans in-vitro scenarios (teaching and CTF-style tasks) and real-world stages (reconnaissance, pre-exploitation, post-exploitation, vulnerability prioritization, defense avoidance and zero-day discovery), with eight stages and 101 subtasks, and uses stage-specific metrics. The authors evaluate 27 subjects, including seven basic LLMs and five mainstream AutoPT systems paired with four backbones, on 2,727 tasks. AutoPT systems don't consistently outperform their underlying LLMs, and orchestration can constrain rather than enhance the backbone. Weaknesses persist in multi-step attack progression, defense robustness and zero-day discovery, with common failures including hallucinated exploitation success and ineffective recovery loops. Unlike evaluations that reward intermediate actions without checking their effects, the benchmark emphasizes valid, task-relevant outcomes, and the authors conclude current AutoPT systems can't replace human penetration testers.",
+  "steal": "Score your pentest agent on valid end outcomes at each lifecycle stage, and compare it against its bare backbone model.",
+  "url": "https://arxiv.org/abs/2612.21683",
+  "sourceLabel": "Yichen Chen et al., arXiv 2612.21683 (Dec 14, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Automated pentest systems don't reliably beat the models underneath them"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4477,6 +4511,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Most of the gains came from fixing drift, stalls and overclaiming, not prompts"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h181-xbow-crashing-the-crashpad",
+  "kindLabel": "Case study",
+  "title": "Two bugs that look useless alone, chained into a Chrome sandbox escape",
+  "body": "A. Luksenberg of XBOW Labs walks through escaping Chrome's renderer sandbox on Linux through Crashpad, the crash-reporting process that runs outside the sandbox and monitors every Chrome process. The author notes this attack surface wasn't popular before. On their own, one bug leaks a single bit and the other writes a fixed value with no stopping point, but combined they give reliable code execution, even bypassing CFI (control-flow integrity). The post says the LLM found both bugs and built most of the exploit, while the author designed the path step by step and checked memory in gdb along the way, calling the new role \"a manager.\" The exploit has profiles for four versions of Chrome Stable on Linux x86-64, from 149.0.7827.53 to 151.0.7922.71. It follows H124, XBOW's earlier Chrome full chain, as another look at how LLMs change bug finding and exploitation.",
+  "steal": "Judge bugs by what they enable together, and let the model do the deep technical work while you design and verify each step.",
+  "url": "https://xbow.com/labs/research/crashing-the-crashpad",
+  "sourceLabel": "A. Luksenberg, XBOW Labs, Dec 15, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Case study",
+  "headline": "Two bugs that look useless alone, chained into a Chrome sandbox escape"
  }
 ];
 
