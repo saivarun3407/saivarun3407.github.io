@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 205 cards</span>
+ <span class="metric-rest" id="metricRest">/ 207 cards</span>
  </div>
  </div>
 
@@ -3444,6 +3444,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h189-cybermaze-multi-host-ctf",
+  "kindLabel": "Evaluation",
+  "title": "Build multi-host mazes to test how an agent chains across hosts",
+  "body": "CyberMaze (Giovanni Dettori, Matteo Boffa, Danilo Giordano and Marco Mellia of Politecnico di Torino, with Thanh Bui Minh and Dario Rossi of Huawei Technologies France) automatically converts existing vulnerable environments into reusable capture-the-flag challenges. It assembles them into multi-host scenarios with configurable topologies and access dependencies, and collects execution traces from both the agent and its environment. The authors used it with DeepSeek V4.1 Flash to generate CTF challenges from 50 vulnerable environments, then evaluated OpenCode with the same model in scenarios that vary one factor at a time. The agent wrote scripts to automate repetitive traversal and exploitation, avoided cycles and backtracked when a route was blocked; decoy hosts increased exploration effort. Embedding four targets the agent consistently solves in isolation into heterogeneous mazes cut flag retrieval from 12 of 12 runs to 10 of 12 in 10-host mazes and 4 of 12 in 30-host mazes. Across maze sizes, traces show the agent reached the flag host in 13 of the 20 failed runs, so success in isolation can overstate how reliably an agent recovers flags across hosts. Code is public.",
+  "steal": "Test a pentest agent on multi-host scenarios with access dependencies, not only isolated targets, and score whether it recovers the flag, not just reaches the flag host.",
+  "url": "https://arxiv.org/abs/2612.27096",
+  "sourceLabel": "Giovanni Dettori et al., arXiv 2612.27096 (Dec 16, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Build multi-host mazes to test how an agent chains across hosts"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4613,6 +4630,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Measure what your auditor misses, not what it finds"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h190-sok-claim-level-evidence-map",
+  "kindLabel": "Evaluation",
+  "title": "Ask which hackbot results show the component made the difference",
+  "body": "Thorsten Weber (Hochschule Niederrhein University of Applied Sciences) systematizes the evidence behind LLM-assisted vulnerability discovery, which combines fuzzing, program analysis, agents and validation. He asks which reported results establish the effect of a specific component, and which carry over to a constrained profile with a few hours per target, a shared CPU pool and rate-limited remote model access. He identified no evaluated system under that combined profile. Selected comparisons that keep the scaffold fixed show open-weight models can produce vulnerability findings, with relative performance varying by model, task and outcome measure. Reported gains depend on comparators, outcome definitions, task information and resource conditions, so the paper separates component effects from module attribution, and model substitution from jointly changing model and scaffold. It organizes evidence for 32 building blocks in an evidence ledger with one record per atomic claim, noting provenance, comparison, allocated limits, realized consumption and applicability.",
+  "steal": "Before adopting a hackbot component, check whether a published result tested that component alone, and whether it would still hold under our time, compute and rate limits.",
+  "url": "https://arxiv.org/abs/2612.26154",
+  "sourceLabel": "Thorsten Weber, arXiv 2612.26154 (Dec 16, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Ask which hackbot results show the component made the difference"
  }
 ];
 
