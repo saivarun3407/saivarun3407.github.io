@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 210 research</span>
+ <span class="metric-rest" id="metricRest">/ 213 research</span>
  </div>
  </div>
 
@@ -4234,6 +4234,51 @@ const CARDS = [
   "sourceLabel": "Alex Gaynor, Jul 15, 2026",
   "date": "2026-07",
   "practice": "For your last three vulnerabilities, write down the safe default or lint rule that would have stopped the whole class."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-10-jpcert-ai-resource-hijacking",
+  "kindLabel": "Practitioner write-up",
+  "title": "#217 Your leaked cloud keys are someone else's LLM budget",
+  "headline": "#217 Your leaked cloud keys are someone else's LLM budget",
+  "body": "Shusei Tomonaga of JPCERT/CC describes how attackers abuse organizations' AI resources. In one set of incidents, attackers took exposed AWS IAM access keys and ran models through Amazon Bedrock under those permissions, leaving victims with bills of several million yen. In another, a compromised Amazon EC2 instance was used as a stepping stone for attacks on third-party systems using Claude Code. Across the 330 attack servers JPCERT/CC investigated, it found configurations for DeepSeek (8 servers), AWS (7), Google (4), Anthropic (4) and a few others, though it notes a configuration alone doesn't show the service was used or that the credentials were stolen. A Python script on one attack server used Shodan to look for internet-facing servers with names like Ollama, Dolphin, Gradio and Heretic, and attackers also searched for other AI tools such as ComfyUI and Open WebUI.",
+  "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+  "sourceLabel": "Shusei Tomonaga, JPCERT/CC, Dec 10, 2026",
+  "date": "2026-12",
+  "practice": "Replace long-lived access keys with temporary credentials or managed identities, scope model-invoke permissions tightly, and alert on unusual AI usage and cost."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-bastionzero-bex-ci-log-exfil",
+  "kindLabel": "Practitioner write-up",
+  "title": "#218 Count build logs as an egress channel",
+  "headline": "#218 Count build logs as an egress channel",
+  "body": "BastionZero reports malicious commits to the bex-co/bex repository, authored under the maintainer's Git identity and pushed straight to main with no pull request or review. Over three stages in about two and a half hours, they planted credential-harvesting code in four CI scripts and weakened the project's log redactor. The second stage made no network connection at all: it printed encoded secrets into the public GitHub Actions build logs, and a later stage printed them in hex, reversed and dotted encodings. GitHub masks a registered secret only when its exact value appears, so the encoded copies got through, and because the logs carry the data out, egress filtering wouldn't catch it. The third stage probably failed: GitHub records zero runs for its commits, and production secrets were already limited to protected environments. The first two stages got around that control because they ran inside trusted workflows on main.",
+  "url": "https://www.bastionzero.com/blog/bex-supply-chain-attack-github-actions-logs-secrets",
+  "sourceLabel": "BastionZero, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "Require review on main, keep production secrets in protected environments, and treat public CI logs as an output to monitor for long runs of encoded text."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-09-25-semgrep-what-appsec-does",
+  "kindLabel": "Team practice",
+  "title": "#219 AppSec is people, then process, then tools",
+  "headline": "#219 AppSec is people, then process, then tools",
+  "body": "Katie Paxton-Fear describes AppSec as the security of the software an organization builds, plus the libraries, infrastructure and components it's built from. Every program rests on people (relationships with developers), process (fitting security into work people already do) and tools, \"in that order of importance.\" Tools are \"the most visible part of the program, and by a distance the least important part of it,\" a point she makes while acknowledging Semgrep is a vendor. The work splits into prevention, vulnerability management and supply chain, and she maps each SDLC stage to what AppSec does there. She also lists what AppSec typically doesn't do, such as patching third-party tools, awareness training for non-developers, hunting novel vulnerabilities, writing production code and SOC monitoring.",
+  "url": "https://semgrep.dev/blog/2026/what-application-security-does/",
+  "sourceLabel": "Katie Paxton-Fear, Semgrep, Sep 25, 2026",
+  "date": "2026-09",
+  "practice": "To decide whether a problem belongs to AppSec, ask whether it touches software your organization wrote; if yes, it's AppSec even when nobody labeled it that way."
  }
 ];
 
