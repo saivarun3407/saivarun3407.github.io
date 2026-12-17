@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 200 cards</span>
+ <span class="metric-rest" id="metricRest">/ 202 cards</span>
  </div>
  </div>
 
@@ -3393,6 +3393,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h184-portswigger-pwned-as-intended",
+  "kindLabel": "Verification",
+  "title": "A worker agent proposes, a skeptical validator re-runs",
+  "body": "Zakhar Fedotkin at PortSwigger used Google BigQuery's copy of GitHub code to build a list of 10,000 HTTP headers sorted by frequency, then used the Burp extension Param Miner to find which ones changed behavior on bug bounty sites. The hits were saved as Burp Organizer items and became tasks for an agent loop inspired by the Ralph approach, which keeps running AI tools until every work item is done. The loop has two subagents. The worker acts like a security researcher: it examines the evidence, weighs several explanations and tests variations, then writes a report. The validator \"acts as a second security researcher who doesn't trust the worker's conclusions.\" It repeats the requests and creates a Burp issue only if the finding holds; otherwise it rejects it and sends it back. A simple MCP server gives the agents basic Burp access, such as sending and editing requests, and the author recommends running the tool in an isolated Docker environment. The research tool, header wordlist and agent skills are on the author's GitHub. H170 already covers a context-free skeptical validator, so the new part here is the lead queue built from public code plus Param Miner.",
+  "steal": "Feed the agent a queue of deterministic leads, and have a separate validator re-run the requests before anything counts as a finding.",
+  "url": "https://portswigger.net/research/pwned-as-intended",
+  "sourceLabel": "Zakhar Fedotkin, PortSwigger, Dec 12, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Verification",
+  "headline": "A worker agent proposes, a skeptical validator re-runs"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4528,6 +4545,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Case study",
   "headline": "Two bugs that look useless alone, chained into a Chrome sandbox escape"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h185-p3gpt-penetration-path-planning",
+  "kindLabel": "Architecture",
+  "title": "Plan the attack path from exploitation feedback",
+  "body": "P³GPT (Zhuocheng Yu, Jiawei Zhang, Weihong Han, Yangyang Mei and Fengwei Zhang; accepted to IEEE Transactions on Dependable and Secure Computing) uses LLMs to plan penetration-testing paths. It combines a structured workflow, a tailored vulnerability exploitation agent and a dynamic feedback mechanism meant to emulate human decision-making, then assesses security based on the actual exploitation history. Across multiple real-world scenarios, the authors report assessment results close to those of human experts while requiring only 4.436% of the time and 0.283% of the monetary cost. That comparison is the authors' own.",
+  "steal": "Keep the planner separate from the exploitation agent, and replan from recorded results instead of following a one-shot plan.",
+  "url": "https://arxiv.org/abs/2612.20711",
+  "sourceLabel": "Zhuocheng Yu et al., arXiv 2612.20711 (Dec 13, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Plan the attack path from exploitation feedback"
  }
 ];
 
