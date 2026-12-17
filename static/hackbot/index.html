@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 202 cards</span>
+ <span class="metric-rest" id="metricRest">/ 205 cards</span>
  </div>
  </div>
 
@@ -1638,6 +1638,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Verification",
   "headline": "The agent proposes, a deterministic check confirms"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h188-claude-redteam-reproduce-twice",
+  "kindLabel": "Verification",
+  "title": "A finding counts only if its proof runs twice",
+  "body": "kadircnkl open-sourced claude-redteam, an authorized-only pentest subagent for Claude Code. For every candidate finding, the agent writes a minimal, re-runnable proof of concept that prints a clear success marker, and a small verifier script runs it twice. Only a finding that reproduces both times is marked VULN; anything without a reproducible proof is reported as UNCONFIRMED. An authorization gate puts localhost and private lab hosts in scope by default and requires explicit confirmation of ownership or permission for any public domain or IP. Proofs demonstrate capability without causing harm, such as reading one row instead of the whole table, and every report lists what the agent could not test. The project is early: v0.3.0, a repo created Dec 11 with only a couple of stars, and one demo run against a small intentionally vulnerable app on localhost.",
+  "steal": "Add a reproduce-twice gate and a \"could not test\" section to every report.",
+  "url": "https://dev.to/kadircnkl/how-i-cut-false-positives-in-an-ai-pentest-agent-with-a-reproduce-twice-gate-3lkb",
+  "sourceLabel": "kadircnkl, DEV Community, Dec 12, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Verification",
+  "headline": "A finding counts only if its proof runs twice"
  },
  {
   "mode": "research",
@@ -3410,6 +3427,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h187-wiz-gemini-titanium",
+  "kindLabel": "Architecture",
+  "title": "Define success as a validated path, then train on the failures",
+  "body": "Gal Nagli and Alon Schindel describe how Wiz worked with Google DeepMind to train Gemini Titanium, the model behind the new swarm capability in Wiz Red Agent. Success means validating a real, exploitable attack path rather than producing a long list of noisy findings. They built training labs modeled on real-world attack patterns, tested each new checkpoint on realistic black-box pentesting tasks and fed the failure modes back into training. They also reviewed the model's reasoning, dead ends and exploit chains the way a senior researcher reviews a junior pentester's work. On their joint 42-environment benchmark, Titanium solved 76.19% of tasks (pass@1, averaged over 3 runs), against 46.03% for Gemini 4 Neon. These numbers are vendor-reported. Titanium is available to vetted organizations through Google's Fairwind Beacon tier, and Red Agent's swarm is open only to launch partners against strictly verified domains.",
+  "steal": "Have each swarm lane validate the exploit path before it sets severity, and log dead ends for review.",
+  "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz",
+  "sourceLabel": "Gal Nagli and Alon Schindel, Wiz, Dec 16, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Define success as a validated path, then train on the failures"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4562,6 +4596,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Plan the attack path from exploitation feedback"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h186-cyberplayground-verified-recall",
+  "kindLabel": "Evaluation",
+  "title": "Measure what your auditor misses, not what it finds",
+  "body": "CyberPlayground (Yiyang Chen, Chao Zhang and colleagues at Tsinghua University and Nanyang Technological University) is a benchmark for agents that hunt for vulnerabilities across whole repositories. It has 178 audit tasks with 501 synthesized vulnerabilities across 90 real open-source projects. Instead of reusing known CVEs, which models may have seen in pre-training, it synthesizes new flaws and systematically checks that they're realistic. Some are local bugs; others are project-level flaws that require connecting clues scattered across the codebase. Because the planted bugs are known, it can score verified recall, and the strongest of 9 frontier models reached only 61.7%. The authors point to bottlenecks in how agents scale exploration, identify vulnerabilities and audit exhaustively. Code and data are public on GitHub.",
+  "steal": "Seed a private test repo with planted bugs, and track our bot's recall by bug type in every version.",
+  "url": "https://arxiv.org/abs/2612.18102",
+  "sourceLabel": "Yiyang Chen et al., arXiv 2612.18102 (Dec 11, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Measure what your auditor misses, not what it finds"
  }
 ];
 
