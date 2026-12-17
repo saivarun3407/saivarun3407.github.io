@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 213 research</span>
+ <span class="metric-rest" id="metricRest">/ 218 research</span>
  </div>
  </div>
 
@@ -4279,6 +4279,81 @@ const CARDS = [
   "sourceLabel": "Katie Paxton-Fear, Semgrep, Sep 25, 2026",
   "date": "2026-09",
   "practice": "To decide whether a problem belongs to AppSec, ask whether it touches software your organization wrote; if yes, it's AppSec even when nobody labeled it that way."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-aws-suspected-security-event",
+  "kindLabel": "Team practice",
+  "title": "#220 Contain with steps you can undo",
+  "headline": "#220 Contain with steps you can undo",
+  "body": "AWS's guide for a suspected security event in your account starts with opening a support case and preserving evidence. Put everything on the case up front: every affected account ID, when it started, what you saw, IP addresses, access key IDs and what you've already done. Contain in ways you can reverse: deactivate keys rather than deleting them, and snapshot instances before isolating them, capturing volatile memory first if you need it, since an EBS snapshot holds only the disk. Check CloudTrail for StopLogging, DeleteTrail and similar calls, and confirm GuardDuty runs in every Region. Deactivating a key isn't enough on its own, because temporary credentials can last up to 36 hours and short-term Bedrock API keys can't be revoked one by one, so also revoke active role sessions, and if the attacker came through an identity provider, disable and reset the user there. The AWSSupport-Contain SSM runbooks back up the original settings so you can try to restore them, and DryRun is on by default.",
+  "url": "https://aws.amazon.com/blogs/security/what-to-do-when-you-suspect-a-security-event-in-your-aws-account/",
+  "sourceLabel": "AWS Security Blog, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "Decide in advance who approves disruptive containment, such as isolating a production system or deactivating a key a workload depends on."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-corgea-asyn-scan-pickle-backdoor",
+  "kindLabel": "Practitioner write-up",
+  "title": "#221 Your security tools are part of the supply chain",
+  "headline": "#221 Your security tools are part of the supply chain",
+  "body": "Corgea took apart asyn-scan and port-thread, malicious PyPI port scanners. asyn-scan versions 1.4.0–1.4.3, all uploaded Dec 15, fetch a remote pickle and hand the bytes straight to pickle.loads, so there's no exec or eval anywhere in the package; unpickling runs the shell command the pickle names. The Linux binary it drops reads AWS, Azure, Vault, SSH, git, npm, PyPI, Cargo and GitHub CLI credentials plus environment variables, sends them to a Telegram bot, runs whatever command the bot sends, and replaces the crontab with a job that reinstalls it every minute. port-thread appeared on Dec 15, about eight hours after a researcher cataloged asyn-scan as malicious, and its 1.1 release ran the same loader from a new repository. The post includes IOCs, hashes, detection commands and a list of credentials to rotate.",
+  "url": "https://corgea.com/research/asyn-scan-port-thread-pypi-remote-pickle-telegram-backdoor-december-2026",
+  "sourceLabel": "Corgea Research, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "Treat a new security tool like any dependency: pin it, read its diff, and run it in a throwaway VM with no credentials on it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-10-07-github-secret-protection-scale",
+  "kindLabel": "Team practice",
+  "title": "#222 Leaked secrets grow with pushes, not carelessness",
+  "headline": "#222 Leaked secrets grow with pushes, not carelessness",
+  "body": "Erin Havens, GitHub's product lead for secret scanning, shares nine complete quarters of data. From Q2 2024 to Q2 2026, screened pushes grew 2.84x and pushes carrying credentials grew 2.59x, with no statistically detectable trend in the rate per push. Over the same period, the share of push-protection blocks developers overrode fell from 6.63% to 3.93%. The mean time to manually revoke a secret is around 40 days, and roughly one in five took more than 90. Push protection stops about 30% of newly detected secrets before they enter history; the other 70% are found after the credential is already exposed. Her argument is that prevention scales with compute but remediation still scales with people, so GitHub leans on issuer partners who revoke reported tokens and on a ModernBERT classifier that judges unstructured secrets in context in under 2 ms. That classifier's design is covered in an earlier card, \"Regex finds candidates, a small model decides.\"",
+  "url": "https://blog.github.com/ai-and-ml/github-copilot/secret-protection-must-scale-with-software/",
+  "sourceLabel": "Erin Havens, GitHub Blog, Oct 7, 2026",
+  "date": "2026-10",
+  "practice": "Track your mean time to revoke a leaked secret, and prefer credentials whose issuers revoke them automatically when GitHub reports an exposure."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-aws-pqc-migration",
+  "kindLabel": "Team practice",
+  "title": "#223 Start post-quantum migration with an inventory and logs",
+  "headline": "#223 Start post-quantum migration with an inventory and logs",
+  "body": "AWS sets out four PQC workstreams. The first is prioritizing near-term use cases while completing a cryptographic inventory, helped by new TLS key-exchange logging in CloudTrail and some service data-plane logs to track outdated clients. The second is PQ key exchange on service endpoints: 90% of services already offer it on public endpoints, and AWS expects all public TLS endpoints to have it by March 2027. The third is new long-lived roots of trust, with ML-KEM and ML-DSA in KMS and ML-DSA certificates from Private CA. The fourth is quantum-resistant authentication, and SigV4 already is. AWS calls centralizing on a few core crypto libraries a key best practice for crypto agility. ACM plans to provide Merkle Tree Certificate test infrastructure in early 2027 and has moved its target for post-quantum certificates up to Dec 31, 2027.",
+  "url": "https://aws.amazon.com/blogs/security/accelerating-pqc-migration-on-aws/",
+  "sourceLabel": "AWS Security Blog, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "Use key-exchange logs to list which of your clients still can't negotiate post-quantum TLS."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-14-wiz-zeroday-cloud-2026",
+  "kindLabel": "Practitioner write-up",
+  "title": "#224 Assume vuln, even in your isolation layer",
+  "headline": "#224 Assume vuln, even in your isolation layer",
+  "body": "Wiz's ZeroDay.Cloud 2026 at Black Hat Europe paid $810,000 for 12 confirmed zero-days in open-source cloud and AI infrastructure. Successful exploits hit containerd, Docker, Envoy, gVisor, the Linux kernel, LiteLLM, NVIDIA Container Toolkit and PostgreSQL. Ikotas Labs and Idan Avishai each demonstrated a gVisor container escape for $200,000, and Avishai also showed a pre-authentication RCE in PostgreSQL for $100,000. In the side CTF, ZeroDay.Sprint, researchers found 37 distinct vulnerabilities across 12 open-source projects in under 30 hours, 17 of them zero-days. Wiz's lesson, which it calls \"assume vuln,\" is that even fully patched software can hold exploitable flaws, so ask what an attacker would reach if a component fell tomorrow. Technical writeups will follow once disclosure is complete.",
+  "url": "https://www.wiz.io/blog/zeroday-cloud-2026-hacking-competition-results",
+  "sourceLabel": "Nir Ohfeld, Hillai Ben-Sasson and Tomer Schwartz, Wiz, Dec 14, 2026",
+  "date": "2026-12",
+  "practice": "For each sandbox or gateway, write down what an attacker reaches if it falls, then shrink that."
  }
 ];
 
