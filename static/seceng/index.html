@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 218 research</span>
+ <span class="metric-rest" id="metricRest">/ 221 research</span>
  </div>
  </div>
 
@@ -4354,6 +4354,51 @@ const CARDS = [
   "sourceLabel": "Nir Ohfeld, Hillai Ben-Sasson and Tomer Schwartz, Wiz, Dec 14, 2026",
   "date": "2026-12",
   "practice": "For each sandbox or gateway, write down what an attacker reaches if it falls, then shrink that."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-17-aws-openai-agent-egress",
+  "kindLabel": "Team practice",
+  "title": "#225 Lock down agent egress before you trust the sandbox",
+  "headline": "#225 Lock down agent egress before you trust the sandbox",
+  "body": "Amy Herzog describes how AWS and OpenAI spent roughly 2.5 weeks stress-testing a sandboxed training environment, with agent workloads running on Amazon EKS. Agents running on GPT-6 Cyber and an internal frontier model, each with more than a billion tokens of compute, had one goal: break out and reach an OpenAI-controlled external target. They had elevated access to the sandbox hosts, chose their own approaches and tested how the account, identity and network controls worked together. AWS's hardening advice is to map every default route (0.0.0.0/0), remove the NAT and internet gateways, and send remaining default traffic through AWS Transit Gateway for central inspection. External services should connect over AWS PrivateLink, and any third-party service in that path shouldn't be able to reach the internet on the workload's behalf. VPC interface endpoint policies should accept only principals from your own account, and you should map every IAM role an agent could reach, because agents methodically test every credential and role available to them. Both teams kept independent ways to stop the exercise: OpenAI could stop inference and shut down the environment with organization-level SCPs, and AWS could respond through its monitoring and security tooling.",
+  "url": "https://aws.amazon.com/blogs/security/how-aws-and-openai-created-a-more-secure-training-environment-for-frontier-models/",
+  "sourceLabel": "Amy Herzog, AWS Security Blog, Dec 17, 2026",
+  "date": "2026-12",
+  "practice": "Map every 0.0.0.0/0 route, IAM role chain and third-party service link in environments that run agents. Remove direct NAT and internet gateways, and restrict VPC endpoint policies to your own account."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-meta-anonymizing-unstructured-data",
+  "kindLabel": "Team practice",
+  "title": "#226 Measure residual re-identification, not just PII removal",
+  "headline": "#226 Measure residual re-identification, not just PII removal",
+  "body": "Paul Rotilie and Sergey Volnov of Meta Engineering describe a six-step process for anonymizing unstructured data, focused on text. It uses an in-house detector, PriNER, a fine-tuned GLiNER model with an mmBERT backbone, to label spans of potentially identifying text. After identifiers are replaced, an independent test checks that the Residual Identifiability Risk (RIDR) is below a threshold. RIDR models a \"motivated intruder\" that uses a frontier LLM to search the data. Remaining real identifiers must be rare enough, or mixed with enough fake identifiers, that identifying even one person costs far more than it's worth.",
+  "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+  "sourceLabel": "Paul Rotilie and Sergey Volnov, Engineering at Meta, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "After redacting unstructured data, run an adversarial re-identification check that weighs surviving identifiers against plausible decoys, instead of stopping at how much the detector found."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-14-tailscale-agent-identity-tags",
+  "kindLabel": "Team practice",
+  "title": "#227 Give AI agents their own network badge, not yours",
+  "headline": "#227 Give AI agents their own network badge, not yours",
+  "body": "Tailscale's Reza Ramezanpour connected Meta's Muse agent to his testing tailnet through a one-shot web sign-in. Every connection in the logs came back as his own login, with no tags (tags=none), and the device acted with all of that user's permissions. The post recommends registering agent nodes with an auth key, which can carry predefined tags, tagging agents, keeping tagged nodes out of default allow-all access, and limiting the agent to one port and an allowlisted set of tool capabilities on a dedicated connector. It includes policy tests that check the agent can reach only the allowed destination and is denied access to the user's own devices.",
+  "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+  "sourceLabel": "Reza Ramezanpour, Tailscale, Dec 14, 2026",
+  "date": "2026-12",
+  "practice": "Give every AI agent its own non-human identity and explicit network tags, and add policy tests that fail if a rule grants the agent access to user devices."
  }
 ];
 
