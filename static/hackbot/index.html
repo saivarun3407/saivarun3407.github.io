@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 210 cards</span>
+ <span class="metric-rest" id="metricRest">/ 212 cards</span>
  </div>
  </div>
 
@@ -1655,6 +1655,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Verification",
   "headline": "A finding counts only if its proof runs twice"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h195-nodecode-pentest-backend-refusals",
+  "kindLabel": "Tooling",
+  "title": "The harness rarely fails first; the model backend refuses the exploit step",
+  "body": "NODECODE reviews six open-source AI pentesting agents: Strix, Shannon, PentAGI, PentestGPT, HexStrike AI and CAI, together past 209K GitHub stars. Its argument is that the agent harness rarely fails first and the LLM backend does: mainstream APIs can refuse authorized exploit proofs mid-run, long tool loops resend repeated context and get expensive without prompt caching, and pentest transcripts can contain client credentials and internal data. In its Dec 6 paired benchmark across HarmBench's 40 cybercrime and intrusion behaviors and JailbreakBench's 10 malware and hacking prompts, base DeepSeek V4.1 Flash refused 47 of 50 security prompts, while Cyber v1, described as the same model abliterated, refused none. NODECODE is a model-backend provider, so these figures are the vendor's own. H126 and H135 already survey these tools, so the new part here is the backend refusal, cost and data-retention angle.",
+  "steal": "When an open-source pentest agent stalls, check whether the model backend is refusing the exploit step before blaming the harness, and check where the backend stores engagement transcripts.",
+  "url": "https://nodecode.ai/research/open-source-ai-pentesting",
+  "sourceLabel": "NODECODE, Dec 10, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Tooling",
+  "headline": "The harness rarely fails first; the model backend refuses the exploit step"
  },
  {
   "mode": "research",
@@ -3491,6 +3508,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Architecture",
   "headline": "Ground the hunter in real reports, and make a separate checker re-prove"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h194-xbow-grok-4-7-orchestration",
+  "kindLabel": "Evaluation",
+  "title": "A model can look worse until you change the orchestration",
+  "body": "XBOW had early access to Grok 4.7 and tested it across its offensive security benchmarks. In its production exploit-crafting harness, Grok 4.7 was slightly down from Grok 4.6 at a fixed iteration budget, and often needed more iterations to reach the same result. Each completion tended to be shorter, and xhigh reasoning was not distinguishable from high reasoning. Across the broader offensive security workflow, results were mixed until XBOW split them by orchestration. With Grok 4.6, Build-based orchestration performed substantially worse than XBOW's external harnesses, making 42 rather than 72 true positive findings on a typical equal-weight averaged run. With Grok 4.7, the Build-based systems made 68 correct findings. Looking only at the production harness would have made Grok 4.7 look like a slight regression, but the model had become better suited to a particular way of working, such as preferring short shell commands over longer Python scripts. This builds on H92, which shows the scaffold can swing solves with the model held fixed.",
+  "steal": "Benchmark a new model inside each orchestration you might run it in, not only in your default harness.",
+  "url": "https://xbow.com/blog/grok-4-7-offensive-security-evaluation",
+  "sourceLabel": "XBOW, Sep 21, 2026",
+  "date": "2026-09",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "A model can look worse until you change the orchestration"
  },
  {
   "mode": "research",
