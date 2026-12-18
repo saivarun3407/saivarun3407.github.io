@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 207 cards</span>
+ <span class="metric-rest" id="metricRest">/ 210 cards</span>
  </div>
  </div>
 
@@ -3461,6 +3461,40 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h191-modal-ai-red-team",
+  "kindLabel": "Architecture",
+  "title": "Split continuous swarms on open weights from deep frontier hunts",
+  "body": "Rajiv Chockalingam and JD Braun of Modal Engineering run an AI red team that hunts for new vulnerabilities in an isolated copy of Modal every night. It uses 15 agents, each assigned a different part of Modal. Each engagement launches an isolated copy on a bare-metal machine with synthetic data, and a second process re-runs every proof script on a fresh copy before a finding counts. Since August, Modal has reported 15 previously unknown high- and critical-severity vulnerabilities to open-source maintainers or vendors. Hosted models blocked enough of their requests that they couldn't keep a run going, so they wanted an open-weight model they could run themselves for authorized testing. Comparing cost per bug, Kimi K3.1 Pro on Modal found 7 new bugs for about $91, and Daybreak GPT-5.6-Cyber found 8 new bugs for $3,490. Modal says these results are directional, not definitive, and that 97% of Kimi's input was served from cache, which helped keep its cost down. The two models found mostly different bugs. Modal reserves closed-source frontier models for high-impact targets, where they can uncover deeper, more serious bugs, while open-weight models handle the continuous runs. Its sandbox rules include an outbound allowlist with only the model endpoint and the target, and a sidecar proxy that keeps the model key outside the agent's sandbox.",
+  "steal": "Keep model keys in a sidecar proxy outside the sandbox, allow outbound traffic only to the model endpoint and the target, give each agent its own focus area, and re-run every proof on a fresh copy.",
+  "url": "https://modal.com/blog/the-best-defense-is-a-good-offense-red-teaming-modal-with-ai-agents",
+  "sourceLabel": "Rajiv Chockalingam and JD Braun, Modal, Dec 11, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Split continuous swarms on open weights from deep frontier hunts"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h192-devox-rag-grounded-hunter",
+  "kindLabel": "Architecture",
+  "title": "Ground the hunter in real reports, and make a separate checker re-prove",
+  "body": "Devran Atuğ built devox, a harness on the OMP CLI that turns Claude into an API bug hunter. While it tests, it queries a live RAG of 28,666 vulnerability extractions, 15,485 from disclosed HackerOne reports and the rest from public advisories such as GHSA. Retrieved text stays untrusted reference material: it can shape a hypothesis but never proves anything. The agent only proposes findings. An independent checker re-proves each one with its own probe and a witness, and drops it if it can't reproduce the effect. The agent runs in an OS sandbox, macOS seatbelt or Linux bubblewrap, with no direct network. A human approves a one-use scope, and a separate research broker is the only network path, sending read-only requests. The author compared plain Claude with devox on a bug bounty program he was authorized to test. Citations of known patterns rose from about 0.7 per run to 3.7 with the RAG. On a decoy-heavy part with a tight step budget, plain Claude confirmed 3.7 of 6 valid bugs and devox confirmed 4.3. The independent checker overlaps H170 and H184, so the new part is the grounding in real reports. The project is the author's university graduation project and is still in development.",
+  "steal": "Ground hypotheses in structured examples from real disclosed reports, and treat retrieved reports as untrusted hints that still need an independent re-proof.",
+  "url": "https://d3voo.com/articles/devox-ai-security-research-harness/",
+  "sourceLabel": "Devran Atuğ, Devo, Dec 13, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Ground the hunter in real reports, and make a separate checker re-prove"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4647,6 +4681,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Ask which hackbot results show the component made the difference"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h193-nist-sok-llm-vuln-capability",
+  "kindLabel": "Evaluation",
+  "title": "Rate hacking agents by autonomy level and evidence strength",
+  "body": "Amine Lbath, Manan Suri, Aurelien Delaitre, Vadim Okun, Massih-Reza Amini and Dinesh Manocha (NIST, University of Maryland and Université Grenoble Alpes/CNRS) systematize published claims about LLM capability in vulnerability research. Claims are scattered across papers, vendor reports and disclosures and are rarely comparable. Their framework rates capabilities on an autonomy scale modeled on the levels of driving automation, and qualifies each claim by correctness, availability and strength of evidence. They find that agents discovered, validated and patched vulnerabilities in real-world software without human intervention by October 2025, before the restricted frontier models of 2026. Open-weight models later reached comparable autonomy for discovery and validation. Across a decade of public vulnerability records, advisories and exploitation data, disclosed vulnerabilities more than doubled in 2026, with a growing share rated critical or high. Yet the time from report to fix and from disclosure to attack has not shifted noticeably so far. This is a different SoK from H190, Weber's claim-level evidence map.",
+  "steal": "Track our bot's maturity by autonomy level and by evidence strength, meaning reproducible proof versus a claim.",
+  "url": "https://arxiv.org/abs/2611.26601",
+  "sourceLabel": "Amine Lbath et al., arXiv 2611.26601 (Nov 19, 2026)",
+  "date": "2026-11",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Rate hacking agents by autonomy level and evidence strength"
  }
 ];
 
