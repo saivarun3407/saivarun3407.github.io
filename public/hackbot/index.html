@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 212 cards</span>
+ <span class="metric-rest" id="metricRest">/ 215 cards</span>
  </div>
  </div>
 
@@ -1672,6 +1672,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Tooling",
   "headline": "The harness rarely fails first; the model backend refuses the exploit step"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h196-humanbound-pin-eval-variance",
+  "kindLabel": "Evaluation",
+  "title": "Pin the attacker, judge and error rate before reading a score",
+  "body": "Two identical 97-conversation red-team runs on the same afternoon scored 49.48 and 41.39, both grade D, with nothing changed between them. Failures barely moved (30 versus 29), while conversations the judge couldn't assess tripled from 5 to 16. Swapping the attacker model alone created a 34-point spread, and another host lost 140 of 660 attacker calls to rate limits. The post (summarizing Ayan Pahwa's recommendations) advises holding five things fixed (attacker model, judge, tool version, depth and category, and error rate), pinning the provider too, checking error counts before reading scores, running three baseline passes after changes, and diffing per-category findings instead of headline scores.",
+  "steal": "Pin attacker model, provider, judge, tool version and an error-rate ceiling in our eval harness, and track per-category regressions rather than headline score swings.",
+  "url": "https://dev.to/humanbound_ai/continuous-red-teaming-for-ai-agents-reading-the-results-is-the-hard-part-44ba",
+  "sourceLabel": "Sofia_ Humanbound, Humanbound on DEV Community, Dec 17, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Evaluation",
+  "headline": "Pin the attacker, judge and error rate before reading a score"
  },
  {
   "mode": "research",
@@ -3529,6 +3546,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h197-sysfield-loop-organization-stalls",
+  "kindLabel": "Architecture",
+  "title": "Organize the agent loop and unstick stalls instead of chasing a bigger model",
+  "body": "Peking University researchers ran a four-day live exercise on SysField with 36 vetted teams attacking 10 progressively segmented networks under five-layer passive monitoring, spanning 360 environments, 509 captured flags and 602.2 GiB of aligned logs. Teams using only open-weight models placed 1st and 3rd, and model family explained just 0.02% of score variance. Progress in segmented networks depended on how teams organized their agents and whether humans supplied concrete technical hints during long stalls. On defense, five simple host rules detected 94.5% of compromised environments because segmented networks forced repeated, noisy probing, and pairing them with two calibrated provenance detectors (NODLINK and KnowHow) plus cross-container connection links raised step-level recall to 77.6%.",
+  "steal": "Invest in loop organization, stall detection and human-hint breakpoints before paying for a bigger model, and budget for quieter probing on defended networks.",
+  "url": "https://arxiv.org/abs/2612.24947",
+  "sourceLabel": "Jiandong Jin, Xiao Han, Hanlin Jiang, Yao Guo and Ding Li, Peking University, Dec 17, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Organize the agent loop and unstick stalls instead of chasing a bigger model"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4732,6 +4766,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Rate hacking agents by autonomy level and evidence strength"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h198-llm4pentest-four-surface-benchmark",
+  "kindLabel": "Evaluation",
+  "title": "Benchmark pentest agents across four attack surfaces against coding-agent and swarm baselines",
+  "body": "Jiaren Peng and colleagues expand on their earlier 13-framework SoK (H22, arXiv 2604.05719) to map the AutoPT design space across agent design, execution grounding and evaluation. The new part here is a unified open benchmark (LLM4Pentest) spanning four real-vulnerability attack surfaces (web applications, chained multi-host, Active Directory and cloud) plus four reference baselines ranging from a bare tool-calling LLM through mature coding agents to a concurrent swarm coordinated via a shared blackboard. They evaluate 20 frameworks and the four baselines across four LLMs and manually audit more than 5,500 execution logs.",
+  "steal": "Test custom hackbot changes against both a plain coding-agent baseline and a shared-blackboard swarm across multiple attack surfaces, and audit raw execution logs instead of pass rates alone.",
+  "url": "https://arxiv.org/abs/2612.28153",
+  "sourceLabel": "Jiaren Peng et al., Sichuan University, Tsinghua University, NUS and others, Dec 17, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Benchmark pentest agents across four attack surfaces against coding-agent and swarm baselines"
  }
 ];
 
