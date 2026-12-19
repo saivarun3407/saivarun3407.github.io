@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 221 research</span>
+ <span class="metric-rest" id="metricRest">/ 225 research</span>
  </div>
  </div>
 
@@ -4399,6 +4399,66 @@ const CARDS = [
   "sourceLabel": "Reza Ramezanpour, Tailscale, Dec 14, 2026",
   "date": "2026-12",
   "practice": "Give every AI agent its own non-human identity and explicit network tags, and add policy tests that fail if a rule grants the agent access to user devices."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-17-specterops-manticore-wire-control",
+  "kindLabel": "Practitioner write-up",
+  "title": "#228 Control what your security tools put on the wire",
+  "headline": "#228 Control what your security tools put on the wire",
+  "body": "Two tools can list the same SMB share and leave different evidence on the network depending on protocol versions advertised, authentication order and request sequence. Remi Gascou released Manticore, a Go library implementing SMB1/2/3, LDAP, Kerberos, DCE/RPC and IBM i from scratch, pairing high-level clients with wire-level protocol control. He generated 196 SMB1 message definitions from protocol specs, refined them by hand, and validated exchanges against Windows VMs and physical systems using packet captures. That control lets operators cut noisy defaults and lets defenders check whether detections catch real behavior or a tool's fingerprint.",
+  "url": "https://specterops.io/blog/2026/12/17/introducing-manticore-a-go-library-for-building-security-tools/",
+  "sourceLabel": "Remi Gascou, SpecterOps, Dec 17, 2026",
+  "date": "2026-12",
+  "practice": "Test one high-priority network detection against two different client implementations of the same protocol action to verify it catches the behavior, not default tool noise."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-lufsec-aws-ir-agent-log-blind-spot",
+  "kindLabel": "Practitioner write-up",
+  "title": "#229 Treat log fields as untrusted input to your AI investigator",
+  "headline": "#229 Treat log fields as untrusted input to your AI investigator",
+  "body": "Luciano Ferrari breaks down AWS's open-source incident response agent (aws-samples/sample-incident-response-agent), which runs a six-phase investigation, enforces read-only access through IAM (blocking the agent three times from deleting a Bedrock guardrail in its demo), pauses at phase boundaries for human review, and scores practice reports (a strong sample scores 100 versus 23 for a weak one). Even a read-only investigator has a blind spot: attackers control log fields such as user-agent strings, failed-login usernames and request paths. Citing Poisoning the Watchtower, planted false context in logs fooled AI summaries 96% of the time with no defenses, 38% with constrained output, and about 12% across all tests under the strongest defense.",
+  "url": "https://blog.lufsec.com/aws-ai-incident-investigator-blind-spot/",
+  "sourceLabel": "Luciano Ferrari, LufSec, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "Enforce read-only IAM on investigation agents and require responders to verify every IP, identity and \"clean\" verdict against raw logs before acting."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-mem0-shared-secret-session-cookies",
+  "kindLabel": "Team practice",
+  "title": "#230 Never let a shared login secret mint session cookies",
+  "headline": "#230 Never let a shared login secret mint session cookies",
+  "body": "Between December 6 and 8, an attacker used an internal Mem0 secret to forge session cookies and access 721 customer accounts without credentials or login emails, reading stored memories in a small number of accounts and deleting memories in two. Mem0 spotted the intrusion on December 8 after a surge of about 1,120 unsolicited sign-in links that expired after five minutes. Containment on December 9 rotated the secret, signed everyone out, revoked refresh tokens and attacker-created API keys, replaced shared-secret login links, and added rate limits and anomaly alerts. Affected account owners were notified by December 11.",
+  "url": "https://mem0.ai/blog/postmortem-december-2026-security-incident",
+  "sourceLabel": "Deshraj Yadav, Mem0, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "Audit auth flows so no single shared internal secret can forge user sessions, and alert on sudden spikes in unsolicited login-link emails."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-datadog-oracle24shell-pre-auth-hunting",
+  "kindLabel": "Team practice",
+  "title": "#231 Hunt pre-auth crashes and child shells when database logs stay silent",
+  "headline": "#231 Hunt pre-auth crashes and child shells when database logs stay silent",
+  "body": "CVE-2026-127507 (ZDI-26-1268) is a CVSS 9.8 pre-authentication RCE in Oracle XML DB's HTTP handling. On December 16, Censys counted about 38,800 hosts with an internet-reachable Oracle Net listener (about 5,800 reporting Oracle Database 19c or 21c; the vulnerable share is unknown). Datadog reproduced it on a default Oracle Database Free 23.26.3.0.0 install using an AI coding agent for under $25 in API costs. As of December 17, Datadog had not observed exploitation in the wild, though Lupovis logged probes using the public exploit about ten hours after it was posted on GitHub. Because exploitation happens before login, database audit logs stay silent; defenders should check lsnrctl status for *XDB services, hunt PRESENTATION=HTTP traffic, search alert logs for ORA-07445 core dumps in qmh_error(), and alert on shells spawned by database processes.",
+  "url": "https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/",
+  "sourceLabel": "Greg Foss and Julie Agnes Sparks, Datadog Security Labs, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "Pair internet-facing service checks with OS-level crash and child-process alerts so pre-auth exploitation cannot hide behind empty login logs."
  }
 ];
 
