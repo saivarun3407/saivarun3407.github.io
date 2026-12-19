@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 215 cards</span>
+ <span class="metric-rest" id="metricRest">/ 216 cards</span>
  </div>
  </div>
 
@@ -3559,6 +3559,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Architecture",
   "headline": "Organize the agent loop and unstick stalls instead of chasing a bigger model"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h199-xbow-cost-of-teamwork",
+  "kindLabel": "Architecture",
+  "title": "Budget for subagent onboarding, and put shared text before each worker's brief",
+  "body": "Albert Ziegler (XBOW) investigates why XBOW's internal model benchmarks, which measure the spend needed to rediscover known vulnerabilities in open-source projects, show a plateau before solve rates rise again. The cause is agent onboarding: when the main worker can't craft an exploit, it starts helper workers, and those workers have to read their instructions, review what has been done so far and gather missing context. Spawning happens at roughly the same spend level for a given model, around 50,000 tokens in, and only about a tenth of the plateau's budget goes to the target itself. The expensive models (GPT-Cyber and GPT-Astra) can spend over a dollar on ramping up, while GPT-Luna is too cheap for the difference to be measurable. Prompt caching helps when several agents read the same text: the first reader pays full price and later readers pay about a tenth. XBOW's general instructions already benefit, but its reference material doesn't, because it comes after each worker's personal brief and a cache only matches identical beginnings. This builds on H98, which covers caching the prefix an agent resends on every step. This is XBOW's own evaluation.",
+  "steal": "Put shared instructions and reference material before each worker's personal brief so later workers get them from the prompt cache, and expect a cost plateau when a run starts spawning helpers.",
+  "url": "https://xbow.com/blog/cost-of-teamwork-ai-agents",
+  "sourceLabel": "Albert Ziegler, XBOW, Dec 18, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Budget for subagent onboarding, and put shared text before each worker's brief"
  },
  {
   "mode": "research",
