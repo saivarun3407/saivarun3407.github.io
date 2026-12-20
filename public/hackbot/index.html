@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 216 cards</span>
+ <span class="metric-rest" id="metricRest">/ 219 cards</span>
  </div>
  </div>
 
@@ -1689,6 +1689,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Evaluation",
   "headline": "Pin the attacker, judge and error rate before reading a score"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h200-agents4pentest-survey",
+  "kindLabel": "Evaluation",
+  "title": "Map the four generations of pentest agents and their bottlenecks",
+  "body": "Zheyuan He and colleagues survey 81 papers from 2023 to 2026 on LLM-driven penetration testing, which they call Agents4Pentest. They sort the work into six categories: evaluation benchmarks, general-purpose systems, domain-specific frameworks, CTF-based systems, defense-oriented research, and surveys. They trace four architectural phases, from text-only reasoning agents to agents trained with reinforcement learning with verifiable rewards (RLVR), and say each transition was driven by a capability bottleneck. They find that CTF platforms moved from evaluation testbeds to infrastructure used for both evaluation and RL training. Domain-specific frameworks gain efficiency, but those gains stay mostly within narrow task classes and are hard to compare because evaluations use different benchmarks. The three linked open challenges they identify are evaluation reliability, limited performance on multi-stage attacks, and scarce high-quality training data.",
+  "steal": "Judge changes on reliable evaluations and multi-stage tasks, and treat verifiable task environments as both a test suite and a source of training signal.",
+  "url": "https://arxiv.org/abs/2607.02605",
+  "sourceLabel": "Zheyuan He, Jiaxun Dong, Zihao Li, Ting Chen, Gelei Deng, Feng Luo, Jinkun Ji, Yuanlong Cao, Xiapu Luo, arXiv, Jul 1, 2026",
+  "date": "2026-07",
+  "level": "Basic",
+  "topic": "Evaluation",
+  "headline": "Map the four generations of pentest agents and their bottlenecks"
  },
  {
   "mode": "research",
@@ -3580,6 +3597,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h201-meta-privacy-vulnerability-discovery",
+  "kindLabel": "Architecture",
+  "title": "Turn fuzzy requirements into testable controls before hunting bugs",
+  "body": "Collin Greene and Zach Miller describe Meta's experimental five-stage AI-assisted pipeline for finding privacy vulnerabilities, which they define as places where a product's implementation falls short of its intent. The first two stages define how the code should work: broad privacy requirements are made specific enough to test, and the pipeline maps controls that exist in the codebase against controls that seem necessary but can't be found. The next stages search for candidate issues using a library of failure modes plus deterministic tools. An independent skeptic agent then tries to disprove each finding using the same information the search agent had, by checking for other controls, whether the code path is reachable, and design documents, before human review. After months of iteration the pipeline reached a 76% true-positive rate. Meta says converting privacy requirements into something testable was the most challenging part, and that the work is still in its early stages. The independent skeptic overlaps H170 and H184, so the new part is the requirement-translation stage at the front.",
+  "steal": "Before hunting, turn vague goals or requirements into testable properties and a map of existing and missing controls.",
+  "url": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery/",
+  "sourceLabel": "Collin Greene, Zach Miller, Engineering at Meta, Dec 14, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Turn fuzzy requirements into testable controls before hunting bugs"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -4800,6 +4834,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Benchmark pentest agents across four attack surfaces against coding-agent and swarm baselines"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h202-know-your-agent-reconnaissance",
+  "kindLabel": "Architecture",
+  "title": "Make reconnaissance a first-class phase when pentesting AI agents",
+  "body": "Or Zion Eliav, Eyal Lenga, Shir Bernstien and Yisroel Mirsky of Ben-Gurion University argue that AI agents need the same reconnaissance that traditional pentesting uses. Their Know Your Agent (KYA) framework probes an agent in a black-box setting, builds a profile of knowledge such as its tools, schemas, task context, policies and defenses, and uses that profile to guide indirect prompt-injection testing. Against GPT-4.1 agents on AgentDojo, average attack success was 27.4% for KYA without reconnaissance and 86.0% with the full framework. On InjecAgent it reached 99.3%. The paper also includes a case study on OpenHands. Under defenses, a prompt-injection detector reduced KYA's success on AgentDojo to 30.4%, but it also substantially reduced utility for many baseline methods.",
+  "steal": "Keep a separate profiling step that records what an authorized target agent exposes about its tools, schemas and guardrails before test cases are generated, and use the result to judge how much those exposed details help an attacker.",
+  "url": "https://arxiv.org/abs/2607.19837",
+  "sourceLabel": "Or Zion Eliav, Eyal Lenga, Shir Bernstien, Yisroel Mirsky, Ben-Gurion University of the Negev, arXiv, Jul 22, 2026; updated Sep 15, 2026",
+  "date": "2026-07",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Make reconnaissance a first-class phase when pentesting AI agents"
  }
 ];
 
