@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 225 research</span>
+ <span class="metric-rest" id="metricRest">/ 228 research</span>
  </div>
  </div>
 
@@ -4459,6 +4459,51 @@ const CARDS = [
   "sourceLabel": "Greg Foss and Julie Agnes Sparks, Datadog Security Labs, Dec 18, 2026",
   "date": "2026-12",
   "practice": "Pair internet-facing service checks with OS-level crash and child-process alerts so pre-auth exploitation cannot hide behind empty login logs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-14-datadog-kangal-macos-forensics",
+  "kindLabel": "Team practice",
+  "title": "#232 Stream macOS forensic artifacts straight to your SIEM",
+  "headline": "#232 Stream macOS forensic artifacts straight to your SIEM",
+  "body": "Datadog Security Labs open-sourced Kangal, a single self-contained binary for Intel and Apple Silicon Macs with 49 collection modules. It writes JSONL to a file or a TCP stream. A triage collection takes about 25 seconds, and a full collection of about 200 million records finishes in under 15 minutes using less than 300 MB of memory. When records stream to the log agent on the same host, they go straight to a SIEM with nothing written to disk. Every record carries an event_time_desc field that says which source field its timestamp came from. The parsers inspect each artifact's structure at run time so schema changes and malformed data don't break collection, and a failed module is recorded while the others keep running. Datadog also says AI helped it build modules, but people still decide what to collect and when a pull request is ready, because AI often got design decisions wrong.",
+  "url": "https://securitylabs.datadoghq.com/articles/introducing-kangal-open-source-macos-forensics",
+  "sourceLabel": "Mert Surmeli, Aurélien Denis, Christina Berardi, Datadog Security Labs, Dec 14, 2026",
+  "date": "2026-12",
+  "practice": "Use a fast collector that streams parsed macOS artifacts to your SIEM, and keep a note on every record of where its timestamp came from."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-14-doyensec-cgm-bluetooth",
+  "kindLabel": "Team practice",
+  "title": "#233 Anchor device trust out of band, never inside the mobile app",
+  "headline": "#233 Anchor device trust out of band, never inside the mobile app",
+  "body": "Doyensec tested four continuous glucose monitors. The Libre 3 Plus and Dexcom G7 held up well, with only informational findings. The Sinocare iCan i3 and Sibionics GS3 had fifteen vulnerabilities between them. Both used Bluetooth \"Just Works\" pairing, which authenticates nobody, and put the keys and protocol details for their own application-layer encryption inside the Android app. Other findings included firmware extraction through an unlocked SWD debug port, a sensor that leaked a user ID during failed authentication, and cloud endpoints with insecure direct object references that allowed access to another patient's readings using only a sensor identifier. Packers and native code only slowed the researchers down. Sinocare hadn't responded to the report, and Sibionics reported fixing two of its eight findings, including the IDOR.",
+  "url": "https://blog.doyensec.com/2026/12/14/breaking-cgms-over-bluetooth.html",
+  "sourceLabel": "Mohamed Ouad, Doyensec, Dec 14, 2026",
+  "date": "2026-12",
+  "practice": "Assume anything shipped in a client app is public. Anchor pairing in something only the device holder has, such as a printed PIN or an NFC tap, lock debug ports before shipping, return nothing useful on failed authentication, and enforce object-level authorization on the server."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-10-28-tailscale-ssh-privilege-boundaries",
+  "kindLabel": "Team practice",
+  "title": "#234 Enforce post-auth privilege boundaries inside your SSH server",
+  "headline": "#234 Enforce post-auth privilege boundaries inside your SSH server",
+  "body": "Tailscale's write-up on the \"Tailworm\" report says the Tailscale SSH vulnerabilities mainly concerned how permissions were enforced after a connection had been authorized, not the authentication and access policy checks that decide who can connect. Under certain conditions, an authenticated SSH session could perform operations beyond the privileges of its configured local user, including through SSH forwarding. Exploitation required an existing foothold on an authorized peer in the tailnet and SSH access allowed by the tailnet policy file. Tailscale says this wasn't self-replicating malware, but lateral movement limited to connections the policy already allowed. The fixes are in v1.104.4, with four bulletins, TS-2026-014 through TS-2026-017.",
+  "url": "https://tailscale.com/blog/tailscale-ssh-findings-fixes",
+  "sourceLabel": "Mike Shaver, Tailscale, Oct 28, 2026",
+  "date": "2026-10",
+  "practice": "Update Tailscale SSH to v1.104.4 or later, limit SSH policies to the users and devices that need access, and consider SSH check mode for sensitive systems. When you review a privileged service that starts user sessions, check that every feature, including forwarding, stays within the user's privileges."
  }
 ];
 
