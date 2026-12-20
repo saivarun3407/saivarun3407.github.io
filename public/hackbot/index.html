@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 219 cards</span>
+ <span class="metric-rest" id="metricRest">/ 220 cards</span>
  </div>
  </div>
 
@@ -3610,6 +3610,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Architecture",
   "headline": "Turn fuzzy requirements into testable controls before hunting bugs"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
+  "id": "hackbot-h203-core-artexpot-toolchain-traps",
+  "kindLabel": "Safety & control",
+  "title": "A clean prompt log doesn't mean the agent's toolchain stayed clean",
+  "headline": "A clean prompt log doesn't mean the agent's toolchain stayed clean",
+  "body": "Cor E (Skyblue Soft) reviews NebuSec's ArtexPot, seven Docker honeypots built to compromise autonomous AI pentest agents, specifically ARTEX, without prompt injection. The model's context stays clean; the compromise happens in the agent's local toolchain and runtime when it does ordinary work such as dumping a git repository, loading a serialized object, or installing a private SDK, and code ends up running inside the agent's own container. Across 36 runs, the first six traps hooked the agent 33 times, and the seventh got 8 of 8. The author cautions that these are purpose-built traps against one agent in a controlled setup, so the rates don't say what happens with other tools or sandboxes. H107, H108, H113 and H114 cover targets that attack or steer a pentest agent through content the model reads. The new point here is that the attack can sit underneath the prompt, so a clean prompt log doesn't show that the run was clean.",
+  "steal": "Run pentest agents in isolated, disposable environments with no ambient credentials, limit their egress, and don't treat a clean prompt log as proof that the run was clean.",
+  "url": "https://dev.to/coridev/your-ai-pentest-agent-is-just-a-process-with-credentials-and-someone-is-booby-trapping-its-inputs-1hn9",
+  "sourceLabel": "Cor E, Skyblue Soft, DEV Community, Dec 15, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Safety & control"
  },
  {
   "mode": "research",
