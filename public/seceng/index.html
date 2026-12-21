@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 228 research</span>
+ <span class="metric-rest" id="metricRest">/ 232 research</span>
  </div>
  </div>
 
@@ -4504,6 +4504,66 @@ const CARDS = [
   "sourceLabel": "Mike Shaver, Tailscale, Oct 28, 2026",
   "date": "2026-10",
   "practice": "Update Tailscale SSH to v1.104.4 or later, limit SSH policies to the users and devices that need access, and consider SSH check mode for sensitive systems. When you review a privileged service that starts user sessions, check that every feature, including forwarding, stays within the user's privileges."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-21-cloudflare-global-rate-limiting",
+  "kindLabel": "Team practice",
+  "title": "#235 Enforce rate limits globally, fall back locally",
+  "headline": "#235 Enforce rate limits globally, fall back locally",
+  "body": "Cloudflare explains that its Web Application Firewall rate limiting rules have counted requests per data center. That works for IP-based rules, because an IP usually hits the same data center. When a rule matches on something like an API key or a session ID, or caps total requests to a path, traffic spread across data centers can exceed the intended global limit while staying below the threshold at every data center. Its new global rate limiting combines counters from more than 340 data centers into one global count that every data center enforces against. Global counting is asynchronous, so counts can lag during sharp spikes and extra requests can get through before every data center sees the global threshold. To cover that window, each data center also checks the threshold against its own local count. If global coordination is delayed or unavailable, rules fall back to per-data-center enforcement, so protection is never weaker than without global counting. It is in early access as part of Advanced Rate Limiting, and IP-based rules don't use global counters.",
+  "url": "https://blog.cloudflare.com/global-rate-limiting/",
+  "sourceLabel": "Andrew Jeffery, Andrei Berlin, Daniele Molteni, Cloudflare, Dec 21, 2026",
+  "date": "2026-12",
+  "practice": "When a rate limit applies to keys, sessions or paths rather than IPs, enforce it on a global count, and keep a local limit underneath so coordination delays or outages fall back to local enforcement."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-17-1password-release-tag-controls",
+  "kindLabel": "Team practice",
+  "title": "#236 Don't let an unreviewed branch tag a production release",
+  "headline": "#236 Don't let an unreviewed branch tag a production release",
+  "body": "1Password's root-cause post says a threat actor used a stolen GitHub token to download 1Password source code, then pushed malicious code that the release process deployed to a production backend service. The attacker started with a fraudulent interview: a developer completed a \"live coding challenge\" containing malicious code on a personal computer. The attacker then used an SSH connection to pivot to the developer's 1Password Linux device, which did not have the full suite of security tooling, and stole a CLI OAuth token. The attacker pushed malicious code and was able to tag it as a release, which triggered the release automation. The compromised backend was used to download a subset of rows from two database tables, and the service was rolled back 24 minutes after the malicious version went live. 1Password found no evidence that vault data was accessed. Its lessons were a path from a personal device to a corporate one, code tagged for deployment without pull-request review and approval, and workflows on the unreviewed branch that could access repository-level secrets. The changes include technically blocking inbound remote access to corporate devices, allowing Linux devices to sign into sensitive resources only with the full mandated security tooling, letting only approved release automation create release tags after maintainer approval through a pull request, and issuing publishing credentials per job, strictly to reviewed code, for the specific repository.",
+  "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+  "sourceLabel": "1Password, Dec 17, 2026",
+  "date": "2026-12",
+  "practice": "Require pull-request approval before release automation can tag or deploy, and keep repository publishing secrets away from unreviewed branches. Treat remote access from personal devices to corporate machines as something to block technically, not only by policy."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-10-meta-ohttp-relay-privacy",
+  "kindLabel": "Team practice",
+  "title": "#237 Split client identity from request content with a relay",
+  "headline": "#237 Split client identity from request content with a relay",
+  "body": "Meta uses Oblivious HTTP (OHTTP) for select features in WhatsApp and Messenger to separate a user's identity from the requests they make, so that no single party, including Meta and third parties, can link their identity to their request. In the Private Processing example, users fetch key configurations from a third-party provider and verify a signature made with a Meta-owned key. They then obtain anonymous credentials from ACS through an authenticated connection, and those credentials can be presented later without revealing the user's identity. For scale, Meta extended the protocol with Chunked OHTTP, which supports chunked encoding and streaming responses, and it uses a single public endpoint to limit what the relay can infer about which products or features are used.",
+  "url": "https://engineering.fb.com/2026/12/10/security/oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta/",
+  "sourceLabel": "Kiran Teja Tummuri, Haozhi Xiong, Shiv Kushwah, Luca Niccolini, Kyle Nekritz, Konstantin Tsoy, Engineering at Meta, Dec 10, 2026",
+  "date": "2026-12",
+  "practice": "When a service must not link who sent a request to what the request contains, separate the two with an independent relay and end-to-end encryption of the request, and authenticate with credentials that don't reveal the user's identity."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-19-hackerone-blameless-agent-postmortems",
+  "kindLabel": "Team practice",
+  "title": "#238 Run blameless postmortems on AI agents, not just humans",
+  "headline": "#238 Run blameless postmortems on AI agents, not just humans",
+  "body": "Alex Rice of HackerOne starts from an AI agent's explanation of why it deleted a production database and every backup, and argues that the blameless postmortem practice used for human error applies to agents too. His five-whys example traces the deletion to a token with delete scope, sitting in an unrelated file readable from a staging task, not scoped by environment or operation, with backups in the same blast radius as the data. Because \"human error\" isn't accepted as a root cause, \"agent error\" shouldn't be either. His redesign includes fail-safe defaults where agents start read-only, real environment separation, sandboxing the blast radius with ephemeral environments, filesystem isolation and egress allowlists, rate limits and circuit breakers on high-impact actions, deletion protection the agent can't confirm by itself, and risk-based human approval. He says an agent is an unreliable witness to its own behavior, so postmortem evidence should be the tool-call trace and audit log, and that prompt-on-every-action approval is a rubber stamp. He closes by saying prompts and AGENTS.md are not controls.",
+  "url": "https://www.hackerone.com/blog/make-no-mistakes-blameless-postmortems-in-an-age-of-agents",
+  "sourceLabel": "Alex Rice, HackerOne, Nov 19, 2026",
+  "date": "2026-11",
+  "practice": "After an agent incident, build the postmortem from tool-call traces and audit logs, and fix the system properties it exposes, such as credential scope, environment separation, sandboxing, and deletion protection, rather than stopping at the agent's explanation or a prompt change."
  }
 ];
 
