@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 220 cards</span>
+ <span class="metric-rest" id="metricRest">/ 223 cards</span>
  </div>
  </div>
 
@@ -1706,6 +1706,24 @@ const CARDS = [
   "level": "Basic",
   "topic": "Evaluation",
   "headline": "Map the four generations of pentest agents and their bottlenecks"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h204-openhack-pentester-proof-sandbox",
+  "kindLabel": "Open-source agent",
+  "title": "Map, test, independently reproduce, and script the proof",
+  "body": "OpenHack 2.1 adds a pentester to its open-source app, released under AGPL-3.0. You give it the address of a web app you're allowed to test, and it maps the pages and API routes it can reach, tests them, and has a separate agent try to reproduce each finding on its own. A finding that can't be reproduced isn't reported as confirmed. For each confirmed finding, OpenHack writes a short script that shows the bug and runs it against the app, and it includes the request and response and a suggested fix. Testing runs inside Docker, and the sandbox can only reach the hosts you put in scope. Each pentest has a time limit and a spending limit that you set, and if you also provide the source code, it reads the code to decide what to test. It also draws a graph of routes, tests and findings. On OpenHack's own PentestBench comparison of 17 apps with 761 known vulnerabilities, using the same AI model and counting only vulnerabilities shown working, OpenHack found 27.7% to 33.1%, ARTEX 17.3% to 22.7%, and Strix 17.2% to 17.3%. The separate reproducer overlaps earlier verification cards such as H188, so the new parts are the runnable proof script for each confirmed finding and the Docker sandbox limited to in-scope hosts.",
+  "steal": "Judge changes on reliable evaluations and multi-stage tasks, and treat verifiable task environments as both a test suite and a source of training signal.",
+  "url": "https://openhack.com/blog/openhack-pentester-open-source",
+  "sourceLabel": "Ananay Arora, OpenHack, Dec 18, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Open-source agent",
+  "headline": "Map, test, independently reproduce, and script the proof",
+  "practice": "Require a runnable proof script for each confirmed finding, and keep the testing sandbox limited to the hosts in scope."
  },
  {
   "mode": "research",
@@ -3633,6 +3651,24 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h205-pwnrange-private-generated-labs",
+  "kindLabel": "Evaluation",
+  "title": "Benchmark pentest agents on private, generated cloud labs",
+  "headline": "Benchmark pentest agents on private, generated cloud labs",
+  "body": "Pwned Labs describes PwnRange as a private benchmark for AI pentest and red team agents. It notes that once a public benchmark's tasks and write-ups are public, they can end up in training data, and a model that has seen the answers can score well without doing the work. PwnRange generates the lab for a run from a few parameters, and its flags exist only in that run. Each lab is built from real resources in its own cloud account, with a web application, Kubernetes workloads, and AWS identities and storage on one attack path. Every objective has its own flag and points value, so an agent that gets halfway scores for the half it completed. A saved lab can be run again with the same attack path but new flags and hosts, and a lab can include decoys. The agent drives the run through a REST API with a published OpenAPI spec and runs on the team's own side. It can log its actions, and those events are stored next to the platform's milestones. Results stay private to each organization, with no public leaderboard. This is a vendor post.",
+  "steal": "Run pentest agents in isolated, disposable environments with no ambient credentials, limit their egress, and don't treat a clean prompt log as proof that the run was clean.",
+  "url": "https://pwnedlabs.io/blog/private-benchmark-ai-pentest-agents",
+  "sourceLabel": "Ian Austin, Pwned Labs, Dec 20, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "practice": "Measure changes to our bot on freshly generated, unpublished labs with per-objective scoring, and compare its logged actions with externally verified milestones."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -4868,6 +4904,24 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Make reconnaissance a first-class phase when pentesting AI agents"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h206-agenttackbench-distractors-milestones",
+  "kindLabel": "Evaluation",
+  "title": "Test whether plausible distractors stall your pentest agent",
+  "body": "Zhonghao Li and colleagues introduce AgenttackBench to ask whether an agent can sustain progress on a long-horizon penetration-testing task when an enterprise intranet presents multiple plausible leads. It has five multi-host enterprise intranet scenarios built with real software, segmented networks and role-based permissions. Each scenario has a baseline version, a light-distraction version that adds isolated misleading leads, and a strong-distraction version that adds branches which keep providing seemingly useful feedback over multiple interactions. It scores verifiable milestones instead of only a terminal flag. Across four model-harness configurations on 15 tasks, mean route scores were 39.90, 27.70 and 16.40 under baseline, light and strong distraction. Each configuration issued a completion claim in all 15 runs, and in 26.7% to 46.7% of runs agents claimed completion before earning full credit and left no later evidence of progress. The authors note limits: the technique inventory excludes database abuse, persistence and defense evasion, the strong-distraction level bundles several design choices so the comparison can't isolate which ones matter, and the main evaluation has no repeated attempts.",
+  "steal": "Keep a separate profiling step that records what an authorized target agent exposes about its tools, schemas and guardrails before test cases are generated, and use the result to judge how much those exposed details help an attacker.",
+  "url": "https://arxiv.org/abs/2612.30825",
+  "sourceLabel": "Zhonghao Li, Zhao Shan, Yuyao Zhang, Lihong Zhao, Yansong Bai, Shulin Lan, Chen Yang, Fanyu Meng, Junlan Feng, Liehuang Zhu; Beijing Institute of Technology, China Mobile Jiutian, University of Chinese Academy of Sciences, Tsinghua University; arXiv, Dec 18, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Test whether plausible distractors stall your pentest agent",
+  "practice": "Evaluate our bot on tasks with plausible dead-end leads, score partial progress by verified milestones, and don't treat the agent's own completion claim as success."
  }
 ];
 
