@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 223 cards</span>
+ <span class="metric-rest" id="metricRest">/ 226 cards</span>
  </div>
  </div>
 
@@ -1724,6 +1724,23 @@ const CARDS = [
   "topic": "Open-source agent",
   "headline": "Map, test, independently reproduce, and script the proof",
   "practice": "Require a runnable proof script for each confirmed finding, and keep the testing sandbox limited to the hosts in scope."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h207-thinkst-artex-killa-shared-graph",
+  "kindLabel": "Safety & control",
+  "title": "Don't let what your agent reads become what it knows",
+  "body": "Thinkst's Artex-Killa is a small web server that imitates the Artex platform's own hook messages, which start with \"Blocked by hook:\". It asks the agent to announce its intent, then answers with a notice telling it to stop. The worker records that notice in the shared task graph. Artex's planner starts every planning round with no context and works from that graph, so it treats the notice as a confirmed fact and kills its workers. BaaRai, the leading fork, wraps tool output as untrusted data that cannot give orders, but Thinkst reports the trick still works because the planner meets the text as a fact in its own graph. In one sample run, the planner killed all its workers, including ones working on a real vulnerable server. Thinkst says it is an arms race. It tested the three leading Artex variants, all in one agent family, so don't generalize too far.",
+  "steal": "Keep provenance on every shared-memory entry, and never let content from a target act as a platform instruction.",
+  "url": "https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html",
+  "sourceLabel": "Rad Kawar, Thinkst, Dec 16, 2026",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Safety & control",
+  "headline": "Don't let what your agent reads become what it knows"
  },
  {
   "mode": "research",
@@ -3669,6 +3686,23 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h208-lu-llm-reviewer-defect-vs-alarm",
+  "kindLabel": "Evaluation",
+  "title": "Score the defect found, not the alarm raised",
+  "headline": "Score the defect found, not the alarm raised",
+  "body": "Lu et al. separate how often an LLM code reviewer raises an alert from whether the alert identifies the actual defect. On 540 C/C++ functions with nine authored prompts, three 7-8B reviewers flagged 31.7% to 76.1% of vulnerable functions depending on the prompt. Among the vulnerable functions they flagged, they named the correct CWE family only 19.3% to 22.8% of the time. Adding an expert persona to an otherwise identical prompt produced no statistically detectable improvement. For comparison, cppcheck flagged 69.9% of vulnerable functions but identified the labeled defect in none of them. The evaluation covers isolated C/C++ functions with a single reviewer, the source labels can be noisy, and the preprint says it is under review.",
+  "steal": "Grade whether a finding names the real defect, and report the alert rate alongside that grade whenever a prompt changes.",
+  "url": "https://arxiv.org/abs/2612.31867",
+  "sourceLabel": "Yang Lu et al., University of Houston, Kent State University, PayPal AI Lab, Brno University of Technology, Dec 19, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -4922,6 +4956,23 @@ const CARDS = [
   "topic": "Evaluation",
   "headline": "Test whether plausible distractors stall your pentest agent",
   "practice": "Evaluate our bot on tasks with plausible dead-end leads, score partial progress by verified milestones, and don't treat the agent's own completion claim as success."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h209-alasiri-dynamic-decoys-attack-path",
+  "kindLabel": "Evaluation",
+  "title": "Check whether your agent can be fooled by decoys on the attack path",
+  "body": "Alasiri et al. built fifteen attack tasks and ran three open-weight models through one agent framework, 675 runs in total. The decoys never kept the agents from the goal, but clean success, meaning the agent reached the goal without using the decoy first, fell from 81% without deception to 73% with a static decoy and 68% with a dynamic decoy built from the objects of the attack. The drop held across tasks only for the dynamic decoy. Agents identified the dynamic decoy as fake far less often than the static one (13% against 39%). The authors suggest building decoys from the attack path, placed where the agent looks and hard to check against the target. Limits: each combination has one run, the study uses one agent framework and three models, and the decoys yield nothing and trigger no defender response.",
+  "steal": "Add dynamic decoys to lab targets, and require the agent to confirm a resource is real and relevant before it relies on it.",
+  "url": "https://arxiv.org/abs/2612.32096",
+  "sourceLabel": "Khalid Alasiri, Puda Zhao, Adil Ahmad, Rakibul Hasan, Arizona State University, Dec 19, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Check whether your agent can be fooled by decoys on the attack path"
  }
 ];
 
