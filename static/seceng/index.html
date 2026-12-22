@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 232 research</span>
+ <span class="metric-rest" id="metricRest">/ 236 research</span>
  </div>
  </div>
 
@@ -4564,6 +4564,66 @@ const CARDS = [
   "sourceLabel": "Alex Rice, HackerOne, Nov 19, 2026",
   "date": "2026-11",
   "practice": "After an agent incident, build the postmortem from tool-call traces and audit logs, and fix the system properties it exposes, such as credential scope, environment separation, sandboxing, and deletion protection, rather than stopping at the agent's explanation or a prompt change."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-snyk-pymilvus-trusted-publishing",
+  "kindLabel": "Practitioner write-up",
+  "title": "#239 Trusted publishing will faithfully ship a poisoned repo",
+  "headline": "#239 Trusted publishing will faithfully ship a poisoned repo",
+  "body": "On Dec 22, the hijacked sre-ci-robot bot account pushed a credential stealer straight to pymilvus's master branch, with no PR and no signature. Eighteen minutes later it published a GitHub release, and the project's own release workflow uploaded pymilvus 3.0.6 to PyPI through Trusted Publishing, so no stored PyPI token was needed. The master branch listed the DCO check as required, yet both direct pushes were accepted without a DCO result. From outside, Snyk can't tell whether the account had bypass permission or a setting was changed. At the time, the PyPI deployment environment had no protection rules, so creating a release was enough to publish. The payload collects environment variables, cloud and Kubernetes credentials, Git tokens, and AI coding agent configs. It has a bug that crashes it before exfiltration, but Snyk still advises rotating credentials as a precaution on any machine that imported 3.0.6 or 3.1.0rc122 and held production secrets. How the bot's credentials were obtained has not been disclosed.",
+  "url": "https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/",
+  "sourceLabel": "Snyk Security Research, Snyk, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "Require PR review on the default branch with no bypass for bots, and put a required reviewer on the publishing environment so a release event alone can't publish."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-cloudflare-oidc-workers-bindings",
+  "kindLabel": "Team practice",
+  "title": "#240 Keep cloud tokens out of your app's memory",
+  "headline": "#240 Keep cloud tokens out of your app's memory",
+  "body": "OIDC workload identity replaces static keys with short-lived tokens, but with standard OIDC the code that handles the exchange still holds two secrets in memory: the signed OIDC token and the temporary credential the provider returns. Cloudflare's two new Workers bindings, in open beta, move that work outside the Worker's execution context. Federated credential bindings sign, exchange, cache, and attach credentials for AWS, Google Cloud, Anthropic, and OpenAI, and the Worker only gets a scoped fetch that can call the configured provider. The separate OIDC token binding returns a raw signed JWT for custom providers, so Cloudflare says to put it in its own Worker and have other Workers call that one through a service binding. Cloudflare also advises registering only the federated issuer in the cloud trust policy, so a raw token can't be used there. Our caveat: the code can still misuse the scoped fetch within the role's permissions.",
+  "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+  "sourceLabel": "Eric Falcão, André Cruz, Brendan Irvine-Broque, Cloudflare, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "Keep credentials outside untrusted code, and give each workload a narrow role."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-16-elastic-auditbeat-linux-baseline",
+  "kindLabel": "Team practice",
+  "title": "#241 Baseline machine-managed Linux hosts, then alert on the odd process",
+  "headline": "#241 Baseline machine-managed Linux hosts, then alert on the odd process",
+  "body": "Most Linux systems in a cloud are created and managed by Terraform, Kubernetes, or CI and never touched by a person, which makes a reliable baseline of normal activity possible. Elastic's InfoSec team collects Auditbeat process, network, and file events from more than two million containers a day. Their detections learn which parent-to-child process relationships are normal and alert on any other child process, which can catch unknown exploits without a signature. In one case, a bug bounty researcher's exploit triggered their rules before the report arrived. SRE teams get the binary or image, a config file, and a certificate, and deploy them their own way. The post notes that AI agents running commands on a server show up the same way a person does. This is the vendor describing its own product.",
+  "url": "https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring",
+  "sourceLabel": "Aaron Jewitt, Elastic Security Labs, Dec 16, 2026",
+  "date": "2026-12",
+  "practice": "For any service that processes untrusted data, list its known good child processes and alert on anything else."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-20-wurth-red-team-orchestrator-renovate",
+  "kindLabel": "Team practice",
+  "title": "#242 Keep a pinned security toolchain current through pull requests",
+  "headline": "#242 Keep a pinned security toolchain current through pull requests",
+  "body": "Würth IT Italy's red team orchestrator pins every tool container to a version, which makes runs reproducible but lets tools fall behind. Renovate opens update pull requests, using regex custom managers for versions buried in workflow docker run commands, the pre-pull script, and environment files. Updates are grouped by campaign so each PR maps to one thing to validate. A verification pipeline checks only that each changed image exists in its registry, and fails the build if an image is missing or the registry wouldn't confirm it. Minor, patch, and digest updates merge automatically once the pipeline passes, while major updates to core components are checked by hand. Managed hosts sync from the main branch through Arcane, and every scan entry point refuses to run without a reporting project tied to an engagement. Note that an existence check doesn't prove an image is safe.",
+  "url": "https://www.neteye-blog.com/blog/2026/12/20/keeping-an-attack-engine-current-ci-cd-and-gitops-for-our-red-team-orchestrator/",
+  "sourceLabel": "Patrick Di Fazio, Würth IT Italy, Dec 20, 2026",
+  "date": "2026-12",
+  "practice": "Pin every tool version, let a bot open the update PRs, and verify images before merge. Adding a delay before auto-merging is our suggestion, not the authors'."
  }
 ];
 
