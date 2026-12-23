@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 236 research</span>
+ <span class="metric-rest" id="metricRest">/ 241 research</span>
  </div>
  </div>
 
@@ -4624,6 +4624,81 @@ const CARDS = [
   "sourceLabel": "Patrick Di Fazio, Würth IT Italy, Dec 20, 2026",
   "date": "2026-12",
   "practice": "Pin every tool version, let a bot open the update PRs, and verify images before merge. Adding a delay before auto-merging is our suggestion, not the authors'."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-15-netflix-ai-agent-sandbox-policy",
+  "kindLabel": "Team practice",
+  "title": "#243 Sandbox agents where they already run, and let the platform own policy",
+  "headline": "#243 Sandbox agents where they already run, and let the platform own policy",
+  "body": "Netflix wraps each agent in an OS sandbox where it already runs (bubblewrap on Linux, seatbelt on macOS) instead of moving every agent onto a new platform. Inside the sandbox the agent has no access to valid credentials; a proxy outside attaches the agent's unique identity. Their first policy approach let owners of agentic workloads set deny-by-default network policies, with exceptions approved one by one. It failed: approval requests kept interrupting owners, and most people chose \"approve\", so the effective policy became an ever-expanding allowlist. Command-level \"zones\" didn't help either. They moved policy ownership to the platform, which collects agent activity centrally and enforces a control everywhere when a real risk appears. Users could opt out when the sandbox broke their work, and Netflix collected their reasons to fix the friction. The default OS sandbox is one control among several, with VMs kept for higher-risk cases.",
+  "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+  "sourceLabel": "Alex Burnos, Ian Haken, Josh Leder, Justice Cassel, Scott Behrens, Netflix TechBlog, Dec 15, 2026",
+  "date": "2026-12",
+  "practice": "Keep credentials outside the agent sandbox, and collect a reason for every opt-out."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-cloudflare-dos-protection-stun-turn",
+  "kindLabel": "Team practice",
+  "title": "#244 Don't let one noisy source spend everyone's rate limit",
+  "headline": "#244 Don't let one noisy source spend everyone's rate limit",
+  "body": "Cloudflare's STUN and TURN services sat under a generic protection that caps the packets per second a service can answer, mainly to prevent amplification attacks. That budget was shared by every source, so one powerful user could hit the limit and affect everyone on Cloudflare Realtime, as happened in a 2025 incident. They added a protocol-aware eBPF filter that drops malformed traffic. Because TURN is stateful, the userspace server copies each allocation into an eBPF map so the filter can check that a media packet targets an existing allocation. They used a socket filter hook instead of XDP, because XDP runs before routing and would put the filter on the path of every packet reaching the edge. They also added a per-end-user rate limiter on every STUN/TURN request.",
+  "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+  "sourceLabel": "Tristan-Mihai Radulescu, Cloudflare, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "Check whether any rate limit is shared by all callers, and add per-source, protocol-aware filtering."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-trailofbits-lean-bubblewrap-ipc",
+  "kindLabel": "Team practice",
+  "title": "#245 A sandbox is only as isolated as its flags",
+  "headline": "#245 A sandbox is only as isolated as its flags",
+  "body": "Trail of Bits found that the Lean web editor's Bubblewrap launch script omitted --unshare-ipc. Separate users' sandboxed sessions could therefore inherit the same IPC namespace, and one session could read messages another session had put in a System V message queue, even though the queue's permissions were owner-only. They demonstrated a breach of isolation between sessions, not access to the host or elevated privileges. Lean fixed it last month by adding --unshare-ipc, giving each sandbox its own IPC namespace. Their wider point is that checking a Lean proof and safely running Lean code are distinct tasks, and a correct proof doesn't guarantee the security of the environment running the code.",
+  "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+  "sourceLabel": "Claire Wang, Trail of Bits, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "Review every namespace your sandbox should isolate, and test whether two sessions can reach each other's resources."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-elastic-nvidia-openshell-abuse",
+  "kindLabel": "Team practice",
+  "title": "#246 Detect the blocked write, not just the connection",
+  "headline": "#246 Detect the blocked write, not just the connection",
+  "body": "Elastic maps NVIDIA OpenShell audit events to detection rules for suspicious egress, blocked HTTP writes, repeated denials, and first-seen programs. OpenShell logs network opens and HTTP decisions as different event classes, and an endpoint rule can authorize a method and path after the connection is admitted. In the lab, a sandbox could read a repository while a later write to create an issue was blocked, so the connection logs alone looked routine. The blocked-write detection only fires for endpoints set to enforce mode; the default audit mode records violations but allows them through. In one denial burst, 108 matching documents represented 54 distinct event IDs. Integration 0.1.0 is in technical preview.",
+  "url": "https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse",
+  "sourceLabel": "Mika Ayenson and Bryan Porras Blanch, Elastic Security Labs, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "Alert on denied write methods to APIs the agent was only meant to read, and deduplicate event IDs before reporting counts."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-21-valsorda-yubikey-agent-pqc",
+  "kindLabel": "Team practice",
+  "title": "#247 Move hardware SSH keys to post-quantum without one-size-fits-all",
+  "headline": "#247 Move hardware SSH keys to post-quantum without one-size-fits-all",
+  "body": "Filippo Valsorda's yubikey-agent v0.2.0 generates a small set of SSH keys on a YubiKey and guides you to pick the most secure one each server supports. The only post-quantum key type in a released OpenSSH is ssh-mldsa44-ed25519, introduced in OpenSSH 10.6, and for the hardware half it needs a YubiKey 5.7 or later. Legacy servers get a classical P-384 fallback. Don't install every public key on the same server, because authentication is only as strong as its weakest accepted option. ssh-copy-id uploads every key the agent offers, which is exactly what not to do. Yubico sent him beta post-quantum YubiKeys to test for free.",
+  "url": "https://words.filippo.io/yubikey-agent-pqc/",
+  "sourceLabel": "Filippo Valsorda, Dec 21, 2026",
+  "date": "2026-12",
+  "practice": "Add only one key per server, the strongest it supports, and test the new key before removing the old one."
  }
 ];
 
