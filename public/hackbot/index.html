@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 226 cards</span>
+ <span class="metric-rest" id="metricRest">/ 228 cards</span>
  </div>
  </div>
 
@@ -3703,6 +3703,23 @@ const CARDS = [
   "day": null,
   "category": "Hackbot",
   "kind": "post",
+  "id": "hackbot-h210-lizzit-exploit-evidence-over-confidence",
+  "kindLabel": "Evaluation",
+  "title": "Trust exploit evidence over the model's confidence",
+  "headline": "Trust exploit evidence over the model's confidence",
+  "body": "Lizzit, Miculan, and Riccio held an agentic vulnerability scanner fixed and varied how the investigating model was prompted and how confidence filters screened its findings. They used two open-weight models on 11 real-world Python repositories with confirmed remote code execution CVEs from EyeballVul, and replicated the main comparisons on VulnGym. Non-neutral prompts, such as an expert persona, gave modest, model-dependent F1 improvements while increasing cost. Filtering reports with a checklist of concrete exploit evidence consistently beat filtering by the model's self-reported confidence in all considered settings (ROC-AUC 0.68 to 0.70 against 0.47 to 0.54). On EyeballVul an LLM judge decides whether a report matches a known CVE, and the judge agreed with an independent expert on 90.5% of a reviewed sample. The known CVEs are not exhaustive ground truth, and the authors say further replication is needed across agent architectures, model families, languages, and vulnerability types.",
+  "steal": "Score each finding with a checklist of concrete exploit evidence instead of the model's stated confidence.",
+  "url": "https://arxiv.org/abs/2612.35982",
+  "sourceLabel": "Michele Lizzit, Marino Miculan, Vincenzo Riccio, University of Udine, Dec 21, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "category": "Hackbot",
+  "kind": "post",
   "kindLabel": "Case study",
   "headline": "Teach the bot skepticism, and watch the token bill",
   "id": "hackbot-s11-rez0-hackbot",
@@ -4973,6 +4990,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Check whether your agent can be fooled by decoys on the attack path"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h211-aws-continuum-plan-and-disprove",
+  "kindLabel": "Architecture",
+  "title": "Plan from the application, then try to disprove each finding",
+  "body": "AWS rebuilt the harness behind AWS Continuum for Penetration Testing. Instead of splitting work by predefined vulnerability class, it runs in rounds: discovery maps the reachable surface, planning turns that map into ranked hypotheses, workers are assigned to those hypotheses, and validation tries to disprove each candidate. Each hypothesis names an actor, a resource, and an expected impact. Validation groups candidates by root cause, deterministically checks captured evidence and session identities, and runs an adversarial review for existing controls, benign explanations, and unsupported steps in a chain. On AWS's internal benchmark of 22 seeded applications, detection without source code rose from 54% with the previous architecture on the same model to 70%. With source code it found 81%, and AWS security engineers confirmed 90% of reported findings as real, exploitable defects. These are vendor-run results on internal benchmarks.",
+  "steal": "Write hypotheses as actor, resource, and impact, and add a separate step that tries to disprove each finding before it is reported.",
+  "url": "https://aws.amazon.com/blogs/security/inside-the-new-architecture-behind-aws-continuum-for-penetration-testing/",
+  "sourceLabel": "Daniele Bonadiman and Tamer Alkhouli, AWS Security Blog, Dec 22, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Plan from the application, then try to disprove each finding"
  }
 ];
 
