@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 228 cards</span>
+ <span class="metric-rest" id="metricRest">/ 229 cards</span>
  </div>
  </div>
 
@@ -5007,6 +5007,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Architecture",
   "headline": "Plan from the application, then try to disprove each finding"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h212-anthropic-oss-scanner-early-results",
+  "kindLabel": "Evaluation",
+  "title": "Judge a scanner by what experts uphold and maintainers patch",
+  "body": "Anthropic's Frontier Red Team shared early results from OSS Scanner, its free, opt-in tool that uses its most capable models to find vulnerabilities in open-source projects and suggest patches. Anthropic asked the external experts who vet its coordinated disclosure (CVD) findings to review samples. In an early December review, they judged that 99 of 100 critical- and high-severity findings met the CVD bar; the one exception was a real vulnerability that had already been publicly reported. Of the lower-severity findings, 46 of 49 rated medium (94%) and 39 of 51 rated low (76%) met the bar. As of December 15, OSS Scanner had sent 85,077 reports, and maintainers had patched 36% of the 12,253 rated high or critical. Anthropic notes the patch rate may reflect self-selection, since maintainers who opt in are more likely to act, and that earlier maintainer triage found the scanner sometimes overrates or underrates severity. These are Anthropic's figures about its own tool.",
+  "steal": "Measure a scanner by the share of findings independent reviewers uphold and by how many maintainers actually patch, broken down by severity.",
+  "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+  "sourceLabel": "Anthropic Frontier Red Team, Dec 22, 2026",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Judge a scanner by what experts uphold and maintainers patch"
  }
 ];
 
