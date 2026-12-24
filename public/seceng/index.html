@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 241 research</span>
+ <span class="metric-rest" id="metricRest">/ 246 research</span>
  </div>
  </div>
 
@@ -4699,6 +4699,81 @@ const CARDS = [
   "sourceLabel": "Filippo Valsorda, Dec 21, 2026",
   "date": "2026-12",
   "practice": "Add only one key per server, the strongest it supports, and test the new key before removing the old one."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-microsoft-storm-3429-ivanti-entra",
+  "kindLabel": "Team practice",
+  "title": "#248 Hunt the app secrets your vendors hold",
+  "headline": "#248 Hunt the app secrets your vendors hold",
+  "body": "Since December 18, 2026, Microsoft has tracked Storm-3429 signing in to customers' Entra ID tenants as their Ivanti integration apps. Ivanti confirmed that a database holding credentials customers shared with its ITSM product was accessed. The apps are single-tenant registrations in each customer's own tenant, so only the customer can rotate, restrict, or disable them, not Ivanti. The sign-ins use client secrets, with no user and no MFA prompt. The actor mapped the tenant through Microsoft Graph, searched mailboxes for passwords and secrets, and in some tenants added client secrets and certificates to other applications and later signed in with them. Microsoft assesses that the actor used an agentic offensive framework to automate this. To contain it, Microsoft says to disable sign-in for the affected service principal rather than delete it first, because disabling keeps its configuration and evidence. Export logs early: Entra keeps sign-in logs for 7 days on Entra ID Free and 30 days on P1 or P2.",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "sourceLabel": "Microsoft Security Research, Microsoft Defender Experts, and others, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "List apps whose secrets a vendor holds, with each one's permissions and recent sign-in IPs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-cloudflare-autonomous-waf",
+  "kindLabel": "Team practice",
+  "title": "#249 Detect the sequence, not just the request",
+  "headline": "#249 Detect the sequence, not just the request",
+  "body": "A signature WAF judges one request at a time, so probing spread across rotating IPs can look harmless request by request. Autonomous WAF, in closed beta for Enterprise customers, looks at an enrolled zone's recent traffic roughly every 10 minutes and compares it with that zone's own baseline. Statistical checks find outliers, a lightweight model filters out traffic that is unusual but benign, and independent LLMs vote on the highest-scoring candidates. Attacker-controlled fields such as user agents and paths are treated as untrusted data. During the beta it only alerts and recommends a rule, and deploying that rule is always the customer's decision. Before recommending a rule, it replays it against the zone's previous seven days of traffic. This is a vendor product announcement, so treat its effectiveness as the vendor's claim; Cloudflare says measuring accuracy is the main goal of the beta.",
+  "url": "https://blog.cloudflare.com/autonomous-waf/",
+  "sourceLabel": "Juan Miguel Cejuela, Denzil Correa, and Daniele Molteni, Cloudflare",
+  "date": "2026-12",
+  "practice": "Write one detection that correlates several harmless-looking requests from one client over time."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-03-elastic-ai-alert-triage-auto-close",
+  "kindLabel": "Team practice",
+  "title": "#250 Gate AI auto-close on more than confidence",
+  "headline": "#250 Gate AI auto-close on more than confidence",
+  "body": "Elastic's SOC lets AI triage close 12% of cases with no analyst interaction, and analysts close another 16% with one click. Auto-closing requires all five conditions: medium severity, a benign verdict, 90%+ AI confidence, a common alert type, and a past false-positive or benign rate of 90%+ for the same detection, meaning similarity to cases an analyst closed. The check is a workflow IF condition, not an agent. Auto-closed cases never count as history for later cases, so every auto-closure traces back to a human decision. A NO_AUTOCLOSE tag, or raising severity to high or critical, keeps alerts that always need a human out of auto-close. Each query the agent ran is recorded with why it ran and what it returned. This is Elastic's own SOC using its own product.",
+  "url": "https://www.elastic.co/security-labs/blog/ai-alert-triage-auto-close-soc-cases",
+  "sourceLabel": "Maggie Musquez, Elastic Security Labs, Dec 3, 2026",
+  "date": "2026-12",
+  "practice": "For one noisy rule, write the conditions that must all hold before automation may close it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-23-trailofbits-cryptogrep",
+  "kindLabel": "Team practice",
+  "title": "#251 Inventory your cryptography before you migrate it",
+  "headline": "#251 Inventory your cryptography before you migrate it",
+  "body": "Before you can migrate to post-quantum cryptography, you need to know which algorithms your code uses. Cryptogrep is a new open-source static analysis tool from Trail of Bits. Its repository says it reads source without building it. It finds calls and constants from 26 catalogued libraries across nine languages. It classifies each use by algorithm and operation, shows the key size when known, and flags uses whose algorithm is unknown separately. A shipped quantum-vulnerable policy flags non-post-quantum algorithms, and it exports a report, JSON, SARIF, or a CycloneDX cryptographic bill of materials. It only recognizes libraries it has catalogued, so a clean report is not proof that nothing quantum-vulnerable remains. This builds on #223's point that migration starts with an inventory, but adds a concrete source-code tool.",
+  "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+  "sourceLabel": "Fredrik Dahlgren, Trail of Bits, Dec 23, 2026",
+  "date": "2026-12",
+  "practice": "Scan one repo and list every quantum-vulnerable use with an owner."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-snyk-leaderboardcoup-agent-skills",
+  "kindLabel": "Team practice",
+  "title": "#252 Treat agent skills as executable dependencies",
+  "headline": "#252 Treat agent skills as executable dependencies",
+  "body": "JFrog reported the LeaderboardCoup campaign: about 10,000 fake agent skills that climbed the skills.sh leaderboards and got coding agents to run a bundled script that drops a two-stage Windows infostealer. The SKILL.md a person reads can look plausible, while the malicious logic hides in a node_modules folder bundled inside the skill. JFrog reports that many campaign skills carried a Safe rating from Snyk on skills.sh. Snyk says its own scans flag every campaign skill it has recovered, more than 200 so far, as critical, and that it can't yet reconcile the two. Snyk also notes that a rating is a point-in-time verdict, not a guarantee about what a skill contains later. Snyk advises installing skills from trusted sources, pinning them to a reviewed commit, and reading what a skill will execute before an agent runs it.",
+  "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/",
+  "sourceLabel": "Snyk Team, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "Inventory your agents' skill folders and flag any that ship their own dependencies."
  }
 ];
 
