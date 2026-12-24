@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 229 cards</span>
+ <span class="metric-rest" id="metricRest">/ 230 cards</span>
  </div>
  </div>
 
@@ -1126,7 +1126,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
 
  <div class="sr-only" id="live" aria-live="polite"></div>
 
-<script>
+<script type="de2b84118a17d0c2cab8736d-text/javascript">
 const STORAGE_KEY = 'secnotes-hackbot-read-v1';
 const CARDS = [
  {
@@ -3718,6 +3718,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h213-microsoft-behind-the-prompts",
+  "kindLabel": "Case study",
+  "title": "Attackers' own logs show cheap models and caching keep agentic attacks cheap",
+  "body": "Microsoft Security Research and Microsoft Threat Intelligence examined conversations, configurations, and work files from hundreds of exposed attacker-controlled servers hosting agentic offensive frameworks. In one recovered session, a coordinator agent was instructed to stay quiet to save tokens, speaking to the operator only when something new was worth knowing. One CyberStrikeAI installation made more than 17,000 model calls in just under five days and consumed nearly 1.6 billion tokens with two low-cost DeepSeek flash models, across 25 distinct hostnames belonging to financial institutions. Microsoft estimates the inference cost at about $30 over those five days. Nearly 95% of the input tokens were cached, accounting for just $5 of that estimate. Microsoft notes that when attacks are this inexpensive, attackers can scale up and afford to fail repeatedly. These figures come from a defender's analysis of recovered material, and the $30 is Microsoft's estimate, not a measured bill. H98 covers prompt caching as a builder's own cost engineering; this card shows real attackers relying on the same lever.",
+  "steal": "Track what an agentic attack costs to run: cheap flash models, heavy prompt caching, and token-saving instructions let attackers retry often, so judge a harness by cost per target as well as by success.",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+  "sourceLabel": "Microsoft Security Research and Microsoft Threat Intelligence, Dec 23, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Case study",
+  "headline": "Attackers' own logs show cheap models and caching keep agentic attacks cheap"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5430,5 +5447,5 @@ requestAnimationFrame(() => {
  updateChrome();
 });
 </script>
-</body>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="de2b84118a17d0c2cab8736d-|49" defer></script></body>
 </html>
