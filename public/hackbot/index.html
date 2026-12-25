@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 230 cards</span>
+ <span class="metric-rest" id="metricRest">/ 233 cards</span>
  </div>
  </div>
 
@@ -1741,6 +1741,40 @@ const CARDS = [
   "level": "Basic",
   "topic": "Safety & control",
   "headline": "Don't let what your agent reads become what it knows"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h214-eye-security-kitten-process",
+  "kindLabel": "Case study",
+  "title": "Give the agent a written research process with proof required",
+  "body": "Left alone, LLMs go through reverse-engineered code fast, but they chase the finish line, skip steps, and get stuck. Eye Security built the Kitten process, a 12-step method covering acquiring the software, reverse engineering, mapping the attack surface, hunting, and proving findings, with notes so work stays on track. Using it on a $20/month Claude Pro plan (Opus 4.5), they found a CVSS 10.0 vulnerability chain in ASUS Control Center (leaked encryption key, exposed Guacamole servlet, and hardcoded root password leading to root RCE, now patched). The agent found the building blocks while a human steered it to finish the chain; Eye Security notes that even newer models still needed frequent supervision and steering on hard targets.",
+  "steal": "Stage gates with saved notes, a lab-proof requirement, and a clear human unblock point.",
+  "url": "https://labs.eye.security/ai-vulnerability-discovery-using-the-kitten-process-how-we-found-cve-2026-75754/",
+  "sourceLabel": "Niels Teusink, Eye Security (Sep 23, 2026)",
+  "date": "2026-09",
+  "level": "Basic",
+  "topic": "Case study",
+  "headline": "Give the agent a written research process with proof required"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h216-google-chrome-vrp-2027",
+  "kindLabel": "Concepts",
+  "title": "Bounty programs now pay for proof, not volume",
+  "body": "Google says AI-assisted discovery has reshaped the volume and mix of Chrome bug reports. Effective December 17, 2026, Chrome VRP reset its base memory safety reward to $500 and shifted rewards to demonstrated impact (such as symbolized ASAN traces or --vrp-flags proofs); incomplete or unsymbolized reports earn nothing. Standing rewards for standalone Medium severity (S2) bugs are discontinued, though chains of previously unknown S2 bugs reaching higher impact still count, and the duplicate window against internal automated tooling grew from 7 to 14 days. Google encourages researchers and automated workflows to use Chromium's vuln-report-check skill, Security for Agents, and repro.json metadata.",
+  "steal": "Gate every report on reproducible evidence, demonstrated impact, and the program's current rules before drafting a submission.",
+  "url": "https://bughunters.google.com/blog/changes-to-the-chrome-vrp-as-we-enter-2027",
+  "sourceLabel": "The Chrome Security VRP, Google (Dec 17, 2026)",
+  "date": "2026-12",
+  "level": "Basic",
+  "topic": "Concepts",
+  "headline": "Bounty programs now pay for proof, not volume"
  },
  {
   "mode": "research",
@@ -3731,6 +3765,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Case study",
   "headline": "Attackers' own logs show cheap models and caching keep agentic attacks cheap"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h215-0xsteph-pentest-ai",
+  "kindLabel": "Open-source agent",
+  "title": "Let an independent oracle, not the model, say verified",
+  "body": "Pentest-AI is an MIT-licensed open-source pentest and bug-bounty tool (published on PyPI as ptai, version 1.7.0, Dec 25, 2026) that runs via MCP, CLI, or CI/CD. The model drives the investigation, but a named machine oracle must reproduce the exploit and check a control before a finding is marked verified; otherwise it stays a candidate. Per-program bug-bounty profiles enforce scope, exclusions, researcher headers (such as X-Bug-Bounty), and declared request rates across external tools too, with a dry-run mode and report drafts generated only from verified findings. The project warns that coverage is incomplete and a clean scan is not a full security assessment. Note: verified from the README and PyPI metadata, not run live.",
+  "steal": "Separate proposer from deterministic control-checked oracle, and enforce program scope, headers, and rate limits in code.",
+  "url": "https://github.com/0xSteph/pentest-ai",
+  "sourceLabel": "0xSteph, ptai v1.7.0 (Dec 25, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Open-source agent",
+  "headline": "Let an independent oracle, not the model, say verified"
  },
  {
   "mode": "research",
