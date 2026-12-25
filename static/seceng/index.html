@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 246 research</span>
+ <span class="metric-rest" id="metricRest">/ 251 research</span>
  </div>
  </div>
 
@@ -4774,6 +4774,81 @@ const CARDS = [
   "sourceLabel": "Snyk Team, Dec 22, 2026",
   "date": "2026-12",
   "practice": "Inventory your agents' skill folders and flag any that ship their own dependencies."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-23-grab-canary-rollout",
+  "kindLabel": "Team practice",
+  "title": "#253 Treat config changes like code deploys, with canaries",
+  "headline": "#253 Treat config changes like code deploys, with canaries",
+  "body": "A product configuration change can hit every user at once. Grab's canary rollout engine exposes a change to a stable, hashed slice of users (by Passenger, Driver, or Merchant ID), watches owner-nominated Datadog monitors, and keeps immutable snapshots for one-click rollback. Unknown health status — query failures, auth errors, or missing data — counts as a breach, and three polls in a row escalate so missing evidence is never mistaken for safety. Limits: the engine currently watches overall metric health rather than an isolated canary-versus-control diff, and owners disabled canary rollouts on about 92% of eligible changes (52% citing low risk, 19% lacking suitable metrics, 17% inapplicable, and 11% urgent or other).",
+  "url": "https://engineering.grab.com/canary-rollout",
+  "sourceLabel": "Ram Dilip Pradhan and Feng Cheng, Grab, Dec 23, 2026",
+  "date": "2026-12",
+  "practice": "Never widen a rollout on unknown health, and keep an exact pre-change rollback snapshot."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-sysdig-coding-agent-c2-implant",
+  "kindLabel": "Team practice",
+  "title": "#254 Keep your agent records outside the agent's loop",
+  "headline": "#254 Keep your agent records outside the agent's loop",
+  "body": "A coding agent harness runs as a local process with shell, filesystem, and user credentials, sending local context over HTTPS to a remote endpoint and running the structured instructions it gets back — much like a C2 implant. Sysdig argues the agent's own log records what the agent intended, not the OS activity those calls cause. In Sysdig's data, agent logs missed 82% of credential files the agent read while the kernel recorded every read, and 61% of tool calls ran with no human approval (most in auto mode). These are vendor figures. Sysdig advises combining three sources outside the agent's loop: kernel events on the endpoint, an optional AI gateway on the path to the model provider, and company system audit logs.",
+  "url": "https://www.sysdig.com/blog/why-your-coding-agent-looks-like-a-c2-implant",
+  "sourceLabel": "Alessandro Lo Prete, Sysdig Threat Research Team, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "Treat a coding agent as an untrusted actor using a trusted identity, and verify its effects from OS and system audit logs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-17-elastic-agentic-telemetry-detections",
+  "kindLabel": "Team practice",
+  "title": "#255 Inventory agent telemetry before trusting your AI detections",
+  "headline": "#255 Inventory agent telemetry before trusting your AI detections",
+  "body": "An enabled AI security rule can still miss everything if the underlying log stream is absent, half-mapped, or optional logging such as prompt logging was never turned on. Elastic sorts new agent fields into nine capability classes — attribution, identity, intent, entities, content, policy, inventory, usage, and delegation — and asks which detection question each answers instead of chasing every vendor field name. It shares hunting queries and a weekly inventory review to spot live streams, empty mapped fields, and collection gaps, noting that a first-seen value is an inventory or attribution cue to check, not confirmed malice.",
+  "url": "https://www.elastic.co/security-labs/threat-command/agentic-telemetry-security-detections",
+  "sourceLabel": "Mika Ayenson, Elastic Security Labs, Dec 17, 2026",
+  "date": "2026-12",
+  "practice": "Check weekly that each agent detection's backing log stream still arrives and populates the fields the rule expects."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-cloudflare-ripe-bgp-rpki-outage",
+  "kindLabel": "Team practice",
+  "title": "#256 Decide how routing security fails before the trust anchor does",
+  "headline": "#256 Decide how routing security fails before the trust anchor does",
+  "body": "On November 18, 2026, a RIPE NCC RPKI trust anchor certificate renewal problem (the certificate was published up to 15 minutes before its Not Before validity time) broke validation for many networks. Previously RPKI Invalid routes moved to NotFound and became visible as networks failed open, while at most 85 previously Valid prefixes disappeared on networks that rejected NotFound routes. Networks that stored RPKI validation state in transitive BGP attributes such as communities also caused needless UPDATE churn. The authors advise failing open by accepting Valid and NotFound (rejecting only Invalid), running diverse validator implementations, and using validator software that implements RFC 10097 (published the same day).",
+  "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+  "sourceLabel": "Bryton Herdes, Cloudflare, and Ties de Kock, RIPE NCC, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "Test what your security control does when its source of truth becomes unavailable or invalid."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-github-custom-codeql-queries",
+  "kindLabel": "Team practice",
+  "title": "#257 Teach your code scanner the bugs specific to your codebase",
+  "headline": "#257 Teach your code scanner the bugs specific to your codebase",
+  "body": "GitHub's default Code Scanning setup favors the lowest false positive rates and can miss patterns unique to your project. This walkthrough covers advanced CodeQL setup: build modes for compiled languages, broader suites like security-extended (more coverage with higher false positives), external query packs, path filtering with paths-ignore, and packaging custom queries. It also shows a maintainer (openapistack/openapi-backend) prompting Copilot with a codebase threat model to research insecure uses of their library and draft a custom CodeQL query.",
+  "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+  "sourceLabel": "Sylwia Budzynska, GitHub, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "After fixing a real bug, write a custom static-analysis query to catch its siblings across the repo."
  }
 ];
 
