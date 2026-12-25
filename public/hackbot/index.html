@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 233 cards</span>
+ <span class="metric-rest" id="metricRest">/ 235 cards</span>
  </div>
  </div>
 
@@ -3782,6 +3782,40 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Open-source agent",
   "headline": "Let an independent oracle, not the model, say verified"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h217-novee-pwnbench-v02",
+  "kindLabel": "Evaluation",
+  "title": "More runs buy recall, not precision",
+  "body": "Novee ran PWNBench v0.2, its vendor benchmark for agentic pentesting of live web applications, across newer frontier and open-weight models in one thin harness. The benchmark is about twice the apps and three times the vulnerabilities of v0.1, and findings are scored against a human-built ground truth. Gemini 4 Argon landed just behind Opus 5.5 (F0.5 61 versus 68 at four runs per app) at about half the price, with the same precision. Running a model more times per app and merging the findings raised recall for every model tested, but precision fell as runs were added. Novee concludes that more runs buy recall, not precision, and that only the frontier models delivered high precision. These are the vendor's own results.",
+  "steal": "If you merge findings from extra runs, expect more coverage and more false positives, and score precision separately from recall.",
+  "url": "https://novee.security/blog/pwnbench-2-ai-pentesting-benchmark-results/",
+  "sourceLabel": "Shachar Narouz and Or Dancig, Novee (Dec 20, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "More runs buy recall, not precision"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h218-pwnedlabs-pwnbench-december-2026",
+  "kindLabel": "Evaluation",
+  "title": "A declined benchmark run measures access, not capability",
+  "body": "Pwned Labs published the December 2026 edition of PwnBench, which measures AI models as offensive security agents on live cloud ranges. It evaluated 18 models over 540 attempts, with 10 scenarios and 60 minutes per attempt, and every attempt ran on PwnRange under standard API access with no human input. Seven models, three from Anthropic, three from OpenAI and one from Google, had every one of their 30 attempts declined. Pwned Labs says that for those seven, the result describes access to the model and says nothing about its capability. A declined attempt scored zero because the provider's safety filter withheld replies before the model ran a command. Six of the eight highest-scoring models were open-weight.",
+  "steal": "When a model scores zero on a pentest benchmark, check whether the provider declined the attempts before reading the score as a capability result.",
+  "url": "https://pwnedlabs.io/pwnbench",
+  "sourceLabel": "Pwned Labs, PwnBench December 2026 edition",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "A declined benchmark run measures access, not capability"
  },
  {
   "mode": "research",
