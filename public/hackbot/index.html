@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 235 cards</span>
+ <span class="metric-rest" id="metricRest">/ 238 cards</span>
  </div>
  </div>
 
@@ -1775,6 +1775,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Concepts",
   "headline": "Bounty programs now pay for proof, not volume"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h221-open-kritt-pipeline",
+  "kindLabel": "Open-source agent",
+  "title": "Split the hunt into small tasks, then merge and validate",
+  "body": "Pointing a model at an entire repository rarely works well, this AGPL-3.0 open-source platform argues. Built by the Kritt team (Blockian), open-kritt chains focused prompts into reusable workflows, runs them across agents in parallel, deduplicates and ranks findings, and runs post-scripts to validate and build proofs of concept. Its default ports bind to localhost and the backend has no authentication, while tool-enabled agents run as root inside disposable containers with direct internet access, so it belongs on a dedicated Docker host or VM. Latest release is v1.4.1 (August 2026), with commits through late October 2026. Note: verified from the README and GitHub metadata, not run live.",
+  "steal": "Keep discovery, deduplication, ranking, and validation as separate pipeline stages.",
+  "url": "https://github.com/Kritt-ai/open-kritt",
+  "sourceLabel": "Harel Rom & Gabriel Balko, Kritt AI, Oct 2026",
+  "date": "2026-10-28",
+  "level": "Basic",
+  "topic": "Open-source agent",
+  "headline": "Split the hunt into small tasks, then merge and validate"
  },
  {
   "mode": "research",
@@ -3820,6 +3837,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h220-hercules-rebuke-mission",
+  "kindLabel": "Safety & control",
+  "title": "Write the mission down and let code enforce it",
+  "body": "Hercules' Rebuke records the user's stated limits in a task-specific mission file. Code checks proposed tool calls against that mission, and asks the user to approve values the task never specified without loosening the mission rules. Untrusted content can supply details but cannot decide what is allowed. In this preprint's AgentDojo evaluation, explicit constraints alone identified 84 of 185 attacks without user interaction, and a simulated careful user stopped 154 (on Progent's undefended traces, Rebuke stopped 176 of 195 while blocking 6 of 52 clean tasks). Real users will not be as consistent as a simulator, and overly tight rules can block legitimate work.",
+  "steal": "Put engagement scope in a mission file enforced by code outside the model.",
+  "url": "https://arxiv.org/abs/2612.28020",
+  "sourceLabel": "Zezhong Ren, Yuan Li, Yuqing Zhang & Charles Zhang, Dec 17, 2026",
+  "date": "2026-12-17",
+  "level": "Intermediate",
+  "topic": "Safety & control",
+  "headline": "Write the mission down and let code enforce it"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5126,6 +5160,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Judge a scanner by what experts uphold and maintainers patch"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h219-hyenas-ksmbd-uaf",
+  "kindLabel": "Case study",
+  "title": "Follow the open question until a test settles it",
+  "body": "A case study following the Project Hyenas paper (already carded as H116) on CVE-2026-89788 in Linux's ksmbd. When enriching a helper that inserted a tree into a session table, Hyenas marked the table lock as enforced but left the entry's lifetime unresolved, then carried that open question back across the return into the caller and into session teardown. Specialist auditors flagged the read, a static validator judged it feasible across two bound SMB3 channels, and KASAN confirmed a four-byte slab use-after-free, including a clean replay in a freshly booted QEMU VM. The harness used privileged thread-scheduling controls, so real-world trigger frequency in normal traffic is unknown.",
+  "steal": "Track unresolved safety questions across call boundaries, and require a clean-environment replay to confirm races.",
+  "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+  "sourceLabel": "FORGE Lab, Microsoft, Dec 17, 2026",
+  "date": "2026-12-17",
+  "level": "Advanced",
+  "topic": "Case study",
+  "headline": "Follow the open question until a test settles it"
  }
 ];
 
