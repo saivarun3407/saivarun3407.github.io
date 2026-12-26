@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 251 research</span>
+ <span class="metric-rest" id="metricRest">/ 255 research</span>
  </div>
  </div>
 
@@ -4849,6 +4849,66 @@ const CARDS = [
   "sourceLabel": "Sylwia Budzynska, GitHub, Dec 18, 2026",
   "date": "2026-12",
   "practice": "After fixing a real bug, write a custom static-analysis query to catch its siblings across the repo."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-22-nebusec-scylladb-incident",
+  "kindLabel": "Incident postmortem",
+  "title": "#258 Revoke at the issuer, not just in the vault",
+  "headline": "#258 Revoke at the issuer, not just in the vault",
+  "body": "In a December cloud intrusion, an attacker used a zero-day in an internet-facing Jenkins build-status monitor to expose a Jenkins service-account admin token, pull stored credentials, and reach ScyllaDB's production environment in about 17 hours. Responders removed every attacker-added AWS security-group rule in production within 22 minutes of starting containment, but a second wave used credentials that had been removed from Jenkins yet were still valid at their issuers. Long-retention audit logs made the reconstruction possible; the investigation and credential rotation were still ongoing at publication.",
+  "url": "https://nebusec.ai/research/scylladb-security-incident",
+  "sourceLabel": "NebuSec, Dec 22, 2026",
+  "date": "2026-12",
+  "practice": "During containment, revoke each exposed credential with the system that issued it."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-15-bishopfox-snowflake-assessment",
+  "kindLabel": "Practitioner write-up",
+  "title": "#259 Test a data warehouse from a stolen login outward",
+  "headline": "#259 Test a data warehouse from a stolen login outward",
+  "body": "Most Snowflake security guidance is written for administrators or threat hunters. This methodology starts where an assessor or attacker starts: a working login. Mapped to MITRE ATT&CK, it tests what data that identity can read, whether it can move data out, and where controls stop it. The authors found Snowflake's defaults genuinely strong and the real gaps in customer configuration, and they include queries for password-only logins, copies to external destinations, and indirect paths to admin roles.",
+  "url": "https://bishopfox.com/blog/snowflake-security-assessment-methodology-detections-controls",
+  "sourceLabel": "Shad Malloy & Juan Jasso, Bishop Fox, Dec 15, 2026",
+  "date": "2026-12",
+  "practice": "On a schedule, list every role that reaches an admin role through another role."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-23-fortrabbit-fastcgi-incident",
+  "kindLabel": "Incident postmortem",
+  "title": "#260 A closed port can still be open to your neighbors",
+  "headline": "#260 A closed port can still be open to your neighbors",
+  "body": "In this hosting provider's post mortem, attackers compromised one Craft CMS app that had dev mode enabled in production (exposing password-reset mail in its debug panel), then used an internal FastCGI port (8000) to run code in neighboring apps on the same node. The port was closed to the internet but open across containers on the node, and FastCGI has no login; 74 apps were hit within one minute and 99 apps on the node in total. The team had found the hole days earlier in an internal AI-driven pen test, rated it high rather than urgent, and was still testing the fix.",
+  "url": "https://blog.fortrabbit.com/december-2026-security-incident",
+  "sourceLabel": "fortrabbit, Dec 23, 2026",
+  "date": "2026-12",
+  "practice": "Restrict each internal service to the callers it needs, and test from a neighboring container."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-intruder-localai-openwebui-0days",
+  "kindLabel": "Practitioner write-up",
+  "title": "#261 Review self-hosted AI apps like any internet-facing software",
+  "headline": "#261 Review self-hosted AI apps like any internet-facing software",
+  "body": "Researchers installed two popular self-hosted AI tools (LocalAI and Open WebUI) using their normal setup and found zero-days in both. In LocalAI, a browser-driven path (alongside missing authentication and cross-site protections, plus listening on all interfaces by default) led to remote code execution in its container. In Open WebUI, an ordinary user could add a calendar for an administrator with no invite acceptance and exfiltrate visible page data using CSS without running scripts. Open WebUI fixed the issue quickly, while LocalAI reports went unanswered. Self-hosted AI apps often hold prompts, documents, and API keys.",
+  "url": "https://www.intruder.io/research/we-installed-two-popular-ai-tools-and-found-0-days-in-both",
+  "sourceLabel": "Benjamin Marr, Intruder, Dec 18, 2026",
+  "date": "2026-12",
+  "practice": "Before approving a self-hosted AI app, check its security policy, bind it to private interfaces, and disable open sign-up."
  }
 ];
 
