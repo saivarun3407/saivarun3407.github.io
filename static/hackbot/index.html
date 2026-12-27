@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 238 cards</span>
+ <span class="metric-rest" id="metricRest">/ 240 cards</span>
  </div>
  </div>
 
@@ -1792,6 +1792,23 @@ const CARDS = [
   "level": "Basic",
   "topic": "Open-source agent",
   "headline": "Split the hunt into small tasks, then merge and validate"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h223-wiz-red-agent-access-control",
+  "kindLabel": "Case study",
+  "title": "Aim the bot at access control, where the findings are",
+  "body": "Wiz Research analyzed telemetry from initial autonomous assessments with Wiz Red Agent across hundreds of enterprise cloud tenants. Of verified findings, 52% were missing server-side access controls, split between sensitive info exposure (29%) and unrestricted access (23%), 22% were authentication bypasses, and 18% were exposed secrets. SQL/NoSQL injection was 5% and remote code execution 4%. Because these requests use valid HTTP syntax, scanners often treat an HTTP 200 OK as benign, and finding the flaws takes reasoning over response payloads and state across endpoints. Across more than 30,000 resolved findings, the fleet-wide median time to remediate was 4.5 days. These are vendor numbers.",
+  "steal": "Prioritize authorization and authentication-boundary checks across multi-step flows, and attach replayable proof to every finding.",
+  "url": "https://www.wiz.io/blog/ai-offensive-security-report-key-takeaways",
+  "sourceLabel": "Wiz Team, Dec 8, 2026",
+  "date": "2026-12-08",
+  "level": "Basic",
+  "topic": "Case study",
+  "headline": "Aim the bot at access control, where the findings are"
  },
  {
   "mode": "research",
@@ -3850,6 +3867,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Safety & control",
   "headline": "Write the mission down and let code enforce it"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h222-semgrep-colosseum-file-access",
+  "kindLabel": "Evaluation",
+  "title": "Don't take the agent's word for what it reviewed",
+  "body": "Semgrep's Colosseum Model Study tested 11 model-and-harness configurations three times each on 16 repository and vulnerability-class scenarios covering IDOR, SSRF, SQL injection, NoSQL injection, and XSS. Of 528 attempts, 505 were scorable, and the 23 failures were kept rather than replaced. Median macro precision was 95.4% and median macro recall was 11.4%; the top setup, GPT-6.2 Sol, reached 47.4% recall. Cost per successful scan varied by more than 170 times, and the most expensive setups did not lead. Agent traces showed investigations of repository history instead of current code, rejected shell commands, overlooked files, and exhausted request budgets. Some configurations claimed a scope of analysis that their recorded file access did not fully support. This was an exploratory study; remediation quality, exploit generation, and refusal behavior were outside its scope.",
+  "steal": "Log which files the agent actually opened, and compare that record with the coverage the agent claims.",
+  "url": "https://semgrep.dev/blog/2026/best-ai-models-for-security-engineering",
+  "sourceLabel": "Cris Thomas, Semgrep, Dec 16, 2026",
+  "date": "2026-12-16",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Don't take the agent's word for what it reviewed"
  },
  {
   "mode": "research",
