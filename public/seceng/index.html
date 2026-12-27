@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 255 research</span>
+ <span class="metric-rest" id="metricRest">/ 258 research</span>
  </div>
  </div>
 
@@ -4909,6 +4909,51 @@ const CARDS = [
   "sourceLabel": "Benjamin Marr, Intruder, Dec 18, 2026",
   "date": "2026-12",
   "practice": "Before approving a self-hosted AI app, check its security policy, bind it to private interfaces, and disable open sign-up."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-25-wiz-agentic-intent-ids",
+  "kindLabel": "Practitioner write-up",
+  "title": "#262 Agent harness IDs are a pivot, not a fingerprint",
+  "headline": "#262 Agent harness IDs are a pivot, not a fingerprint",
+  "body": "Agentic offensive frameworks such as ARTEX and Cairn split an attack into numbered sub-goals, and those intent IDs leak into victim-side artifacts: account names, User-Agents, GitHub workflows, AWS SSM command comments, and Azure resource names. An ARTEX installation uses one counter that never resets by default, so IDs that climb over time can link activity across rotating proxy IPs. In one intrusion, 36 intent IDs on the AWS side and 34 on the Azure side came from one climbing sequence. Duplicate or out-of-order IDs can separate installations, but not necessarily operators, because one operator can run several instances. Resets, parallel instances, and Cairn's per-project counters break the signal, and unrelated fresh installs pass through the same low numbers. Wiz treats intent ID pacing as a corroborating signal, not standalone attribution.",
+  "url": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
+  "sourceLabel": "Rami McCarthy and Hila Ramati, Wiz, Nov 25, 2026",
+  "date": "2026-11",
+  "practice": "Hunt i<N> patterns paired with an anchor such as artex-, pentest-, or canary in cloud resource names, tags, and User-Agents, and use them to corroborate, not to attribute."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-25-synacktiv-chisel-revsocks-closewrite",
+  "kindLabel": "Practitioner write-up",
+  "title": "#263 Test that your tools finish, not just that they work",
+  "headline": "#263 Test that your tools finish, not just that they work",
+  "body": "Synacktiv built an automated test suite for tunneling tools they use in engagements, including chisel and revsocks. A netcat test checked only the transferred content and then killed the processes, so a hang stayed hidden. Once the test waited for a natural exit, downloads through chisel and revsocks never finished. The tunnel stream did not implement CloseWrite, so the target's FIN was dropped and the client never saw the end of the connection. revsocks was fixed by replacing hashicorp/yamux with libp2p/yamux, which implements CloseWrite, and chisel was fixed by its maintainer in v1.12.0. The updated test now guards against regressions.",
+  "url": "https://www.synacktiv.com/en/publications/analyzing-a-socks-connection-close-bug-in-chisel-and-revsocks",
+  "sourceLabel": "Louis-Marie Rauline, Synacktiv, Nov 25, 2026",
+  "date": "2026-11",
+  "practice": "Assert clean termination with a timeout in tool tests, not just correct output."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-21-honeyagent-deception-tripwires",
+  "kindLabel": "Paper only",
+  "title": "#264 Plant tripwires no honest agent task touches",
+  "headline": "#264 Plant tripwires no honest agent task touches",
+  "body": "HoneyAgent adds honey-tools that no legitimate task needs, and per-session honey-data planted where an attacker would look, to an unmodified agent's environment. Across 8,832 AgentDojo runs, detection rose from 17% of hijacks with honey-data alone to 47% with lure-described honey-tools, but lures also fired on up to 16% of clean runs, because a decoy that resembles normal work is no longer exclusive to attackers. A decoy-aware injection cut detection to 15–33%, although per-session honey-data still fired. Success-only evaluation also hid attempts: GPT-4o-mini made attacker-directed calls in 57% of attacked runs, while AgentDojo counted only 20% as successful. The authors call deception tripwires a cheap monitor that adds no model calls, whose value depends on the workload and on how the decoys are described.",
+  "url": "https://arxiv.org/abs/2612.36015",
+  "sourceLabel": "Apurba, Hasan, Moon and Rahman, Dec 21, 2026",
+  "date": "2026-12",
+  "practice": "Seed per-session canary secrets and unused decoy tools, alert on any touch, and measure false alarms on clean runs."
  }
 ];
 
