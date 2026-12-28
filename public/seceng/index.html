@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 258 research</span>
+ <span class="metric-rest" id="metricRest">/ 261 research</span>
  </div>
  </div>
 
@@ -4954,6 +4954,51 @@ const CARDS = [
   "sourceLabel": "Apurba, Hasan, Moon and Rahman, Dec 21, 2026",
   "date": "2026-12",
   "practice": "Seed per-session canary secrets and unused decoy tools, alert on any touch, and measure false alarms on clean runs."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-12-pathbreak-audit-aws-iam",
+  "kindLabel": "Paper only",
+  "title": "#265 Find the roles that can make themselves admin",
+  "headline": "Find the roles that can make themselves admin",
+  "body": "pathbreak-audit (Pathbreak, open source, MIT) is a free, read-only CLI that lists AWS IAM users and roles whose permissions let them escalate, including single risky permissions and toxic pairs like iam:PassRole plus lambda:CreateFunction, with a least-privilege fix for each. Against Datadog's pathfinding.cloud catalog a default run flags 81 of 91 paths, and the post lists the misses. It reads grants only, not SCPs, permission boundaries or conditions, so treat each hit as a lead.",
+  "url": "https://pathbreak.io/blog/pathbreak-audit-pathfinding-coverage",
+  "sourceLabel": "Ian Austin, Pathbreak (Nov 27, 2026; updated Dec 12, 2026)",
+  "date": "2026-12",
+  "practice": "Run a privilege-escalation grant check on every AWS account and verify the top hits against your SCPs and boundaries."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-10-air-security-ai-hulud",
+  "kindLabel": "Paper only",
+  "title": "#266 Agent config files are code, review them like code",
+  "headline": "Agent config files are code, review them like code",
+  "body": "AI Hulud, a Shai-Hulud variant, used stolen GitHub tokens to commit agent config files into repos owners already trusted: Claude and Gemini settings hooks, an always-on Cursor rule, and a VS Code folder-open task, each launching a credential stealer when the folder opens. It hit 345 repos in 44 minutes on Dec 7 and passed 400 by Dec 10. Commit dates were faked, so push times and audit logs were the evidence. The post includes IOCs and cleanup order.",
+  "url": "https://www.air.security/blog-posts/ai-hulud",
+  "sourceLabel": "Shay Lempert & Ariel Shadkhan, AIR Research Lab (Dec 10, 2026)",
+  "date": "2026-12",
+  "practice": "Require review on changes to .claude/, .gemini/, .cursor/, .vscode/tasks.json and workflow files."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-18-huntress-rapid-response-rewind",
+  "kindLabel": "Paper only",
+  "title": "#267 Run a big incident as a repeatable playbook",
+  "headline": "Run a big incident as a repeatable playbook",
+  "body": "Huntress stands up a company-wide Rapid Response when one threat hits many customers: identify, hunt and scope, detect and respond, notify and publish, then lessons learned. Its 2026 recap covers RMM/MSP tool abuse, edge-device bugs, identity attacks and supply chain incidents such as the axios npm compromise. Lessons: a vendor patch may not end the investigation, incidents land on holidays, and smaller events get a lighter tier.",
+  "url": "https://www.huntress.com/blog/2026-rapid-response-rewind",
+  "sourceLabel": "Susannah Matt, Huntress (Dec 18, 2026)",
+  "date": "2026-12",
+  "practice": "Write down your mass-incident playbook, including a lighter tier for smaller events."
  }
 ];
 
