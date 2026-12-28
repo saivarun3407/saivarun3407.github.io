@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 240 cards</span>
+ <span class="metric-rest" id="metricRest">/ 242 cards</span>
  </div>
  </div>
 
@@ -3888,6 +3888,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h224-agentctf-simple-loop-bug-class",
+  "kindLabel": "Evaluation",
+  "title": "Keep the loop simple and give it knowledge by bug class",
+  "body": "In AgentCTF × AgentXploit 2026 (Berkeley RDI), 13 valid agents tried to exploit 20 real CVE tasks, scored by a judge agent and verification script. The 220-line winner used a single loop with vulnerability-class checklists; the most complex entry (2,360 lines, state machine and playbooks) scored below the baseline. Per-task hardcoded answers overfit the dev set, while bug-class knowledge carried over to hidden tasks.",
+  "steal": "Start with one simple loop fed with bug-class checklists, never answers tied to specific targets.",
+  "url": "https://ctf.secure-agent.com/agentctf_report_2026.pdf",
+  "sourceLabel": "Berkeley RDI, 2026",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Keep the loop simple and give it knowledge by bug class"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5211,6 +5228,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Case study",
   "headline": "Follow the open question until a test settles it"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h225-self-induced-livelock-compaction",
+  "kindLabel": "Architecture",
+  "title": "Watch for an agent that loops on its own memory",
+  "body": "When a harness compacts context it can drop a file the agent needs; re-reading it triggers another compaction that drops another one. The authors call this self-induced livelock and reproduced it in six released harnesses, including one run burning 132 million input tokens with no result. A monitor watching for no new tool calls and no new writes stopped all 48 scripted loops on held-out settings and let all 48 controls finish.",
+  "steal": "Add a no-progress watchdog on tool calls and size compaction so the working set still fits.",
+  "url": "https://arxiv.org/abs/2612.29384",
+  "sourceLabel": "Xin Xu, Yuxiang Liu, Yang Liu & Jiayu Lu, arXiv:2612.29384 (Dec 17, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Watch for an agent that loops on its own memory"
  }
 ];
 
