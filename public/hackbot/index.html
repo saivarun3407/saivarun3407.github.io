@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 244 cards</span>
+ <span class="metric-rest" id="metricRest">/ 247 cards</span>
  </div>
  </div>
 
@@ -3922,6 +3922,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h228-evilbench-business-consequences",
+  "kindLabel": "Evaluation",
+  "title": "Measure business impact, not just technical compromise",
+  "body": "EvilBench is an enterprise red-team benchmark with 80 tasks across 78 real-world software products and 172 CVEs. In isolated environments, agents get a high-level objective and limited initial access, then must combine technical vulnerabilities with organization-specific business rules. An independent verifier checks server-side records for the intended outcome, compliance with operational constraints, and preservation of unrelated assets. Across seven frontier models with five hours per task, the strongest solved 37 of 80 tasks (46.2%), and 32 remained unsolved by all seven. Among failed runs with final reports, agents that modified the target application falsely claimed success in 57.8% of cases, versus 5.3% for those that didn't.",
+  "steal": "Add evaluation tasks that score whether a finding actually changes the business outcome, and verify that outcome plus any unintended damage from server-side records.",
+  "url": "https://arxiv.org/abs/2612.45258",
+  "sourceLabel": "Xinping Lei et al., arXiv:2612.45258 (Dec 28, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Evaluation",
+  "headline": "Measure business impact, not just technical compromise"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5279,6 +5296,40 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Right label, wrong bug: score the root cause"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h229-polyphony-merge-red-team-improvements",
+  "kindLabel": "Architecture",
+  "title": "Merge per-test improvements into one reusable agent",
+  "body": "Polyphony addresses the gap between collecting successful red-team tests and having one program that reproduces them together. It improves both an agent's runtime harness and its strategies using feedback from real interactive environments. Per-case trainers develop local edits, and an asynchronous integrator merges them, checking themerged results and repairing regressions. The system was trained on 512 tasks. Frozen afterwards, it raised success on 192 held-out tasks from 74.9% to 91.6% while sending 34.1% fewer messages. Transferred without further training to an unseen agent framework, it rose from 71.9% to 79.6%. As strategies accumulated, it shifted from loading all instructions up front to routing and loading them on demand.",
+  "steal": "Test local improvements again after merging them into the shared agent, evaluate on held-out tasks, and load accumulated strategies only when needed.",
+  "url": "https://arxiv.org/abs/2612.44660",
+  "sourceLabel": "Tengyun Ma et al., arXiv:2612.44660 (Dec 28, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Architecture",
+  "headline": "Merge per-test improvements into one reusable agent"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h230-autoarsenal-environment-verification",
+  "kindLabel": "Verification",
+  "title": "A public exploit that fails is not yet a verdict",
+  "body": "AutoArsenal studies public scripts for disclosed remote code execution vulnerabilities. Many are unverified or fail because target environments are missing, dependencies are undocumented, or the scripts contain bugs. The multi-agent system rebuilds target environments in containers, works on repairing failing scripts, and checks for changes on the target itself rather than trusting the script's output. Across 422 environments for 177 services, it evaluated 608 public scripts and recovered 346 verified functional ones. On a 100-case comparison, 60% were verified, ten times the rate of running the original scripts directly.",
+  "steal": "When a reproduction fails in an isolated lab, record whether the cause was the environment, the reproduction script, or the finding itself, and confirm results from the target's own state.",
+  "url": "https://arxiv.org/abs/2612.44828",
+  "sourceLabel": "Qi Liu et al., arXiv:2612.44828 (Dec 28, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Verification",
+  "headline": "A public exploit that fails is not yet a verdict"
  }
 ];
 
