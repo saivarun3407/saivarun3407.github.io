@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 261 research</span>
+ <span class="metric-rest" id="metricRest">/ 265 research</span>
  </div>
  </div>
 
@@ -4999,6 +4999,66 @@ const CARDS = [
   "sourceLabel": "Susannah Matt, Huntress (Dec 18, 2026)",
   "date": "2026-12",
   "practice": "Write down your mass-incident playbook, including a lighter tier for smaller events."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-28-stepsecurity-ansible-galaxy",
+  "kindLabel": "Paper only",
+  "title": "#268 A docs build that imports code is a code runner",
+  "headline": "A docs build that imports code is a code runner",
+  "body": "StepSecurity's analysis of the Ansible Galaxy compromise is that Galaxy's importer ran ansible-doc on uploaded collections to build documentation. ansible-doc imports the collection's Python, so any publisher account could run code inside the import worker, which held Galaxy's database, storage and Kubernetes credentials. Red Hat hasn't published a root cause. StepSecurity checked 1,026 collection versions published Dec 7 to 26 and found no malicious change to any collection a user would install. They say this isn't an all-clear, because it covers only what public mirrors preserved. Galaxy community content is unsigned, and ansible-galaxy collection verify --offline checks files only against the archive's own FILES.json.",
+  "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+  "sourceLabel": "Venkata Gopi Yamparala, StepSecurity (Dec 28, 2026)",
+  "date": "2026-12",
+  "practice": "Sandbox any pipeline step that imports or documents uploaded code, and keep secrets out of that worker. Record what your builds downloaded and keep the artifacts."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-03-aws-madpot-ai-threats",
+  "kindLabel": "Paper only",
+  "title": "#269 Lock down AI endpoints before they go live",
+  "headline": "Lock down AI endpoints before they go live",
+  "body": "AWS's MadPot honeypots recorded about an 800% increase from Q1 to Q3 2026 in attempts to exploit known vulnerabilities in AI software, compared with about 80% for other technologies. The median time for an AI-targeted exploit attempt to reach a new sensor fell from 19.5 hours in 2024 to 107 minutes in 2026, and the fastest was 87 seconds. On a decoy MCP server, an agent used a credential tool 348 ms after reading the tool descriptions and then carried out 94 actions in 12.7 minutes. AWS assesses with moderate confidence that it was an autonomous AI agent. These are observations from AWS's own honeypots.",
+  "url": "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence",
+  "sourceLabel": "Amy Herzog, AWS (Dec 3, 2026)",
+  "date": "2026-12",
+  "practice": "Add model servers and MCP endpoints to your asset inventory, and put authentication, network controls and least privilege in place before they go online."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-17-exploitorg-appsec-by-construction",
+  "kindLabel": "Paper only",
+  "title": "#270 Give each sensitive operation one owner, and let the build enforce it",
+  "headline": "Give each sensitive operation one owner, and let the build enforce it",
+  "body": "In an illustrative marketplace, the rule \"no new payments to blocked sellers\" can be bypassed when new code calls the payment service directly. The author routes each sensitive action through one \"operation owner\". An annotation on the interface method lists who may call it, and a build-time check fails the build on any other caller. A GUARANTEES.yaml file records each security requirement with its enforcing code, test evidence and known gaps. AI-written code has to pass the same checks.",
+  "url": "https://blog.exploit.org/appsec-by-construction/",
+  "sourceLabel": "xlloyd, exploit.org (Dec 17, 2026)",
+  "date": "2026-12",
+  "practice": "Pick one sensitive operation, restrict who can call it with a CI check, and write down the guarantee, its tests and its known gaps."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-04-alert-bench-triage-path",
+  "kindLabel": "Paper only",
+  "title": "#271 Grade the triage path, not just the verdict",
+  "headline": "Grade the triage path, not just the verdict",
+  "body": "Alert-Bench starts each investigation from one alert. The agent searches telemetry and then dismisses or escalates. Across 24,960 investigations of 1,664 alerts, with five configurations, three models and two multi-stage attack scenarios, no configuration was best everywhere. The one that revises its initial decision came last in five of six model and scenario pairs, and when revision changed a decision, it usually overturned a correct one. More computation didn't mean better triage, and attack-related alerts were dismissed more often as queries returned more empty results. Only 1 of 325 attacks was missed by every configuration and model.",
+  "url": "https://arxiv.org/abs/2612.08243",
+  "sourceLabel": "Saimon Amanuel Tsegai & Peng Gao, arXiv:2612.08243 (Dec 4, 2026)",
+  "date": "2026-12",
+  "practice": "Before trusting an AI triage agent, review the queries it ran and the evidence it gathered, and treat empty results as a reason for caution rather than a dismissal."
  }
 ];
 
