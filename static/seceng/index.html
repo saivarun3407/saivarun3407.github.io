@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 265 research</span>
+ <span class="metric-rest" id="metricRest">/ 269 research</span>
  </div>
  </div>
 
@@ -5059,6 +5059,66 @@ const CARDS = [
   "sourceLabel": "Saimon Amanuel Tsegai & Peng Gao, arXiv:2612.08243 (Dec 4, 2026)",
   "date": "2026-12",
   "practice": "Before trusting an AI triage agent, review the queries it ran and the evidence it gathered, and treat empty results as a reason for caution rather than a dismissal."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-14-elastic-observability-for-siem",
+  "kindLabel": "Team practice",
+  "title": "#272 A quiet SIEM can be a blind SIEM",
+  "headline": "A quiet SIEM can be a blind SIEM",
+  "body": "A broken log pipeline looks just like a quiet day. Every stop between a host and a detection rule can fail without raising a security alert: the agent goes offline, a rotated API key breaks output, transport queues lag, a vendor format change breaks parsing, the disk fills, or detection rules skip runs. Elastic treats the pipeline as a service with service level indicators, service level objectives (SLOs), error budgets and multiwindow burn-rate alerts. In its example, a 14.4x burn rate over 1 hour pages the SOC. Elastic maps SLOs to 6 of the 10 readiness measures in CISA's Logging Reference Architecture. The post uses a lab with synthetic data, and Elastic says its example targets are illustrative.",
+  "url": "https://www.elastic.co/blog/observability-for-SIEM",
+  "sourceLabel": "Sean Placchetti, Elastic (Dec 14, 2026)",
+  "date": "2026-12",
+  "practice": "Set freshness and completeness SLOs for each pipeline stage and alert when the pipeline stops delivering, instead of waiting for security alerts."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-30-zeltser-ai-autonomy-classes",
+  "kindLabel": "Team practice",
+  "title": "#273 Grant AI autonomy one action class at a time",
+  "headline": "Grant AI autonomy one action class at a time",
+  "body": "Lenny Zeltser's cheat sheet for leaders sorts an AI agent's actions into five classes: Read, Write, Send, Spend and Delete. Each class gets its own autonomy level, from L0 (a person does the work) to L4 (the AI acts and a person audits). When the AI reads untrusted content, he advises holding costly or hard-to-undo classes at L2, where the AI acts only after approval, or tightening its guardrails. Each approval needs a named approver, a backup and someone who can undo a wrong action. Autonomy levels expire, and raising one needs a documented track record.",
+  "url": "https://zeltser.com/media/docs/delegating-security-work-to-ai-agents-tips.pdf",
+  "sourceLabel": "Lenny Zeltser (undated)",
+  "date": "2026-12",
+  "practice": "Keep a Security Autonomy Matrix with one row per workflow where AI takes costly or hard-to-reverse actions, each with an accountable owner and an expiration date."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-19-modulovalue-rattle-verified-parser",
+  "kindLabel": "Practitioner write-up",
+  "title": "#274 A proof is only as right as the spec it proves",
+  "headline": "A proof is only as right as the spec it proves",
+  "body": "Anthropic's Rattle, a Rust-like language released as a research preview, has a parser formally proved to agree with its specification. Modestas Valauskas found three programs that the parser rejects for what he considers accidental reasons, such as a match arm that starts with an attribute before a char literal. Changing the char literal to a number makes the parser accept it. The proof holds, but the specification appears to say something slightly different from what its authors meant. All three have since been fixed in Open Rattle, a community fork.",
+  "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+  "sourceLabel": "Modestas Valauskas, Modulovalue (Dec 19, 2026)",
+  "date": "2026-12",
+  "practice": "Test the specification against the intended behavior with pairs of near-identical inputs that should behave the same way."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-04-msbiro-k8s-security-2026-graduates",
+  "kindLabel": "Practitioner write-up",
+  "title": "#275 Plan cluster hardening from what actually went stable",
+  "headline": "Plan cluster hardening from what actually went stable",
+  "body": "Matteo Bisi scores his December 2025 predictions for eight Kubernetes security features: four reached stable, two advanced a stage, and two didn't move. Kubernetes v1.36 brought stable user namespaces for Pods, fine-grained kubelet API authorization, and mutating admission policies that don't need a webhook. v1.37 added stable Pod certificates for short-lived mutual TLS identities. Robust image pull authorization (KEP-2535) was still in beta when he wrote this. He warns that the v1.37 SELinuxMount default can leave some Pods stuck in ContainerCreating.",
+  "url": "https://www.msbiro.net/posts/k8s-security-2026-graduates-2027-preview/",
+  "sourceLabel": "Matteo Bisi (Dec 4, 2026)",
+  "date": "2026-12",
+  "practice": "Track the security features you want by release stage, and test each newly stable control on a realistic workload before rolling it out."
  }
 ];
 
