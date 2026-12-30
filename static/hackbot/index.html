@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 247 cards</span>
+ <span class="metric-rest" id="metricRest">/ 249 cards</span>
  </div>
  </div>
 
@@ -3939,6 +3939,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h232-xbow-production-safety-controls",
+  "kindLabel": "Safety & control",
+  "title": "Show the application owner the limits before testing production",
+  "body": "XBOW announced general availability of its production safety controls. According to XBOW, every command its agent proposes passes a safety check before it runs, and no setting turns that check off. The default Standard level avoids actions that could disrupt an asset or lock its credentials, while Permissive allows more for restorable staging and pre-production assets. Some limits apply at both levels, including no deleting or changing database records. XBOW automatically protects sign-in, session and sensitive endpoints such as logout and password reset, and owners can block additional ones. A preflight check flags web application firewalls, CAPTCHAs and accounts limited to one session. The agent slows down when the site errors and pauses when credentials expire or requests are blocked. This is XBOW's description of its own product.",
+  "steal": "Give each authorized target a readable protection profile with a conservative default, automatically protect account-sensitive endpoints, and pause with an explanation when the environment is unhealthy.",
+  "url": "https://xbow.com/blog/test-production-without-breaking-it",
+  "sourceLabel": "Fani Bahar, XBOW (Dec 15, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Safety & control",
+  "headline": "Show the application owner the limits before testing production"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5330,6 +5347,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Verification",
   "headline": "A public exploit that fails is not yet a verdict"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h231-agenttreadmill-renewable-decoys",
+  "kindLabel": "Evaluation",
+  "title": "Renewable decoys can run down an agent's time and budget",
+  "body": "AgentTreadmill is a defensive network deception system that keeps replacing decoy hosts and uses references across the network to draw wandering agents back to them. Over more than 1,000 runtime hours on 25 sanitized VulnHub targets, it cut 24-hour attack success from 100% to 20% for single-agent PentestGPT and from 96% to 16% for multi-agent ARTEX. Median LLM inference costs rose 33x and 18x respectively. It ran on one modest VM without a defensive LLM. The authors also report that models recalled public CTF walkthroughs in 8 of 15 cases, which their sanitization reduced to 0 of 15. Related to H209, which tested earlier, smaller-scale decoys that never fully stopped the agents.",
+  "steal": "Cap the time and budget spent on any lead that isn't showing progress, and include a sustained deception scenario in defensive lab evaluations.",
+  "url": "https://arxiv.org/abs/2612.41517",
+  "sourceLabel": "Eyal Lenga, Roy Weiss and Yisroel Mirsky, Ben-Gurion University, arXiv:2612.41517 (Dec 24, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Renewable decoys can run down an agent's time and budget"
  }
 ];
 
