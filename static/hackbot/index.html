@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 249 cards</span>
+ <span class="metric-rest" id="metricRest">/ 251 cards</span>
  </div>
  </div>
 
@@ -5364,6 +5364,40 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Renewable decoys can run down an agent's time and budget"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h233-bbhunt-production-token-costs",
+  "kindLabel": "Cost",
+  "title": "Token volume doesn't tell you where the money went",
+  "body": "Marius du Preez (@mdp_sec) reported 24 days of telemetry from his bug-hunting setup BBHunt: 780 completed hunts, more than 5.5 million model calls and roughly 780 billion tokens. A median hunt used around 500 million tokens, and nearly 10,000 tool calls once full tool counters started logging in mid-December. Around 96% of input tokens came from the prompt cache. A cheaper model carried roughly 96% of all tokens but only about a sixth of the cost, while his read-only strategist used under 2% of tokens and over half the cost. Roughly two thirds of hunts stopped themselves early once the strategist concluded the target had been fully explored. These are one operator's self-reported figures, and every cost is a public API list-price equivalent rather than an actual bill.",
+  "steal": "Track token counts and estimated cost separately for each agent role, keep stable prompt prefixes cacheable, and let a separate reviewer stop a run once the target has been fully explored.",
+  "url": "https://x.com/mdp_sec/status/2137405907248316731",
+  "sourceLabel": "Marius du Preez (@mdp_sec), X (Dec 27, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Cost",
+  "headline": "Token volume doesn't tell you where the money went"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h234-mcp-trident-repository-adaptive-queries",
+  "kindLabel": "Vuln research",
+  "title": "Adapt static analysis queries to each MCP server",
+  "body": "MCP-TRIDENT finds vulnerabilities in trusted MCP server code, where outside input reaches the server through several kinds of MCP capabilities and interfaces and takes different paths depending on the repository. It combines reusable CodeQL models with queries generated for each repository to find candidate data flows, then assesses each flow against what the capability is meant to do and what security checks exist. The authors also built MCP-RepoCVE, a benchmark of 129 disclosed CVEs organized into 114 vulnerable and patched version pairs. On that benchmark, MCP-TRIDENT reached a best-observed recall of 91.47% and an F1 score of 79.46%. Removing repository-adaptive query generation reduced detection, according to the authors.",
+  "steal": "Reuse generic static analysis models for common patterns, generate additional queries for the entry points of each repository, and check candidate flows against both the tool's intended behavior and its existing security checks.",
+  "url": "https://arxiv.org/abs/2612.46434",
+  "sourceLabel": "Shiwu Zhao et al., arXiv:2612.46434 (Dec 29, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Vuln research",
+  "headline": "Adapt static analysis queries to each MCP server"
  }
 ];
 
