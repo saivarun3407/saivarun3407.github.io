@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 251 cards</span>
+ <span class="metric-rest" id="metricRest">/ 253 cards</span>
  </div>
  </div>
 
@@ -3956,6 +3956,23 @@ const CARDS = [
  {
   "mode": "research",
   "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h235-quarkslab-researcher-any-stage",
+  "kindLabel": "Architecture",
+  "title": "Let a researcher enter the pipeline at any stage",
+  "body": "Quarkslab built a vulnerability-research workflow in eight stages. A reproducible core indexes the code and runs broad static analysis, and agents above it form hypotheses and help narrow down the results. The researcher works between stages and can start, stop or supply their own input at any of them, because no stage assumes the previous one was run by the system rather than a person. In the two sections of FreeRDP discussed, 130 findings became 36 clusters, and 20 of those were reproduced as real and reachable. Two findings were reported to the maintainers and became CVEs. The two relevant sections were ranked 109th and 166th out of 304, so the researcher treated the ranking as a guide rather than a decision. Quarkslab says the workflow didn't eliminate noise, and the researchers had to intervene twice in the final stage. This FreeRDP run was a single test case.",
+  "steal": "Make each stage save output that a person can inspect, and let a person stop the pipeline or hand any stage their own input. Don't discard low-ranked areas based on the ranking alone.",
+  "url": "https://blog.quarkslab.com/from-ai-agents-to-rce-building-a-vulnerability-research-workflow.html",
+  "sourceLabel": "Julien Lair, Quarkslab (Sep 29, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Architecture",
+  "headline": "Let a researcher enter the pipeline at any stage"
+ },
+ {
+  "mode": "research",
+  "day": null,
   "category": "Hackbot",
   "kind": "post",
   "kindLabel": "Case study",
@@ -5398,6 +5415,23 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Vuln research",
   "headline": "Adapt static analysis queries to each MCP server"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h236-failure-is-not-a-score",
+  "kindLabel": "Evaluation",
+  "title": "Check that the test actually reached the agent",
+  "body": "On twelve model endpoints, AgentDojo's ToolFilter defense brought attack success close to zero, but benign task completion fell by 44 to 100 percentage points. The authors traced this to two implementation faults: the serving stack dropped tool definitions, and the filter's question stayed in the conversation. After the fixes, benign task completion rose from 6 to 66 and from 5 to 58 of 97 tasks on two models. With the original filter, the injected text reached the agent in only 1 of 97 attacked runs. In separate fault-injection tests, 85 of 140 unresolved fault conditions still produced a misleading score. The authors only ran free-tier endpoints themselves, ran each cell once, and used injected faults and scripted agents for the second study.",
+  "steal": "Record whether each evaluation received its tools and the test input, and report that alongside the score. Don't score a run that lacks valid evidence, and report how many runs were planned, completed and missing so the gaps stay visible.",
+  "url": "https://arxiv.org/abs/2612.42603",
+  "sourceLabel": "Md Sharif Hossain et al., Rajshahi University of Engineering and Technology, arXiv:2612.42603 (Dec 26, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Check that the test actually reached the agent"
  }
 ];
 
