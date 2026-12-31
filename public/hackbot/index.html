@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 253 cards</span>
+ <span class="metric-rest" id="metricRest">/ 254 cards</span>
  </div>
  </div>
 
@@ -3969,6 +3969,23 @@ const CARDS = [
   "level": "Intermediate",
   "topic": "Architecture",
   "headline": "Let a researcher enter the pipeline at any stage"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h237-xbow-multi-account-idor",
+  "kindLabel": "Verification",
+  "title": "Give the tester several accounts and describe each role",
+  "body": "XBOW's insecure direct object reference (IDOR) testing is now generally available and accepts up to five dedicated test accounts. The customer writes a plain-language description of what each account should see. XBOW recommends starting with three: a primary account for discovery, one at a different privilege level to check access across roles, and one at the same level as the lower-privileged account to check access between peers. A single account has little to compare against, because each record it opens looks like its own. XBOW checks access from each account, and a finding includes the request, the response and reproduction steps. After a fix, XBOW retries the original request and variations of it. This is a vendor product announcement.",
+  "steal": "Use dedicated test accounts at both the same and different privilege levels, describe each role's allowed access, and rerun the access checks after a fix.",
+  "url": "https://xbow.com/blog/prove-who-can-reach-what",
+  "sourceLabel": "Sarah Hyatt, XBOW (Dec 21, 2026)",
+  "date": "2026-12",
+  "level": "Intermediate",
+  "topic": "Verification",
+  "headline": "Give the tester several accounts and describe each role"
  },
  {
   "mode": "research",
