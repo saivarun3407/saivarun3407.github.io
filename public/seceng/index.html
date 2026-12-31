@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 269 research</span>
+ <span class="metric-rest" id="metricRest">/ 271 research</span>
  </div>
  </div>
 
@@ -5119,6 +5119,36 @@ const CARDS = [
   "sourceLabel": "Matteo Bisi (Dec 4, 2026)",
   "date": "2026-12",
   "practice": "Track the security features you want by release stage, and test each newly stable control on a realistic workload before rolling it out."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-21-eclipse-ai-findings-validation",
+  "kindLabel": "Team practice",
+  "title": "#276 Validate AI findings before they reach a maintainer",
+  "headline": "Validate AI findings before they reach a maintainer",
+  "body": "In 2026 the Eclipse Foundation's security team scanned more than 2,000 repositories with frontier AI models. A human validated every finding before it was reported to the affected project, most severe first. In October alone, scanning produced roughly 8,000 additional findings. The team built a triage application with automated first-pass verification, duplicate detection and disclosure-deadline tracking, and shared state across scans stops rescans from reporting old findings again. Confirmed critical, high and medium findings come with an automatically generated patch tested in a sandbox.",
+  "url": "https://newsroom.eclipse.org/eclipse-newsletter/2026/december/2026-year-review-eclipse-foundation-security-team",
+  "sourceLabel": "Mikaël Barbero, Eclipse Foundation (Dec 21, 2026)",
+  "date": "2026-12",
+  "practice": "Put a human check and a duplicate check between your AI scanner and anyone who receives its reports, and track which findings you've already sent."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-30-chuvakin-llm-writes-the-machine",
+  "kindLabel": "Practitioner write-up",
+  "title": "#277 Let the model write the playbook, not run every alert",
+  "headline": "Let the model write the playbook, not run every alert",
+  "body": "Anton Chuvakin argues that most production security automation won't be agentic at run time in the medium term. He recommends using LLMs to write, test and maintain fixed parsers, detections and triage workflows, and saving bounded agents for cases that logic can't handle yet. He cites Elastic's figures for the same two alert routes: $3.42–3.82 per investigation for a general agent versus $0.69–1.48 for a specialized workflow. Both still call an LLM, and Elastic calls these numbers directional because the samples are small. Fixed code can also be consistently wrong, so he suggests testing against historical cases, shadow mode, canary alerts and sampled review of machine-closed alerts. He notes that at a small or fast-changing cloud shop with low volume, a bounded hybrid agent can be better, and that he hasn't seen clean public multi-year data on failure rates for these workflows.",
+  "url": "https://medium.com/anton-on-security/the-llm-should-write-the-machine-not-be-the-machine-why-pure-agent-ai-socs-will-lose-7d0cc1bc83de",
+  "sourceLabel": "Anton Chuvakin, Anton on Security (Dec 30, 2026)",
+  "date": "2026-12",
+  "practice": "Group closed alerts by resolution path, and turn the common paths into tested, reviewed code. Any alert that matches no branch should escalate."
  }
 ];
 
