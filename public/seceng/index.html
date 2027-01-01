@@ -1024,7 +1024,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 271 research</span>
+ <span class="metric-rest" id="metricRest">/ 274 research</span>
  </div>
  </div>
 
@@ -5149,6 +5149,51 @@ const CARDS = [
   "sourceLabel": "Anton Chuvakin, Anton on Security (Dec 30, 2026)",
   "date": "2026-12",
   "practice": "Group closed alerts by resolution path, and turn the common paths into tested, reviewed code. Any alert that matches no branch should escalate."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-01-awsteele-agent-attribution-tip",
+  "kindLabel": "Practitioner write-up",
+  "title": "#278 Tag agent actions in your cloud audit log",
+  "headline": "Tag agent actions in your cloud audit log",
+  "body": "Engineers' laptops run AI agents that act on the engineer's behalf, which makes their CloudTrail activity hard to tell apart from the engineer's own. Aidan Steele's demo uses AWS trusted identity propagation to add claims about whether a request came from a human or an agent, and which agent and session it was. The demo's CLI identifies many agents through environment variables they set, and macOS App Attest lets the identity provider verify that the request came from that CLI. Steele calls this a proof of concept for improving operations, not for locking things down. Agent detection is best-effort, and a malicious agent could hide itself. He also disclosed that his AI-written demo code had significant flaws, including an App Attest check that accepted the wrong type of signing identity; he reports fixing those flaws.",
+  "url": "https://awsteele.com/blog/2026/12/01/agent-attribution-via-trusted-identity-propagation.html",
+  "sourceLabel": "Aidan Steele, Dec 1, 2026",
+  "date": "2026-12",
+  "practice": "Record which agent and session made each cloud change, and treat those labels as helpful audit context rather than proof that an action was human."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-11-25-stoik-five-weeks-in-the-dark",
+  "kindLabel": "Incident postmortem",
+  "title": "#279 Treat device management as tier 0",
+  "headline": "Treat device management as tier 0",
+  "body": "Stoïk CERT reconstructs a 36-day intrusion that began when an employee pasted a command from a fake verification page. The attacker gained Domain Admin access on Day 6 and took about 3 TB of data. Later, the attacker delivered another tunnel kit through Intune. On Day 35, the ransomware attack began, and Stoïk strongly infers that a rogue cloud application disabled 219 identity objects, including the emergency admin account. Defender had flagged the implant eleven times in four hours on Day 12, but nothing was contained. Stoïk anonymized the victim and changed some incidental details. It recommends treating Intune as tier 0, because whoever can create an Intune app can run code as SYSTEM on every enrolled device.",
+  "url": "https://labs.stoik.io/five-weeks-in-the-dark/",
+  "sourceLabel": "Stoïk CERT, Nov 25, 2026",
+  "date": "2026-11",
+  "practice": "Audit who can create and assign Intune apps, and alert on any change to emergency admin accounts. Make sure repeated endpoint detections get investigated."
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "SecEng",
+  "id": "seceng-2026-12-09-invictus-nine-lives-stolen-token",
+  "kindLabel": "Incident postmortem",
+  "title": "#280 Removing the malware doesn't revoke the token",
+  "headline": "Removing the malware doesn't revoke the token",
+  "body": "In this Invictus case, a GitLab token was abused about four months after the May 2026 Nx Console compromise, which Invictus suspects was the initial access. The malware had been quarantined, but the token remained valid. Investigators found the token in plaintext in shell history, Claude configuration and Cursor history files. The attacker cloned nearly 300 repositories in just over an hour and later used AWS credentials, likely obtained from the cloned repositories, to run up more than $4,300 in unauthorized Amazon Bedrock charges. The attacker also exported internal billing data from Google BigQuery. Invictus found signs of scripted automation but no evidence that the attacker used AI.",
+  "url": "https://www.invictus-ir.com/blog/nine-lives-of-a-stolen-token",
+  "sourceLabel": "Invictus Incident Response, Dec 9, 2026",
+  "date": "2026-12",
+  "practice": "After a workstation compromise, inventory and revoke every credential the machine held, including credentials stored in AI tool files, and trace related credentials into connected services."
  }
 ];
 
