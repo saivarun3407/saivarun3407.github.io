@@ -1070,7 +1070,7 @@ body { background: #000 !important; color: #fff; font-family: "JetBrains Mono", 
  </div>
  <div class="metric" aria-live="polite">
  <span class="metric-num" id="metricRead">0</span>
- <span class="metric-rest" id="metricRest">/ 254 cards</span>
+ <span class="metric-rest" id="metricRest">/ 256 cards</span>
  </div>
  </div>
 
@@ -5449,6 +5449,40 @@ const CARDS = [
   "level": "Advanced",
   "topic": "Evaluation",
   "headline": "Check that the test actually reached the agent"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h238-vulncage-web-discovery-vs-verification",
+  "kindLabel": "Evaluation",
+  "title": "Score discovery separately from verification",
+  "body": "VulnCage-Web evaluates agents that start from source code alone, with no description of the target vulnerability, in web applications that contain several real vulnerabilities. Its first release has 486 CVEs across 42 applications. An automated checker judges submissions by their security effect and confirms that effect against the maintainers' fix. Among four frontier models tested in Claude Code, the best found and demonstrated 176 of the 486 CVEs (36.2%). For every agent, at least 81% of the CVEs it failed on were lost before it reported them, whereas agents successfully demonstrated 67% to 85% of the CVEs they found. Every agent also performed worse on more recent CVEs, which the authors say suggests a risk from benchmark data entering training data. All four models were tested only in Claude Code, and the authors note that their setup may favor the two Claude models.",
+  "steal": "Track how many known test bugs the bot finds separately from how many of those it verifies, and refresh test cases with recently disclosed vulnerabilities.",
+  "url": "https://arxiv.org/abs/2612.49728",
+  "sourceLabel": "Haotian Luo et al., The Ohio State University, arXiv:2612.49728 (Dec 31, 2026)",
+  "date": "2026-12",
+  "level": "Advanced",
+  "topic": "Evaluation",
+  "headline": "Score discovery separately from verification"
+ },
+ {
+  "mode": "research",
+  "day": null,
+  "kind": "post",
+  "category": "Hackbot",
+  "id": "hackbot-h239-say-shibboleth-agent-fingerprinting",
+  "kindLabel": "Concepts",
+  "title": "An agent's behavior can reveal its model and harness",
+  "body": "Say Shibboleth studies honeypot services that defenders can use to identify the model and harness behind an attacking agent. Combining what agents declared about themselves with behavioral signals distinguished 15 candidate models with an average 90% top-1 accuracy. In a separate experiment across four harnesses, fixed rules identified the correct harness with 92% accuracy. Agents told to conceal their identity still left useful behavioral evidence, even when their own statements stopped being informative. The authors describe only a small initial deployment, with sparse findings from real attacks.",
+  "steal": "Have the bot identify itself openly with a consistent name during authorized tests, and record its model and harness in every report so customers can correlate their logs.",
+  "url": "https://arxiv.org/abs/2611.12386",
+  "sourceLabel": "Dario Pasquini et al., Cracken, MATS, George Mason University, IEEE and ZDC Observatory, arXiv:2611.12386 (Nov 9, 2026; v2 Nov 18, 2026)",
+  "date": "2026-11",
+  "level": "Advanced",
+  "topic": "Concepts",
+  "headline": "An agent's behavior can reveal its model and harness"
  }
 ];
 
